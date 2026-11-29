@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { saveMorphemeScore, updateStreak } from "@/utils/storage";
 import { GameTrialFinishFooter } from "@/components/games/GameTrialNotice";
+import { useReview } from "@/hooks/useReview";
 import {
   Select,
   SelectContent,
@@ -489,6 +490,7 @@ export default function MorphemeGameFable({
   );
 
   const [model, dispatch] = useReducer(update, questions, init);
+  const { recordMistake } = useReview();
   const hasSavedRef = useRef(false);
   const pendingConsumeRef = useRef(true);
   const onRoundStartRef = useRef(onRoundStart);
@@ -518,7 +520,13 @@ export default function MorphemeGameFable({
       }
     }
     dispatch({ type: "SubmitAnswer" });
-  }, [model.state.tag, model.selectedSequence.length, isTrialLimited, trialRemaining]);
+    // Hata defteri (yalnızca Pro / Ömür Boyu). Terim adı da gönderilir:
+    // yedek örnek sorulardaki sahte id'ler kütüphanedeki terimle eşleşmezse kaydedilmez.
+    const q = model.questions[model.currentIndex];
+    if (q && !isCorrectSequence(model.selectedSequence, q.correctSequence)) {
+      recordMistake(q.id, q.targetLatinTerm);
+    }
+  }, [model.state.tag, model.selectedSequence, model.questions, model.currentIndex, isTrialLimited, trialRemaining, recordMistake]);
 
   const canSwitchCategory = !(
     isTrialLimited &&

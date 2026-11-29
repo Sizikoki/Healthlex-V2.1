@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { saveQuizScore, updateStreak } from '@/utils/storage';
 import { GameTrialFinishFooter } from '@/components/games/GameTrialNotice';
+import { useReview } from '@/hooks/useReview';
 
 // ── Ayarlar ──────────────────────────────────────────────────────────────────
 const FEEDBACK_DELAY_MS = 5000; // Geri bildirim süresi (Doğru ve Yanlış için 5 sn)
@@ -280,6 +281,7 @@ export default function QuizGameFable({
   onRoundStart,
 }) {
   const [model, dispatch] = useReducer(update, initialModel);
+  const { recordMistake } = useReview();
   const hasSavedRef = useRef(false);
   const pendingConsumeRef = useRef(true);
   const onRoundStartRef = useRef(onRoundStart);
@@ -358,6 +360,10 @@ export default function QuizGameFable({
     const opt = currentQuestion.options.find((o) => o.id === optionId);
     vibrate(opt?.isCorrect ? 14 : [28, 40, 28]);
     dispatch({ type: M.SelectOption, optionId });
+    // Hata defteri (yalnızca Pro / Ömür Boyu; kontrol recordMistake içinde)
+    if (opt && !opt.isCorrect) {
+      recordMistake(currentQuestion.id, currentQuestion.targetTerm);
+    }
   };
 
   const answeredCount =

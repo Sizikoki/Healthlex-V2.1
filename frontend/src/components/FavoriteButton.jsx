@@ -17,7 +17,7 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
-  const { isFavorite, toggleFavorite } = useReview();
+  const { isFavorite, isMistake, toggleFavorite } = useReview();
   const [busy, setBusy] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
 
@@ -31,11 +31,17 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
     e.stopPropagation();
     if (busy) return;
     setBusy(true);
+    const wasMistake = isMistake(termId);
     const result = await toggleFavorite(termId);
     setBusy(false);
 
     if (result === 'needs-auth') {
       setAuthOpen(true);
+    } else if (result === 'added' && wasMistake) {
+      // Hata defterindeki terim: tekrar takvimi korunur, sadece favoriye de eklenir
+      toast.success(isTr ? 'Favorilere eklendi.' : 'Added to favorites.');
+    } else if (result === 'removed' && wasMistake) {
+      toast(isTr ? 'Favorilerden çıkarıldı. Hata defterinde kalmaya devam ediyor.' : 'Removed from favorites. It stays in your mistake notebook.');
     } else if (result === 'added') {
       toast.success(
         isTr ? 'Favorilere eklendi. Bugünkü tekrarına girdi.' : 'Added to favorites and today’s review.',

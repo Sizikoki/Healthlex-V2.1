@@ -13,12 +13,14 @@ import { GuestLimitModal } from '@/components/GuestLimitModal';
 import { parseRootsToMorphemes } from '@/utils/termHelper';
 import { useLanguage } from '@/context/LanguageContext';
 import { getPreviewRole } from '@/utils/planAccess';
+import { useReview } from '@/hooks/useReview';
 import { updateCanonicalUrl } from '@/utils/seo';
 
 export const Flashcards = () => {
   const { currentLanguage, t } = useLanguage();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { recordMistake } = useReview();
   const categoryId = searchParams.get('category');
   const fromParam = searchParams.get('from');
 
@@ -227,6 +229,10 @@ export const Flashcards = () => {
   };
 
   const handleDontKnow = () => {
+    // Hata defteri (yalnızca Pro / Ömür Boyu)
+    if (currentTerm) {
+      recordMistake(currentTerm.id, currentTerm.term);
+    }
     setSkippedCount(skippedCount + 1);
     goToNext(false);
   };

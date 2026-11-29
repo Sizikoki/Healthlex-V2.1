@@ -5,7 +5,8 @@ import { useReview } from '@/hooks/useReview';
 import { useLanguage } from '@/context/LanguageContext';
 import { getAllTerms } from '@/data/medicalTerms';
 import { parseRootsToMorphemes } from '@/utils/termHelper';
-import { formatDueLabel, SAME_SESSION_WINDOW_MS } from '@/utils/reviewScheduler';
+import { formatDueLabel, SAME_SESSION_WINDOW_MS, MISTAKE_CLEAR_STREAK } from '@/utils/reviewScheduler';
+import { toast } from 'sonner';
 
 let termMapCache = null;
 const getTermMap = () => {
@@ -53,9 +54,18 @@ export const Review = () => {
     setRevealed(false);
     setReviewedIds((prev) => new Set(prev).add(currentId));
     if (known) setKnownCount((n) => n + 1);
+    if (next?.cleared) {
+      toast.success(
+        isTr
+          ? `${term?.term || 'Terim'} art arda ${MISTAKE_CLEAR_STREAK} kez bilindi, hata defterinden çıktı.`
+          : `${term?.term || 'Term'} known ${MISTAKE_CLEAR_STREAK} times in a row and left your mistake notebook.`
+      );
+    }
 
     setQueue((prev) => {
       const rest = prev.slice(1);
+      // Hata defterinden düşüp silinen kart oturuma geri dönmez
+      if (next?.removed) return rest;
       // Algoritma kartı kısa süre içinde (dakikalar) yeniden istiyorsa aynı oturumda tekrar göster
       if (next?.due && new Date(next.due).getTime() - Date.now() <= SAME_SESSION_WINDOW_MS) {
         return [...rest, currentId];

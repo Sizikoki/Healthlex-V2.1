@@ -15,11 +15,13 @@ import { getGameTrialState, consumeGameTrial } from '@/utils/gameTrials';
 import { GameTrialExhaustedScreen, GameTrialFinishFooter } from '@/components/games/GameTrialNotice';
 import { useLanguage } from '@/context/LanguageContext';
 import { updateCanonicalUrl } from '@/utils/seo';
+import { useReview } from '@/hooks/useReview';
 
 export const MatchGame = () => {
   const { currentLanguage, t } = useLanguage();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { recordMistake } = useReview();
   const categoryId = searchParams.get('category');
 
   const previewRole = getPreviewRole();
@@ -165,6 +167,8 @@ export const MatchGame = () => {
         id: `term-${index}`,
         content: formatMedicalTerm((term.term || '').split(/[\/;]/)[0].trim()), // Latin Term
         pairId: index,
+        termId: term.id,
+        termName: term.term || '',
         type: 'term'
       });
 
@@ -372,6 +376,11 @@ export const MatchGame = () => {
         setWrongCount((prev) => prev + 1);
         const mistakenPairId = newSelected[0].pairId;
         setWrongPairIds((prev) => (prev.includes(mistakenPairId) ? prev : [...prev, mistakenPairId]));
+        // Hata defteri (yalnızca Pro / Ömür Boyu): ilk seçilen kartın terimi
+        const mistakenTermCard = cards.find((c) => c.pairId === mistakenPairId && c.type === 'term');
+        if (mistakenTermCard) {
+          recordMistake(mistakenTermCard.termId, mistakenTermCard.termName);
+        }
         setTimeout(() => {
           setSelected([]);
         }, 1000);

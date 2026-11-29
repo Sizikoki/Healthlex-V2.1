@@ -1,12 +1,38 @@
 // Favorilerim + aralıklı tekrar durumu (tüm uygulama için tek kaynak)
 // Veri: Firestore user_review/{uid} belgesi → { userId, cards: { "<termId>": {...} }, updatedAt }
 // Kurallar firestore.rules içinde: ücretsiz en fazla 20 terim, ücretli en fazla 1500.
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { doc, onSnapshot, setDoc, deleteField, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/firebase/config';
 import { useNavAuth } from '@/hooks/useNavAuth';
+import { getAllTerms } from '@/data/medicalTerms';
 import { checkIsPro, getPreviewRole } from '@/utils/planAccess';
-import { FREE_REVIEW_LIMIT, newReviewCard, scheduleAnswer, isDueToday } from '@/utils/reviewScheduler';
+import {
+  FREE_REVIEW_LIMIT,
+  PAID_REVIEW_LIMIT,
+  MISTAKE_CLEAR_STREAK,
+  newReviewCard,
+  scheduleAnswer,
+  isDueToday,
+} from '@/utils/reviewScheduler';
+
+let termMapCache = null;
+const getTermMap = () => {
+  if (!termMapCache) {
+    termMapCache = new Map(getAllTerms().map((t) => [String(t.id), t]));
+  }
+  return termMapCache;
+};
+const normName = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
+// Kart alanları: fav (kalp), src ('fav' | 'mistake'). src:'mistake' → hata defterinde.
+export const isFavCard = (c) => !!c && c.fav !== false;
+export const isMistakeCard = (c) => !!c && c.src === 'mistake';
 
 const ReviewContext = createContext(null);
 
@@ -42,7 +68,11 @@ function useReviewInternal() {
   const loaded = uid ? snapshotLoaded : true;
 
   const favoriteIds = useMemo(
-    () => Object.keys(cards).filter((id) => cards[id] && cards[id].fav !== false),
+    () => Object.keys(cards).filter((id) => isFavCard(cards[id])),
+    [cards]
+  );
+  const mistakeIds = useMemo(
+    () => Object.keys(cards).filter((id) => isMistakeCard(cards[id])),
     [cards]
   );
   const count = Object.keys(cards).length;
@@ -82,10 +112,13 @@ function useReviewInternal() {
     [uid]
   );
 
-  const isFavorite = useCallback((termId) => !!cards[String(termId)], [cards]);
+  const isFavorite = useCallback((termId) => isFavCard(cards[String(termId)]), [cards]);
+  const isMistake = useCallback((termId) => isMistakeCard(cards[String(termId)]), [cards]);
 
   /**
    * Favori ekler/çıkarır.
+   * Hata defterindeki kartta: kalbe basınca fav:true olur (tekrar geçmişi korunur);
+   * kalp kaldırılınca fav:false olur, kart hata defterinde kalır.
    * Dönüş: 'added' | 'removed' | 'needs-auth' | 'limit' | 'error'
    */
   const toggleFavorite = useCallback(
@@ -94,7 +127,13 @@ function useReviewInternal() {
       if (!loggedIn || !uid) return 'needs-auth';
       const key = String(termId);
       try {
-        if (cards[key]) {
+        const current = cards[key];
+        if (current) {
+          if (isMistakeCard(current)) {
+            const nowFav = !isFavCard(current);
+            await writeCard(key, { ...current, fav: nowFav });
+            return nowFav ? 'added' : 'removed';
+          }
           await writeCard(key, null);
           return 'removed';
         }
@@ -124,12 +163,97 @@ function useReviewInternal() {
       const current = cards[key];
       if (!current) return null;
       const next = { ...current, ...scheduleAnswer(current, known, new Date()) };
+      // Hata defteri: art arda MISTAKE_CLEAR_STREAK kez "Biliyorum" → defterden düşer
+      let cleared = false;
+      if (isMistakeCard(current)) {
+        const streak = known ? (Number(current.mStreak) || 0) + 1 : 0;
+        if (known && streak >= MISTAKE_CLEAR_STREAK) {
+          cleared = true;
+          delete next.mStreak;
+          if (isFavCard(current)) {
+            next.src = 'fav';
+          }
+        } else {
+          next.mStreak = streak;
+        }
+      }
       try {
+        if (cleared && !isFavCard(current)) {
+          await writeCard(key, null);
+          return { ...next, cleared: true, removed: true };
+        }
         await writeCard(key, next);
-        return next;
+        return cleared ? { ...next, cleared: true } : next;
       } catch (err) {
         console.warn('[review] cevap kaydedilemedi:', err);
         return null;
+      }
+    },
+    [cards, writeCard]
+  );
+
+  // Aynı anda gelen çift kayıtları önlemek için (ör. hızlı art arda yanlışlar)
+  const pendingMistakesRef = useRef(new Set());
+
+  /**
+   * Oyunda yanlış cevaplanan terimi hata defterine ekler (yalnızca Pro / Ömür Boyu).
+   * Terim zaten listedeyse (favori ya da hata) dokunulmaz.
+   * termName verilirse kütüphanedeki terim adıyla eşleşmesi şart (yedek/sahte id'leri elemek için).
+   * Dönüş: 'added' | 'exists' | 'skip' | 'limit' | 'error'
+   */
+  const recordMistake = useCallback(
+    async (termId, termName) => {
+      if (termId === undefined || termId === null || termId === '') return 'skip';
+      if (!uid || !isPaid || !snapshotLoaded) return 'skip';
+      const key = String(termId);
+      const libTerm = getTermMap().get(key);
+      if (!libTerm) return 'skip';
+      if (termName) {
+        const want = normName(String(termName).split(/[\/;(]/)[0]);
+        if (!want || !normName(libTerm.term).includes(want)) return 'skip';
+      }
+      if (cards[key] || pendingMistakesRef.current.has(key)) return 'exists';
+      if (count + pendingMistakesRef.current.size >= PAID_REVIEW_LIMIT) return 'limit';
+      pendingMistakesRef.current.add(key);
+      const nowDate = new Date();
+      try {
+        await writeCard(key, {
+          fav: false,
+          src: 'mistake',
+          addedAt: nowDate.toISOString(),
+          mStreak: 0,
+          ...newReviewCard(nowDate),
+        });
+        return 'added';
+      } catch (err) {
+        console.warn('[review] hata kaydedilemedi:', err);
+        return 'error';
+      } finally {
+        pendingMistakesRef.current.delete(key);
+      }
+    },
+    [uid, isPaid, snapshotLoaded, cards, count, writeCard]
+  );
+
+  /**
+   * Terimi hata defterinden elle çıkarır. Favoriyse favori olarak kalır, değilse silinir.
+   */
+  const removeFromMistakes = useCallback(
+    async (termId) => {
+      const key = String(termId);
+      const current = cards[key];
+      if (!current || !isMistakeCard(current)) return 'skip';
+      try {
+        if (isFavCard(current)) {
+          const { mStreak, ...rest } = current;
+          await writeCard(key, { ...rest, src: 'fav' });
+        } else {
+          await writeCard(key, null);
+        }
+        return 'removed';
+      } catch (err) {
+        console.warn('[review] hata defterinden çıkarılamadı:', err);
+        return 'error';
       }
     },
     [cards, writeCard]
@@ -144,12 +268,16 @@ function useReviewInternal() {
     limit,
     canAdd,
     favoriteIds,
+    mistakeIds,
     dueTodayIds,
     dueTodayCount: dueTodayIds.length,
     nextDueIso,
     isFavorite,
+    isMistake,
     toggleFavorite,
     answerCard,
+    recordMistake,
+    removeFromMistakes,
   };
 }
 

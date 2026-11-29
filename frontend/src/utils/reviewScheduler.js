@@ -5,6 +5,10 @@ import { fsrs, createEmptyCard, generatorParameters, Rating } from 'ts-fsrs';
 
 // Ücretsiz kayıtlı kullanıcının en fazla tutabileceği terim sayısı (firestore.rules ile aynı)
 export const FREE_REVIEW_LIMIT = 20;
+// Ücretli kullanıcının üst sınırı (firestore.rules ile aynı)
+export const PAID_REVIEW_LIMIT = 1500;
+// Hata defterindeki terim, tekrar ekranında art arda bu kadar "Biliyorum" alınca defterden düşer
+export const MISTAKE_CLEAR_STREAK = 3;
 
 // Tekrar oturumunda, cevaptan sonra bu süre içinde vadesi gelen kart aynı oturumda tekrar gösterilir
 export const SAME_SESSION_WINDOW_MS = 20 * 60 * 1000;
