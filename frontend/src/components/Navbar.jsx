@@ -27,7 +27,8 @@ export const Navbar = () => {
     userInitial,
   } = useNavAuth();
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) =>
+    location.pathname === path || (path === '/favorilerim' && location.pathname === '/tekrar');
 
   const handleLogout = async () => {
     try {
@@ -44,7 +45,8 @@ export const Navbar = () => {
   const navLinks = loggedIn
     ? [
         { path: '/dashboard', label: t('dashboard', 'Panel'), icon: <LayoutDashboard className="w-3.5 h-3.5" /> },
-        { path: '/study', label: t('study') },
+        { path: '/study', label: t('navStudy', isTr ? 'Çalış' : 'Study') },
+        { path: '/favorilerim', label: t('navFavorites', 'Favorilerim') },
         { path: '/morphemes', label: t('morphemes', 'Morfemler') },
         { path: '/games', label: t('games') },
         { path: '/rehber', label: isTr ? 'Rehber' : 'Guide' },
@@ -118,7 +120,7 @@ export const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`flex items-center gap-1.5 px-3.5 py-2 text-[0.92rem] font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-2 min-[1280px]:px-3.5 py-2 text-[0.92rem] font-medium transition-all ${
                   isActive(link.path)
                     ? 'bg-card border border-border text-foreground shadow-sm rounded-lg font-semibold'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/80 rounded-lg'

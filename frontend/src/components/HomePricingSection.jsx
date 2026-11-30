@@ -36,7 +36,8 @@ const PRICING_CONTENT = {
           ['✓', '16 kategori · 550+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Öğrendiğin terimlerle tekrar'],
+          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
+          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
           ['✓', 'Gelecek modüller dahil']
         ]
       },
@@ -54,7 +55,8 @@ const PRICING_CONTENT = {
           ['✓', '16 kategori · 550+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Öğrendiğin terimlerle tekrar'],
+          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
+          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
           ['✓', 'Gelecek modüller dahil']
         ]
       }
@@ -88,7 +90,8 @@ const PRICING_CONTENT = {
           ['✓', '16 categories · 550+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Review with learned terms'],
+          ['✓', 'Favorites + spaced repetition on every term'],
+          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
           ['✓', 'Future modules included']
         ]
       },
@@ -106,7 +109,8 @@ const PRICING_CONTENT = {
           ['✓', '16 categories · 550+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Review with learned terms'],
+          ['✓', 'Favorites + spaced repetition on every term'],
+          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
           ['✓', 'Future modules included']
         ]
       }

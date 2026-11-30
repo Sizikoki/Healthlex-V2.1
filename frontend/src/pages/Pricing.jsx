@@ -56,7 +56,8 @@ const TRANSLATIONS = {
           ['✓', '16 kategori · 550+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Öğrendiğin terimlerle tekrar'],
+          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
+          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
           ['✓', 'Gelecek modüller dahil']
         ]
       },
@@ -71,7 +72,8 @@ const TRANSLATIONS = {
           ['✓', '16 kategori · 550+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Öğrendiğin terimlerle tekrar'],
+          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
+          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
           ['✓', 'Gelecek modüller dahil']
         ]
       }
@@ -82,7 +84,8 @@ const TRANSLATIONS = {
       ['Flashcard · Eşleştirme', 'Sınırsız', 'Sınırsız'],
       ['Quiz · Morfem Yapıcı', '✓', '✓'],
       ['İlerleme takibi', 'Açık', 'Açık'],
-      ['Öğrenilen terimlerle tekrar', '✓', '✓'],
+      ['Favoriler + aralıklı tekrar', 'Tüm terimler', 'Tüm terimler'],
+      ['Hata defteri (oyun yanlışları)', '✓', '✓'],
       ['Gelecek modüller dahil', '✓', '✓'],
       ['3 Gün Ücretsiz Deneme (₺0)', '✓', '– (Doğrudan Satın Alma)'],
       ['Faturalandırma', 'Yıllık', 'Tek Seferlik (Süresiz)']
@@ -131,7 +134,8 @@ const TRANSLATIONS = {
           ['✓', '16 categories · 550+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Review with learned terms'],
+          ['✓', 'Favorites + spaced repetition on every term'],
+          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
           ['✓', 'Future modules included']
         ]
       },
@@ -146,7 +150,8 @@ const TRANSLATIONS = {
           ['✓', '16 categories · 550+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Review with learned terms'],
+          ['✓', 'Favorites + spaced repetition on every term'],
+          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
           ['✓', 'Future modules included']
         ]
       }
@@ -157,7 +162,8 @@ const TRANSLATIONS = {
       ['Flashcard · Matching', 'Unlimited', 'Unlimited'],
       ['Quiz · Morpheme Builder', '✓', '✓'],
       ['Progress tracking', 'Unlocked', 'Unlocked'],
-      ['Review with learned terms', '✓', '✓'],
+      ['Favorites + spaced repetition', 'All terms', 'All terms'],
+      ['Mistake notebook (game mistakes)', '✓', '✓'],
       ['Future modules included', '✓', '✓'],
       ['3-Day Free Trial (₺0)', '✓', '– (Direct Purchase)'],
       ['Billing', 'Yearly', 'One-time (Lifetime)']
