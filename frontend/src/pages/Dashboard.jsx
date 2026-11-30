@@ -1433,12 +1433,12 @@ const ProUserDashboard = ({
                 <div className="font-normal text-[14px] leading-[1.5] text-[#b8c4d9] mt-2 max-w-xl">
                   {review.count === 0
                     ? (isTr
-                        ? 'Terim kartlarındaki kalbe dokun. Eklediğin terimler, unutmaya başlayacağın zamana göre sana yeniden gelir.'
-                        : 'Tap the heart on term cards. Each term comes back right before you would forget it.')
+                        ? 'Terim kartlarındaki kalbe dokun; oyunlarda yanlış yaptığın terimler de buraya kendiliğinden gelir. Her terim, unutmaya başlayacağın zamana göre sana yeniden gelir.'
+                        : 'Tap the heart on term cards; terms you miss in games are added automatically. Each term comes back right before you would forget it.')
                     : review.dueTodayCount > 0
                       ? (isTr
-                          ? `Favorilerinde ${review.count} terim var. Tekrar birkaç dakika sürer.`
-                          : `You have ${review.count} favorite terms. Review takes a few minutes.`)
+                          ? `Tekrar listende ${review.count} terim var. Tekrar birkaç dakika sürer.`
+                          : `Your review list has ${review.count} terms. Review takes a few minutes.`)
                       : (isTr
                           ? `Sıradaki tekrar: ${formatDueLabel(review.nextDueIso, true)}`
                           : `Next review: ${formatDueLabel(review.nextDueIso, false)}`)}

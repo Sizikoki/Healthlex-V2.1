@@ -20,7 +20,7 @@ export const Review = () => {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
-  const { loaded, dueTodayIds, answerCard, nextDueIso, count } = useReview();
+  const { loaded, dueTodayIds, answerCard, nextDueIso, count, isPaid } = useReview();
 
   // Oturum kuyruğu: sayfa açıldığında bugün vadesi gelen terimlerle bir kez kurulur
   const [queue, setQueue] = useState(null);
@@ -112,8 +112,12 @@ export const Review = () => {
         {count === 0 ? (
           <p className="text-[13px] text-[#6b7a90] dark:text-muted-foreground max-w-sm">
             {isTr
-              ? 'Tekrar listen boş. Terim kartlarındaki kalbe dokunarak favori ekle; eklediğin terimler aynı gün tekrarına girer.'
-              : 'Your review list is empty. Tap the heart on a term card to add favorites.'}
+              ? (isPaid
+                  ? 'Tekrar listen boş. Terim kartlarındaki kalbe dokunarak favori ekle; oyunlarda yanlış yaptığın terimler de buraya kendiliğinden gelir. Eklenen terimler aynı gün tekrarına girer.'
+                  : 'Tekrar listen boş. Terim kartlarındaki kalbe dokunarak favori ekle; eklediğin terimler aynı gün tekrarına girer.')
+              : (isPaid
+                  ? 'Your review list is empty. Tap the heart on a term card to add favorites; terms you miss in games are added automatically.'
+                  : 'Your review list is empty. Tap the heart on a term card to add favorites.')}
           </p>
         ) : nextDueIso ? (
           <p className="text-[13px] text-[#6b7a90] dark:text-muted-foreground">

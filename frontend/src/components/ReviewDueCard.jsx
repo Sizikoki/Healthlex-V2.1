@@ -47,7 +47,7 @@ export const ReviewDueCard = ({ isTr = true }) => {
             {isTr ? 'BUGÜN TEKRAR EDİLECEK' : 'DUE TODAY'}
             {!isPaid && hasCards && (
               <span className="ml-2 normal-case tracking-normal font-semibold">
-                · {count} / {FREE_REVIEW_LIMIT} {isTr ? 'favori' : 'favorites'}
+                · {count} / {FREE_REVIEW_LIMIT} {isTr ? 'terim' : 'terms'}
               </span>
             )}
           </span>

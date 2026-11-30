@@ -112,8 +112,8 @@ export const Favorites = () => {
                     ? `${favCount} favori · ${mistakeCount} hata defterinde`
                     : `${favCount} favorites · ${mistakeCount} in mistake notebook`)
                 : (isTr
-                    ? `${count} / ${FREE_REVIEW_LIMIT} favori · Pro ile sınırsız`
-                    : `${count} / ${FREE_REVIEW_LIMIT} favorites · Unlimited with Pro`)}
+                    ? `${count} / ${FREE_REVIEW_LIMIT} terim · Pro ile sınırsız`
+                    : `${count} / ${FREE_REVIEW_LIMIT} terms · Unlimited with Pro`)}
             </span>
           </div>
           <button
@@ -130,8 +130,8 @@ export const Favorites = () => {
         {overLimit && (
           <div className="rounded-[12px] border border-amber-200 bg-amber-50 text-amber-900 text-[13px] leading-relaxed p-4">
             {isTr
-              ? `Ücretsiz hesapta en fazla ${FREE_REVIEW_LIMIT} favori tutulabiliyor. Mevcut ${count} terimini tekrar etmeye devam edebilirsin; ${FREE_REVIEW_LIMIT}'nin altına inene kadar yeni favori ekleyemezsin.`
-              : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} favorites. You can keep reviewing your ${count} terms, but can’t add new ones until you are below ${FREE_REVIEW_LIMIT}.`}
+              ? `Ücretsiz hesapta listede en fazla ${FREE_REVIEW_LIMIT} terim tutulabiliyor. Mevcut ${count} terimini tekrar etmeye devam edebilirsin; ${FREE_REVIEW_LIMIT}'nin altına inene kadar yeni favori ekleyemezsin.`
+              : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} terms in the list. You can keep reviewing your ${count} terms, but can’t add new favorites until you are below ${FREE_REVIEW_LIMIT}.`}
           </div>
         )}
 
