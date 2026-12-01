@@ -17,7 +17,7 @@ const TERMS = [
 
 export const TermsMarquee = () => {
   return (
-    <div className="w-full overflow-hidden border-y border-border bg-muted/40 dark:bg-card/40 backdrop-blur-sm py-3.5 sm:py-4 select-none group">
+    <div className="w-full overflow-x-clip overflow-y-hidden border-y border-border bg-muted/40 dark:bg-card/40 backdrop-blur-sm py-3.5 sm:py-4 select-none group">
       <style>{`
         @keyframes hlmMarquee {
           from { transform: translateX(0); }

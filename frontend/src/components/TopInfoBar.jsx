@@ -48,7 +48,7 @@ export const TopInfoBar = ({ variant = 'primary' }) => {
 
   return (
     <div
-      className={`w-full overflow-hidden h-[30px] sm:h-[32px] flex items-center select-none ${bgClass} transition-colors z-50`}
+      className={`w-full overflow-x-clip overflow-y-hidden h-[30px] sm:h-[32px] flex items-center select-none ${bgClass} transition-colors z-50`}
       style={{
         fontFamily: "'Fira Code', monospace",
         fontSize: '11px',

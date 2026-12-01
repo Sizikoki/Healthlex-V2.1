@@ -129,7 +129,7 @@ export const LiveMorphemeSplitDemo = () => {
 
       <section
         id="hlmSplit"
-        className="relative overflow-hidden rounded-2xl sm:rounded-3xl py-7 sm:py-10 md:py-12 pl-8 sm:pl-14 md:pl-16 lg:pl-20 pr-6 sm:pr-8 md:pr-10 lg:pr-12 border border-border bg-card text-card-foreground shadow-xl shadow-primary/5 transition-colors duration-300"
+        className="relative overflow-x-clip overflow-y-hidden rounded-2xl sm:rounded-3xl py-7 sm:py-10 md:py-12 pl-8 sm:pl-14 md:pl-16 lg:pl-20 pr-6 sm:pr-8 md:pr-10 lg:pr-12 border border-border bg-card text-card-foreground shadow-xl shadow-primary/5 transition-colors duration-300"
         style={{
           fontFamily: "'Outfit', 'Nunito', sans-serif"
         }}
@@ -177,7 +177,7 @@ export const LiveMorphemeSplitDemo = () => {
           className="hlm-rise relative z-10 mt-6 font-bold tracking-tight text-foreground uppercase ml-1 sm:ml-2"
           style={{
             fontFamily: "'Space Grotesk', 'Playfair Display', sans-serif",
-            fontSize: 'clamp(30px, 5vw, 54px)'
+            fontSize: 'clamp(22px, 5.5vw, 54px)'
           }}
         >
           {currentTerm.word}

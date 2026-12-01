@@ -60,7 +60,6 @@ export const Navbar = () => {
         { path: '/games', label: t('games') },
         { path: '/rehber', label: isTr ? 'Rehber' : 'Guide' },
         { path: '/pricing', label: t('pricing', 'Tarifeler') },
-        { path: '/progress', label: t('progress') },
       ];
 
   const LanguageSwitcher = ({ compact = false }) => (
@@ -242,7 +241,7 @@ export const Navbar = () => {
           </div>
 
           {/* User Menu / Auth Actions + Language Switcher */}
-          <div className="hidden desktop:flex items-center gap-4">
+          <div className={`hidden desktop:flex items-center ${loggedIn ? 'gap-4' : 'gap-2 min-[1440px]:gap-4'}`}>
             <LanguageSwitcher />
 
             {loggedIn ? (
@@ -270,14 +269,14 @@ export const Navbar = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="flex items-center gap-4">
-                <Link to="/login" className="px-6 py-2 border border-border rounded-lg font-medium text-foreground hover:bg-muted transition-colors bg-card">
+              <div className="flex items-center gap-2 min-[1440px]:gap-4">
+                <Link to="/login" className="px-4 min-[1440px]:px-6 py-2 border border-border rounded-lg font-medium text-foreground hover:bg-muted transition-colors bg-card">
                   {t('login')}
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => { try { sessionStorage.removeItem('healthlex_selected_plan'); } catch (e) {} }}
-                  className="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity shadow-sm"
+                  className="px-4 min-[1440px]:px-6 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity shadow-sm"
                 >
                   {t('startFree')}
                 </Link>
