@@ -15,7 +15,7 @@ export const LEGAL_CONTENT = {
       title: 'KULLANICI SÖZLEŞMESİ VE KULLANIM KOŞULLARI',
       shortTitle: 'Kullanıcı Sözleşmesi',
       subtitle: '(Terms of Service)',
-      effectiveDate: '03.09.2026',
+      effectiveDate: '02.12.2026',
       provider: 'HealthLexMed',
       address: 'Bağcılar / İstanbul, Türkiye',
       email: 'help@healthlexmed.com',
@@ -55,7 +55,7 @@ export const LEGAL_CONTENT = {
           id: 'subscription_trial',
           title: '4. ABONELİK VE 3 GÜNLÜK ÜCRETSİZ DENEME',
           content: [
-            'PLATFORM, yıllık abonelik modeli (Temel Plan ve Tam Plan) ile hizmet sunmaktadır. Güncel fiyatlar sitede ve ödeme ekranında ilan edildiği gibidir.',
+            'PLATFORM, yıllık Pro aboneliği ve tek ödemeli Ömür Boyu paket ile hizmet sunmaktadır. Güncel fiyatlar sitede ve ödeme ekranında ilan edildiği gibidir.',
             'Yeni kullanıcılara tanımlanan 3 günlük ücretsiz deneme süresi boyunca paket özellikleri kısıtlamasız kullanılabilir. Deneme süresi bitmeden önce aboneliğin sonlandırılması halinde kullanıcıdan hiçbir ücret tahsil edilmez.',
             'İptal edilmeyen abonelikler, deneme süresi sonunda ve takip eden her yıl dönümünde otomatik olarak yenilenir.'
           ],
@@ -63,9 +63,6 @@ export const LEGAL_CONTENT = {
             {
               title: 'Plan Değişiklikleri ve İade Politikası',
               bullets: [
-                'Alt seviye bir plana geçiş (örneğin Pro\'dan Temel\'e) talep edildiğinde, değişiklik mevcut faturalandırma döneminin SONUNDA yürürlüğe girer. Dönem sonuna kadar mevcut planınızın tüm özelliklerinden yararlanmaya devam edersiniz.',
-                'Bu geçiş için kısmi iade yapılmaz; ödemesi yapılmış mevcut dönem değişmeden kalır.',
-                'Üst seviye bir plana geçiş (örneğin Temel\'den Pro\'ya) talep edildiğinde, fark tutarı kalan süre oranında hesaplanarak anında tahsil edilir ve yeni plan derhal aktif olur.',
                 'Ömür Boyu pakete geçişte mevcut yıllık aboneliğiniz iptal edilir; kullanılmamış süre için ayrıca bir iade yapılmaz.',
                 'İade şartları ve istisnalara ilişkin detaylar için [İptal ve İade Politikası](/refund) belgesine bakınız.'
               ]
@@ -216,7 +213,7 @@ export const LEGAL_CONTENT = {
       title: 'İADE VE İPTAL POLİTİKASI',
       shortTitle: 'İade ve İptal Politikası',
       subtitle: '(Refund & Cancellation Policy)',
-      effectiveDate: '03.09.2026',
+      effectiveDate: '02.12.2026',
       platform: 'HealthLexMed (https://www.healthlexmed.com)',
       supportEmail: 'help@healthlexmed.com (48 saat içinde yanıtlanır)',
       paddleSupport: 'https://paddle.net (Hızlı İptal/İade)',
@@ -258,8 +255,7 @@ export const LEGAL_CONTENT = {
           id: 'plan_changes_refund',
           title: '4. PLAN DEĞİŞİKLİKLERİNDE İADE DURUMU',
           bullets: [
-            'Alt seviye bir plana geçişte (örn. Pro\'dan Temel\'e) veya Ömür Boyu pakete geçişte, bu maddenin yukarısında belirtilen istisnai teknik iade koşulları (teknik arıza, mükerrer fatura, yetkisiz işlem) dışında kısmi iade yapılmaz. Detaylı kurallar için [Kullanım Koşulları](/terms)\'ndaki "Plan Değişiklikleri ve İade Politikası" bölümüne bakınız.',
-            'Üst seviye bir plana geçişte (örn. Temel\'den Pro\'ya) tahsil edilen fark tutarı için de aynı istisnai koşullar dışında iade yapılmaz.'
+            'Ömür Boyu pakete geçişte, bu maddenin yukarısında belirtilen istisnai teknik iade koşulları (teknik arıza, mükerrer fatura, yetkisiz işlem) dışında kısmi iade yapılmaz. Detaylı kurallar için [Kullanım Koşulları](/terms)\'ndaki "Plan Değişiklikleri ve İade Politikası" bölümüne bakınız.'
           ]
         }
       ]
@@ -281,7 +277,7 @@ export const LEGAL_CONTENT = {
       title: 'TERMS OF SERVICE AND USER AGREEMENT',
       shortTitle: 'Terms of Service',
       subtitle: '(Terms of Service)',
-      effectiveDate: 'September 3, 2026',
+      effectiveDate: 'December 2, 2026',
       provider: 'HealthLexMed',
       address: 'Bagcilar / Istanbul, Turkey',
       email: 'help@healthlexmed.com',
@@ -321,7 +317,7 @@ export const LEGAL_CONTENT = {
           id: 'subscription_trial',
           title: '4. SUBSCRIPTION AND 3-DAY FREE TRIAL',
           content: [
-            'The PLATFORM provides services based on an annual subscription model (Basic Plan and Full Plan). Current pricing is displayed transparently on the website and checkout screens.',
+            'The PLATFORM provides services through an annual Pro subscription and a one-time Lifetime package. Current pricing is displayed transparently on the website and checkout screens.',
             'During the 3-day free trial provided to new users, all plan features are accessible without restriction. If the subscription is cancelled before the trial ends, no charge will be made (₺0).',
             'Subscriptions not cancelled before the trial expires will automatically renew at the end of the trial period and annually thereafter.'
           ],
@@ -329,9 +325,6 @@ export const LEGAL_CONTENT = {
             {
               title: 'Plan Changes and Refund Policy',
               bullets: [
-                'When downgrading to a lower-tier plan (e.g., from Pro to Basic), the change takes effect at the END of the current billing period. You will continue to enjoy all features of your current plan until the end of the period.',
-                'No partial refund is provided for this downgrade; the paid current billing period remains unchanged.',
-                'When upgrading to a higher-tier plan (e.g., from Basic to Pro), the price difference is calculated on a pro-rata basis for the remaining time and billed immediately, activating the new plan right away.',
                 'When transitioning to the Lifetime package, your existing annual recurring subscription is cancelled immediately; no partial refund is issued for unused time.',
                 'For detailed refund conditions and exceptions, please refer to our [Refund & Cancellation Policy](/refund).'
               ]
@@ -482,7 +475,7 @@ export const LEGAL_CONTENT = {
       title: 'REFUND AND CANCELLATION POLICY',
       shortTitle: 'Refund & Cancellation Policy',
       subtitle: '(Refund & Cancellation Policy)',
-      effectiveDate: 'September 3, 2026',
+      effectiveDate: 'December 2, 2026',
       platform: 'HealthLexMed (https://www.healthlexmed.com)',
       supportEmail: 'help@healthlexmed.com (Replied within 48 hours)',
       paddleSupport: 'https://paddle.net (Fast Cancellation & Refund Portal)',
@@ -524,8 +517,7 @@ export const LEGAL_CONTENT = {
           id: 'plan_changes_refund',
           title: '4. REFUND CONDITIONS ON PLAN CHANGES',
           bullets: [
-            'When downgrading to a lower-tier plan (e.g., from Pro to Basic) or transitioning to the Lifetime package, no partial refund is issued, except under the exceptional technical refund conditions specified above (technical outages, duplicate billing, unauthorized transactions). For comprehensive rules, please consult the "Plan Changes and Refund Policy" section in our [Terms of Service](/terms).',
-            'Any price difference collected when upgrading to a higher-tier plan (e.g., from Basic to Pro) is likewise non-refundable except under the same exceptional technical circumstances.'
+            'When transitioning to the Lifetime package, no partial refund is issued, except under the exceptional technical refund conditions specified above (technical outages, duplicate billing, unauthorized transactions). For comprehensive rules, please consult the "Plan Changes and Refund Policy" section in our [Terms of Service](/terms).'
           ]
         }
       ]
