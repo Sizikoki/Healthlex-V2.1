@@ -66,13 +66,13 @@ export const Navbar = () => {
   const LanguageSwitcher = ({ compact = false }) => (
     <div
       className={`flex items-center bg-card border border-border rounded-lg ${
-        compact ? 'p-0.5 min-[400px]:p-1 text-[11px] min-[400px]:text-xs' : 'p-1 text-xs'
+        compact ? 'p-0.5 min-[430px]:p-1 text-[11px] min-[430px]:text-xs' : 'p-1 text-xs'
       } font-semibold shadow-sm`}
     >
       <button
         onClick={() => setLanguage('tr')}
         className={`${
-          compact ? 'px-1.5 py-0.5 min-[400px]:px-2.5 min-[400px]:py-1' : 'px-2.5 py-1'
+          compact ? 'px-1.5 py-0.5 min-[430px]:px-2.5 min-[430px]:py-1' : 'px-2.5 py-1'
         } rounded transition-colors ${
           currentLanguage === 'tr'
             ? 'bg-primary text-primary-foreground font-bold'
@@ -85,7 +85,7 @@ export const Navbar = () => {
       <button
         onClick={() => setLanguage('en')}
         className={`${
-          compact ? 'px-1.5 py-0.5 min-[400px]:px-2.5 min-[400px]:py-1' : 'px-2.5 py-1'
+          compact ? 'px-1.5 py-0.5 min-[430px]:px-2.5 min-[430px]:py-1' : 'px-2.5 py-1'
         } rounded transition-colors ${
           currentLanguage === 'en'
             ? 'bg-primary text-primary-foreground font-bold'
@@ -98,18 +98,127 @@ export const Navbar = () => {
     </div>
   );
 
+  const hasPlanBadge = isLifetime || isPro || isBasic || isTrialActive;
+
+  const PlanBadge = ({ compact = false }) => {
+    const isEn = currentLanguage === 'en';
+
+    if (isLifetime) {
+      const label = isEn ? 'LIFETIME' : 'ÖMÜR BOYU';
+      if (compact) {
+        return (
+          <div
+            aria-label={label}
+            className="lifetime-badge flex items-center gap-1 bg-gradient-to-r from-purple-500/15 via-indigo-500/20 to-purple-500/15 dark:from-purple-400/20 dark:to-indigo-500/20 border border-purple-500/40 text-purple-700 dark:text-purple-300 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs transition-all select-none"
+          >
+            <span className="text-purple-500 dark:text-purple-400 font-black text-xs leading-none" aria-hidden="true">👑</span>
+            <span className="hidden min-[400px]:inline tracking-wide">{label}</span>
+          </div>
+        );
+      }
+      return (
+        <div className="lifetime-badge flex items-center gap-1.5 bg-gradient-to-r from-purple-500/15 via-indigo-500/20 to-purple-500/15 dark:from-purple-400/20 dark:to-indigo-500/20 border border-purple-500/40 text-purple-700 dark:text-purple-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
+          <span className="text-purple-500 dark:text-purple-400 font-black text-sm leading-none">👑</span>
+          <span className="tracking-wide">{label}</span>
+        </div>
+      );
+    }
+
+    if (isPro) {
+      if (compact) {
+        return (
+          <div
+            aria-label="PRO"
+            className="pro-badge flex items-center gap-1 bg-gradient-to-r from-amber-500/15 via-yellow-500/20 to-amber-500/15 dark:from-amber-400/20 dark:to-yellow-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs transition-all select-none"
+          >
+            <span className="text-amber-500 dark:text-amber-400 font-black text-xs leading-none" aria-hidden="true">★</span>
+            <span className="hidden min-[400px]:inline tracking-wide">PRO</span>
+          </div>
+        );
+      }
+      return (
+        <div className="pro-badge flex items-center gap-1.5 bg-gradient-to-r from-amber-500/15 via-yellow-500/20 to-amber-500/15 dark:from-amber-400/20 dark:to-yellow-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
+          <span className="text-amber-500 dark:text-amber-400 font-black text-sm leading-none">★</span>
+          <span className="tracking-wide">PRO</span>
+        </div>
+      );
+    }
+
+    if (isBasic) {
+      if (compact) {
+        return (
+          <div
+            aria-label="TEMEL"
+            className="basic-badge flex items-center gap-1 bg-blue-500/15 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs select-none"
+          >
+            <span className="w-2 h-2 rounded-full bg-blue-500 min-[400px]:hidden" aria-hidden="true" />
+            <span className="hidden min-[400px]:inline tracking-wide">TEMEL</span>
+          </div>
+        );
+      }
+      return (
+        <div className="basic-badge flex items-center gap-1.5 bg-blue-500/15 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
+          <span className="tracking-wide">TEMEL</span>
+        </div>
+      );
+    }
+
+    if (isTrialActive) {
+      const isLastDay = trialDaysLeft <= 1;
+      const compactLabel = isLastDay
+        ? (isEn ? 'Trial · Last day' : 'Deneme · Son gün')
+        : (isEn ? `Trial · ${trialDaysLeft} days` : `Deneme · ${trialDaysLeft} gün`);
+      const fullLabel = isLastDay
+        ? (isEn ? 'Trial · Last day' : 'Deneme · Son gün')
+        : (isEn ? `Trial · ${trialDaysLeft} days left` : `Deneme · ${trialDaysLeft} gün kaldı`);
+
+      if (compact) {
+        return (
+          <div
+            aria-label={compactLabel}
+            className={`trial-badge flex items-center gap-1.5 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs select-none ${
+              isLastDay
+                ? 'bg-[#fff4e6] dark:bg-amber-950/40 border border-[#ffe0b8] dark:border-amber-800 text-[#b45309] dark:text-amber-300'
+                : 'bg-[#e8f0fe] dark:bg-blue-950/40 border border-[#c7d9fb] dark:border-blue-800 text-[#1d4ed8] dark:text-blue-300'
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full animate-pulse ${isLastDay ? 'bg-[#f97316]' : 'bg-[#2563eb]'}`}
+              aria-hidden="true"
+            />
+            <span className="hidden min-[400px]:inline">{compactLabel}</span>
+          </div>
+        );
+      }
+
+      return isLastDay ? (
+        <div className="trial-badge flex items-center gap-2 bg-[#fff4e6] dark:bg-amber-950/40 border border-[#ffe0b8] dark:border-amber-800 text-[#b45309] dark:text-amber-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#f97316] animate-pulse" />
+          <span>{fullLabel}</span>
+        </div>
+      ) : (
+        <div className="trial-badge flex items-center gap-2 bg-[#e8f0fe] dark:bg-blue-950/40 border border-[#c7d9fb] dark:border-blue-800 text-[#1d4ed8] dark:text-blue-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
+          <span>{fullLabel}</span>
+        </div>
+      );
+    }
+
+    return null;
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border" data-purpose="main-header">
-      <div className={`w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto ${!loggedIn ? 'px-3 min-[400px]:px-4 sm:px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'}`}>
-        <div className={`flex justify-between items-center h-20 ${!loggedIn ? 'gap-1 desktop:gap-2' : 'gap-2'}`}>
+      <div className={`w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto ${!loggedIn || hasPlanBadge ? 'px-3 min-[430px]:px-4 sm:px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'}`}>
+        <div className={`flex justify-between items-center h-20 ${!loggedIn || hasPlanBadge ? 'gap-1.5 desktop:gap-2' : 'gap-2'}`}>
           {/* Logo — giriş yapmış kullanıcıda /dashboard'a götürür */}
-          <Link to={loggedIn ? '/dashboard' : '/'} className={`flex items-center ${!loggedIn ? 'gap-1.5 desktop:gap-2.5' : 'gap-2.5'} flex-shrink-0 group`}>
+          <Link to={loggedIn ? '/dashboard' : '/'} className={`flex items-center ${!loggedIn || hasPlanBadge ? 'gap-1.5 min-[430px]:gap-2.5' : 'gap-2.5'} flex-shrink-0 group`}>
             <img
               src="/logo-mark.png"
               alt="HealthLexMed Logo"
               className="w-9 h-9 object-contain transition-transform group-hover:scale-105"
             />
-            <span className={`${!loggedIn ? 'hidden min-[360px]:inline text-lg desktop:text-xl' : 'text-xl'} font-bold tracking-tight text-foreground`}>
+            <span className={`${!loggedIn ? 'hidden min-[360px]:inline text-lg desktop:text-xl' : hasPlanBadge ? 'text-lg min-[430px]:text-xl' : 'text-xl'} font-bold tracking-tight text-foreground`}>
               Health<span className="text-primary font-semibold font-serif italic">Lex</span>Med
             </span>
           </Link>
@@ -140,33 +249,7 @@ export const Navbar = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <div className="flex items-center gap-[12px] cursor-pointer select-none">
-                    {isLifetime ? (
-                      <div className="lifetime-badge flex items-center gap-1.5 bg-gradient-to-r from-purple-500/15 via-indigo-500/20 to-purple-500/15 dark:from-purple-400/20 dark:to-indigo-500/20 border border-purple-500/40 text-purple-700 dark:text-purple-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
-                        <span className="text-purple-500 dark:text-purple-400 font-black text-sm leading-none">👑</span>
-                        <span className="tracking-wide">{currentLanguage === 'en' ? 'LIFETIME' : 'ÖMÜR BOYU'}</span>
-                      </div>
-                    ) : isPro ? (
-                      <div className="pro-badge flex items-center gap-1.5 bg-gradient-to-r from-amber-500/15 via-yellow-500/20 to-amber-500/15 dark:from-amber-400/20 dark:to-yellow-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
-                        <span className="text-amber-500 dark:text-amber-400 font-black text-sm leading-none">★</span>
-                        <span className="tracking-wide">PRO</span>
-                      </div>
-                    ) : isBasic ? (
-                      <div className="basic-badge flex items-center gap-1.5 bg-blue-500/15 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
-                        <span className="tracking-wide">TEMEL</span>
-                      </div>
-                    ) : isTrialActive ? (
-                      trialDaysLeft <= 1 ? (
-                        <div className="trial-badge flex items-center gap-2 bg-[#fff4e6] dark:bg-amber-950/40 border border-[#ffe0b8] dark:border-amber-800 text-[#b45309] dark:text-amber-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
-                          <span className="w-2 h-2 rounded-full bg-[#f97316] animate-pulse" />
-                          <span>{currentLanguage === 'en' ? 'Trial · Last day' : 'Deneme · Son gün'}</span>
-                        </div>
-                      ) : (
-                        <div className="trial-badge flex items-center gap-2 bg-[#e8f0fe] dark:bg-blue-950/40 border border-[#c7d9fb] dark:border-blue-800 text-[#1d4ed8] dark:text-blue-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
-                          <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
-                          <span>{currentLanguage === 'en' ? `Trial · ${trialDaysLeft} days left` : `Deneme · ${trialDaysLeft} gün kaldı`}</span>
-                        </div>
-                      )
-                    ) : null}
+                    <PlanBadge compact={false} />
                     <div className="avatar w-[36px] h-[36px] rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-[0.95rem] shadow-xs">
                       {userInitial}
                     </div>
@@ -202,9 +285,14 @@ export const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile Top Actions: Language switcher + compact CTA for guests */}
-          <div className={`desktop:hidden flex items-center ${!loggedIn ? 'gap-1.5 sm:gap-3' : 'gap-2 sm:gap-3'} shrink-0`}>
-            <LanguageSwitcher compact={!loggedIn} />
+          {/* Mobile Top Actions: Language switcher + compact plan badge (logged in) or CTA (guests) */}
+          <div className={`desktop:hidden flex items-center ${!loggedIn || hasPlanBadge ? 'gap-1.5 sm:gap-3' : 'gap-2 sm:gap-3'} shrink-0`}>
+            <LanguageSwitcher compact={!loggedIn || hasPlanBadge} />
+            {loggedIn && hasPlanBadge && (
+              <Link to="/profile" className="inline-flex items-center">
+                <PlanBadge compact />
+              </Link>
+            )}
             {!loggedIn && (
               <Link
                 to="/register"

@@ -33,6 +33,7 @@ const TRANSLATIONS = {
     monthly: 'Aylık',
     yearly: 'Yıllık',
     compare: 'ÖZELLİKLER',
+    pFree: 'ÜCRETSİZ',
     pPro: 'PRO',
     pLife: 'ÖMÜR BOYU',
     cancel: 'Tek tıkla iptal, soru sorulmaz',
@@ -79,16 +80,16 @@ const TRANSLATIONS = {
       }
     ],
     rows: [
-      ['Çalışma / Sözlük terimleri', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)'],
-      ['Morfem kütüphanesi', '550+ (Tümü)', '550+ (Tümü)'],
-      ['Flashcard · Eşleştirme', 'Sınırsız', 'Sınırsız'],
-      ['Quiz · Morfem Yapıcı', '✓', '✓'],
-      ['İlerleme takibi', 'Açık', 'Açık'],
-      ['Favoriler + aralıklı tekrar', 'Tüm terimler', 'Tüm terimler'],
-      ['Hata defteri (oyun yanlışları)', '✓', '✓'],
-      ['Gelecek modüller dahil', '✓', '✓'],
-      ['3 Gün Ücretsiz Deneme (₺0)', '✓', '– (Doğrudan Satın Alma)'],
-      ['Faturalandırma', 'Yıllık', 'Tek Seferlik (Süresiz)']
+      ['Çalışma / Sözlük terimleri', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)'],
+      ['Morfem kütüphanesi', '50', '550+ (Tümü)', '550+ (Tümü)'],
+      ['Flashcard · Eşleştirme', 'Flashcard sınırsız · Eşleştirme haftada 5', 'Sınırsız', 'Sınırsız'],
+      ['Quiz · Morfem Yapıcı', "Haftada 5'er hak", '✓', '✓'],
+      ['İlerleme takibi', 'Açık', 'Açık', 'Açık'],
+      ['Favoriler + aralıklı tekrar', '20 terim', 'Tüm terimler', 'Tüm terimler'],
+      ['Hata defteri (oyun yanlışları)', '–', '✓', '✓'],
+      ['Gelecek modüller dahil', '–', '✓', '✓'],
+      ['3 Gün Ücretsiz Deneme (₺0)', '–', '✓', '– (Doğrudan Satın Alma)'],
+      ['Faturalandırma', 'Ücretsiz', 'Yıllık', 'Tek Seferlik (Süresiz)']
     ]
   },
   en: {
@@ -111,6 +112,7 @@ const TRANSLATIONS = {
     monthly: 'Monthly',
     yearly: 'Yearly',
     compare: 'FEATURES',
+    pFree: 'FREE',
     pPro: 'PRO',
     pLife: 'LIFETIME',
     cancel: 'Cancel in one click, no questions',
@@ -157,16 +159,16 @@ const TRANSLATIONS = {
       }
     ],
     rows: [
-      ['Study / Glossary terms', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked'],
-      ['Morpheme library', '550+ (All)', '550+ (All)'],
-      ['Flashcard · Matching', 'Unlimited', 'Unlimited'],
-      ['Quiz · Morpheme Builder', '✓', '✓'],
-      ['Progress tracking', 'Unlocked', 'Unlocked'],
-      ['Favorites + spaced repetition', 'All terms', 'All terms'],
-      ['Mistake notebook (game mistakes)', '✓', '✓'],
-      ['Future modules included', '✓', '✓'],
-      ['3-Day Free Trial (₺0)', '✓', '– (Direct Purchase)'],
-      ['Billing', 'Yearly', 'One-time (Lifetime)']
+      ['Study / Glossary terms', '16 Categories (all open)', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked'],
+      ['Morpheme library', '50', '550+ (All)', '550+ (All)'],
+      ['Flashcard · Matching', 'Unlimited Flashcards · Match 5/week', 'Unlimited', 'Unlimited'],
+      ['Quiz · Morpheme Builder', '5 plays/week each', '✓', '✓'],
+      ['Progress tracking', 'On', 'Unlocked', 'Unlocked'],
+      ['Favorites + spaced repetition', '20 terms', 'All terms', 'All terms'],
+      ['Mistake notebook (game mistakes)', '–', '✓', '✓'],
+      ['Future modules included', '–', '✓', '✓'],
+      ['3-Day Free Trial (₺0)', '–', '✓', '– (Direct Purchase)'],
+      ['Billing', 'Free', 'Yearly', 'One-time (Lifetime)']
     ]
   }
 };
@@ -594,6 +596,30 @@ export const PricingView = () => {
           </div>
         </div>
 
+        {/* Karşılaştırma Tablosu (Mobil & Tablet) */}
+        <div className="w-full bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
+          <div className="grid grid-cols-[1.35fr_1fr_1fr_1fr] sm:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-1.5 sm:gap-x-3 p-3 sm:p-5 border-b border-border font-extrabold text-[11px] sm:text-sm tracking-wider text-muted-foreground uppercase bg-muted/30 items-center">
+            <span className="col-span-1">{t.compare}</span>
+            <span className="text-center">{t.pFree}</span>
+            <span className="text-center text-primary font-black">{t.pPro}</span>
+            <span className="text-center">{t.pLife}</span>
+          </div>
+
+          <div className="divide-y divide-border/60">
+            {t.rows.map((r, rIdx) => (
+              <div
+                key={rIdx}
+                className="grid grid-cols-[1.35fr_1fr_1fr_1fr] sm:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-1.5 sm:gap-x-3 p-3 sm:p-5 text-[12px] sm:text-[15px] leading-snug font-semibold text-foreground items-center hover:bg-muted/20 transition-colors"
+              >
+                <span className="col-span-1 text-muted-foreground font-medium break-words">{r[0]}</span>
+                <span className="text-center text-muted-foreground font-semibold break-words">{r[1]}</span>
+                <span className="text-center text-primary font-bold break-words">{r[2]}</span>
+                <span className="text-center text-foreground font-bold break-words">{r[3]}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Güven Rozeti */}
         <div className="text-center font-semibold text-xs text-muted-foreground py-1">
           ✓ {t.cancel} · ✓ {t.vat} · 🔒 {t.secure}
@@ -779,8 +805,9 @@ export const PricingView = () => {
 
         {/* Karşılaştırma Tablosu */}
         <div className="w-full max-w-4xl bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
-          <div className="grid grid-cols-3 p-4 sm:p-5 xl:p-6 2xl:p-7 border-b border-border font-extrabold text-xs sm:text-sm tracking-wider text-muted-foreground uppercase bg-muted/30">
+          <div className="grid grid-cols-[1.35fr_1fr_1fr_1fr] sm:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-1.5 sm:gap-x-3 p-3 sm:p-5 xl:p-6 2xl:p-7 border-b border-border font-extrabold text-[11px] sm:text-sm tracking-wider text-muted-foreground uppercase bg-muted/30 items-center">
             <span className="col-span-1">{t.compare}</span>
+            <span className="text-center">{t.pFree}</span>
             <span className="text-center text-primary font-black">{t.pPro}</span>
             <span className="text-center">{t.pLife}</span>
           </div>
@@ -789,11 +816,12 @@ export const PricingView = () => {
             {t.rows.map((r, rIdx) => (
               <div
                 key={rIdx}
-                className="grid grid-cols-3 p-4 sm:p-5 xl:p-6 text-[14px] sm:text-[15px] xl:text-[16px] font-semibold text-foreground items-center hover:bg-muted/20 transition-colors"
+                className="grid grid-cols-[1.35fr_1fr_1fr_1fr] sm:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-1.5 sm:gap-x-3 p-3 sm:p-5 xl:p-6 text-[12px] sm:text-[15px] xl:text-[16px] leading-snug font-semibold text-foreground items-center hover:bg-muted/20 transition-colors"
               >
-                <span className="col-span-1 text-muted-foreground font-medium">{r[0]}</span>
-                <span className="text-center text-primary font-bold">{r[1]}</span>
-                <span className="text-center text-foreground font-bold">{r[2]}</span>
+                <span className="col-span-1 text-muted-foreground font-medium break-words">{r[0]}</span>
+                <span className="text-center text-muted-foreground font-semibold break-words">{r[1]}</span>
+                <span className="text-center text-primary font-bold break-words">{r[2]}</span>
+                <span className="text-center text-foreground font-bold break-words">{r[3]}</span>
               </div>
             ))}
           </div>
