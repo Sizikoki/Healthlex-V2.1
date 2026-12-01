@@ -66,9 +66,22 @@ export default async function handler(req, res) {
   // ── 3. Plan Parametreleri (body'den — kimlik bilgisi değil, güvenlidir) ───────
   const {
     targetPriceId,
-    prorationBillingMode, // 'prorated_immediately' (yükseltme) | 'full_next_billing_period' (düşürme)
+    plan,
+    prorationBillingMode,
     action                // 'lifetime' → mevcut sub iptal + frontend checkout sinyali
   } = req.body || {};
+
+  // Temel plan artık sunulmuyor — hedef plan Temel ise Paddle ve Firestore'a dokunmadan reddet
+  const PRICE_BASIC = (process.env.PADDLE_PRICE_BASIC || process.env.REACT_APP_PADDLE_PRICE_BASIC || 'pri_01m2c1yyzta4wwxdwf6h5mbyh7').trim().toLowerCase();
+  const normalizedTargetPriceId = typeof targetPriceId === 'string' ? targetPriceId.trim().toLowerCase() : '';
+  const normalizedPlan = typeof plan === 'string' ? plan.trim().toLowerCase() : '';
+  if (
+    (normalizedTargetPriceId && normalizedTargetPriceId === PRICE_BASIC) ||
+    normalizedPlan === 'basic'
+  ) {
+    console.warn(`[Upgrade] Rejected discontinued basic plan request (uid: ${uid})`);
+    return res.status(400).json({ error: 'basic-plan-discontinued' });
+  }
 
   // Lifetime geçişi: action=lifetime ile bildirilir, targetPriceId bu durumda zorunlu değil
   if (action !== 'lifetime') {
@@ -141,11 +154,8 @@ export default async function handler(req, res) {
     });
   }
 
-  // ── 7. Paddle Subscription Update (Yükseltme / Düşürme) ──────────────────────
+  // ── 7. Paddle Subscription Update ────────────────────────────────────────────
   try {
-    // prorationBillingMode:
-    //   Yükseltme (Temel→Pro) → 'prorated_immediately' (frontend gönderir)
-    //   Düşürme   (Pro→Temel) → 'full_next_billing_period' (frontend gönderir, onaylandı)
     const billingMode = prorationBillingMode || 'prorated_immediately';
 
     console.log(`[Upgrade] Updating subscription ${currentSubId} → price ${targetPriceId} | mode: ${billingMode} | uid: ${uid}`);
@@ -160,15 +170,13 @@ export default async function handler(req, res) {
 
     // Firestore planı güncelle — targetPriceId üzerinden plan tipini belirle
     const PRICE_PRO = process.env.PADDLE_PRICE_ID || process.env.REACT_APP_PADDLE_PRICE_ID || 'pri_01m1hbkgmff67g3mght6w6bj2q';
-    const PRICE_BASIC = process.env.PADDLE_PRICE_BASIC || process.env.REACT_APP_PADDLE_PRICE_BASIC || 'pri_01m2c1yyzta4wwxdwf6h5mbyh7';
     const isNowPro = targetPriceId === PRICE_PRO;
-    const isNowBasic = targetPriceId === PRICE_BASIC;
 
     await userDocRef.set({
       isPro: isNowPro,
-      isBasic: isNowBasic && !isNowPro,
-      planType: isNowPro ? 'pro' : (isNowBasic ? 'basic' : 'unknown'),
-      plan: isNowPro ? 'Annual Pro Membership' : (isNowBasic ? 'Basic Plan (Yearly)' : 'Unknown'),
+      isBasic: false,
+      planType: isNowPro ? 'pro' : 'unknown',
+      plan: isNowPro ? 'Annual Pro Membership' : 'Unknown',
       subscriptionStatus: updatedSubscription?.status || 'active',
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });

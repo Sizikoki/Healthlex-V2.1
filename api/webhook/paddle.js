@@ -154,6 +154,33 @@ async function isAlreadyProcessed(db, eventId) {
 }
 
 // ---------------------------------------------------------------------------
+// Basic plan event detector (discontinued plan)
+// ---------------------------------------------------------------------------
+
+/**
+ * Returns true if the Paddle subscription/transaction payload belongs to the
+ * discontinued Basic plan (matched by price ID, customData.planId, or customData.plan).
+ */
+function isBasicEvent(data) {
+  if (!data) return false;
+  const basicPriceId = (process.env.PADDLE_PRICE_BASIC || 'pri_01m2c1yyzta4wwxdwf6h5mbyh7').trim().toLowerCase();
+  const items = Array.isArray(data.items) ? data.items : [];
+  const hasBasicPrice = items.some((item) => {
+    const pid = (item?.price?.id || item?.priceId || '').trim().toLowerCase();
+    return pid && pid === basicPriceId;
+  });
+  if (hasBasicPrice) return true;
+
+  const customPlanId = (data?.customData?.planId || '').trim().toLowerCase();
+  if (customPlanId === 'basic') return true;
+
+  const customPlan = (data?.customData?.plan || '').trim().toLowerCase();
+  if (customPlan.includes('basic')) return true;
+
+  return false;
+}
+
+// ---------------------------------------------------------------------------
 // Main handler
 // ---------------------------------------------------------------------------
 
@@ -238,11 +265,19 @@ export default async function handler(req, res) {
       case 'transaction.completed':
       case 'transaction.paid': {
         const tx = eventData.data;
+        if (isBasicEvent(tx)) {
+          console.warn('[paddle-webhook] Temel plan olayı yok sayıldı', {
+            eventType: eventData.eventType,
+            subscriptionId: tx?.subscriptionId || null,
+            priceId: tx?.items?.[0]?.price?.id || tx?.items?.[0]?.priceId || null,
+            userId: tx?.customData?.userId || null
+          });
+          break;
+        }
         const email = tx?.customer?.email || tx?.customData?.email || tx?.details?.customer?.email;
         const uid = tx?.customData?.userId;
         const plan = tx?.customData?.plan || 'Annual Pro Membership';
         const pid = (tx?.customData?.planId || '').toLowerCase();
-        const isBasic = pid === 'basic' || plan.toLowerCase().includes('basic');
         const isLifetime = pid === 'lifetime' || plan.toLowerCase().includes('lifetime');
         console.log('[Paddle] transaction.completed email:', email, 'plan:', plan, 'isLifetime:', isLifetime);
 
@@ -310,11 +345,19 @@ export default async function handler(req, res) {
       case 'subscription.created':
       case 'subscription.activated': {
         const sub = eventData.data;
+        if (isBasicEvent(sub)) {
+          console.warn('[paddle-webhook] Temel plan olayı yok sayıldı', {
+            eventType: eventData.eventType,
+            subscriptionId: sub?.id || null,
+            priceId: sub?.items?.[0]?.price?.id || sub?.items?.[0]?.priceId || null,
+            userId: sub?.customData?.userId || null
+          });
+          break;
+        }
         const email = sub?.customData?.email || sub?.customer?.email;
         const uid = sub?.customData?.userId;
         const plan = sub?.customData?.plan || 'Annual Pro Membership';
         const pid = (sub?.customData?.planId || '').toLowerCase();
-        const isBasic = pid === 'basic' || plan.toLowerCase().includes('basic');
         const isLifetime = pid === 'lifetime' || plan.toLowerCase().includes('lifetime');
         const status = sub?.status || 'active';
         const isTrialing = status === 'trialing';
@@ -323,8 +366,8 @@ export default async function handler(req, res) {
           uid,
           email,
           {
-            isPro: !isBasic, isBasic, isLifetime,
-            planType: isLifetime ? 'lifetime' : isBasic ? 'basic' : 'pro',
+            isPro: true, isBasic: false, isLifetime,
+            planType: isLifetime ? 'lifetime' : 'pro',
             subscriptionStatus: status, plan,
             paddleSubscriptionId: sub?.id || null,
             paddleCustomerId: sub?.customerId || null,
@@ -361,21 +404,26 @@ export default async function handler(req, res) {
           break;
         }
 
-        const item = sub?.items?.[0];
-        const priceId = (item?.price?.id || '').toLowerCase();
-        const customPlanId = (sub?.customData?.planId || '').toLowerCase();
-        const basicPriceId = (process.env.PADDLE_PRICE_BASIC || 'pri_01m2c1yyzta4wwxdwf6h5mbyh7').toLowerCase();
-        const isBasic = priceId === basicPriceId || customPlanId === 'basic';
-        const isPro = !isBasic && (status === 'active' || status === 'trialing');
+        if (isBasicEvent(sub)) {
+          console.warn('[paddle-webhook] Temel plan olayı yok sayıldı', {
+            eventType: eventData.eventType,
+            subscriptionId: sub?.id || null,
+            priceId: sub?.items?.[0]?.price?.id || sub?.items?.[0]?.priceId || null,
+            userId: sub?.customData?.userId || null
+          });
+          break;
+        }
+
+        const isPro = status === 'active' || status === 'trialing';
 
         await updateUserSubscription(
           sub?.customData?.userId,
           sub?.customData?.email || sub?.customer?.email,
           {
             isPro,
-            isBasic,
-            planType: isBasic ? 'basic' : 'pro',
-            plan: isBasic ? 'Basic Membership' : 'Annual Pro Membership',
+            isBasic: false,
+            planType: 'pro',
+            plan: 'Annual Pro Membership',
             subscriptionStatus: status || 'updated',
             paddleSubscriptionId: sub?.id || null,
             ...(status === 'active' || status === 'trialing' ? { pastDueSince: null } : {})
