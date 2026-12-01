@@ -67,33 +67,39 @@ function useReviewInternal() {
   const isPaid = isLifetime === true || checkIsPro(userData);
   const loaded = uid ? snapshotLoaded : true;
 
+  const libraryIds = useMemo(() => {
+    const map = getTermMap();
+    return Object.keys(cards).filter((id) => map.has(id));
+  }, [cards]);
+
   const favoriteIds = useMemo(
-    () => Object.keys(cards).filter((id) => isFavCard(cards[id])),
-    [cards]
+    () => libraryIds.filter((id) => isFavCard(cards[id])),
+    [cards, libraryIds]
   );
   const mistakeIds = useMemo(
-    () => Object.keys(cards).filter((id) => isMistakeCard(cards[id])),
-    [cards]
+    () => libraryIds.filter((id) => isMistakeCard(cards[id])),
+    [cards, libraryIds]
   );
   const count = Object.keys(cards).length;
+  const visibleCount = libraryIds.length;
   const limit = isPaid ? null : FREE_REVIEW_LIMIT;
   const canAdd = isPaid || count < FREE_REVIEW_LIMIT;
 
   const dueTodayIds = useMemo(() => {
     const now = new Date();
-    return Object.keys(cards)
+    return libraryIds
       .filter((id) => isDueToday(cards[id], now))
       .sort((a, b) => new Date(cards[a]?.due || 0) - new Date(cards[b]?.due || 0));
-  }, [cards]);
+  }, [cards, libraryIds]);
 
   const nextDueIso = useMemo(() => {
     const now = new Date();
-    const future = Object.values(cards)
-      .map((c) => c?.due)
+    const future = libraryIds
+      .map((id) => cards[id]?.due)
       .filter((d) => d && !isDueToday({ due: d }, now))
       .sort();
     return future[0] || null;
-  }, [cards]);
+  }, [cards, libraryIds]);
 
   const writeCard = useCallback(
     async (termId, value) => {
@@ -265,6 +271,7 @@ function useReviewInternal() {
     isPaid,
     cards,
     count,
+    visibleCount,
     limit,
     canAdd,
     favoriteIds,

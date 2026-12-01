@@ -11,9 +11,10 @@ export const generateProgressPdf = async ({
   quizScores = [],
   matchScores = [],
   morphemeScores = [],
-  planName = 'Pro',
+  planName = '',
   isTr = true
 }) => {
+  const displayPlanName = planName && String(planName).trim() ? String(planName).trim() : '-';
   // 16 Kategori Listesi
   const catList = [
     { id: 'skull_bones', name: isTr ? 'Kafatası Kemikleri' : 'Skull Bones' },
@@ -115,7 +116,7 @@ export const generateProgressPdf = async ({
         </div>
         <div>
           <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'Aktif Paket' : 'Plan'}</div>
-          <div style="font-weight: 700; color: #0f766e; margin-top: 2px; text-transform: capitalize;">★ ${planName}</div>
+          <div style="font-weight: 700; color: #0f766e; margin-top: 2px;">${displayPlanName}</div>
         </div>
         <div>
           <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'Kayıt Tarihi' : 'Member Since'}</div>
@@ -288,7 +289,7 @@ export const generateProgressPdf = async ({
       .trim()
       .replace(/[\s\/\\]+/g, '_')
       .replace(/[^a-zA-Z0-9_\u00C0-\u017F-]/g, '');
-    const dateStamp = now.toISOString().split('T')[0];
+    const dateStamp = now.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
     const fileName = `HealthLex-Ilerleme-Raporu-${sanitizedName}-${dateStamp}.pdf`;
 
     pdf.save(fileName);

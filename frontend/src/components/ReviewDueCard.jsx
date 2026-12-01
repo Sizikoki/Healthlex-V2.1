@@ -9,10 +9,10 @@ import { formatDueLabel, FREE_REVIEW_LIMIT } from '@/utils/reviewScheduler';
  * Pro / Ömür Boyu panelinde aynı veri koyu "BUGÜNKÜ TEKRAR" kartında gösterilir.
  */
 export const ReviewDueCard = ({ isTr = true }) => {
-  const { loaded, count, dueTodayCount, nextDueIso, isPaid } = useReview();
+  const { loaded, count, visibleCount, dueTodayCount, nextDueIso, isPaid } = useReview();
   if (!loaded) return null;
 
-  const hasCards = count > 0;
+  const hasCards = visibleCount > 0;
   const title = !hasCards
     ? (isTr ? 'Favori terimlerini aralıklı tekrarla çalış' : 'Review your favorite terms with spaced repetition')
     : dueTodayCount > 0

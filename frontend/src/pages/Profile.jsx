@@ -230,7 +230,15 @@ export const Profile = () => {
       toast.loading(isTr ? 'İlerleme raporun PDF olarak hazırlanıyor...' : 'Generating progress report PDF...', { id: 'export-pdf-toast' });
 
       const terms = getAllTerms();
-      const planTitle = isLifetime ? 'Ömür Boyu (Lifetime)' : isProPlan ? 'Pro Plan' : isBasic ? 'Temel Plan' : isTrialActive ? 'Deneme (Trial)' : 'Ücretsiz';
+      const planTitle = isLifetime
+        ? (isTr ? 'Ömür Boyu' : 'Lifetime')
+        : isTrialActive
+          ? (isTr ? 'Deneme' : 'Trial')
+          : isProPlan
+            ? 'Pro'
+            : isBasic
+              ? (isTr ? 'Temel' : 'Basic')
+              : (isTr ? 'Ücretsiz' : 'Free');
 
       await generateProgressPdf({
         user: effectiveUser,

@@ -1424,21 +1424,21 @@ const ProUserDashboard = ({
                   {isTr ? 'BUGÜNKÜ TEKRAR' : 'TODAY’S REVIEW'}
                 </div>
                 <div className="font-semibold text-2xl sm:text-[28px] leading-[1.2] font-['Lora',Georgia,serif] mt-2 text-white">
-                  {review.count === 0
+                  {review.visibleCount === 0
                     ? (isTr ? 'Favori terimlerinle tekrara başla' : 'Start reviewing your favorite terms')
                     : review.dueTodayCount > 0
                       ? (isTr ? `Bugün ${review.dueTodayCount} terim seni bekliyor` : `${review.dueTodayCount} terms are due today`)
                       : (isTr ? 'Bugünlük tekrarın tamam' : 'You’re done for today')}
                 </div>
                 <div className="font-normal text-[14px] leading-[1.5] text-[#b8c4d9] mt-2 max-w-xl">
-                  {review.count === 0
+                  {review.visibleCount === 0
                     ? (isTr
                         ? 'Terim kartlarındaki kalbe dokun; oyunlarda yanlış yaptığın terimler de buraya kendiliğinden gelir. Her terim, unutmaya başlayacağın zamana göre sana yeniden gelir.'
                         : 'Tap the heart on term cards; terms you miss in games are added automatically. Each term comes back right before you would forget it.')
                     : review.dueTodayCount > 0
                       ? (isTr
-                          ? `Tekrar listende ${review.count} terim var. Tekrar birkaç dakika sürer.`
-                          : `Your review list has ${review.count} terms. Review takes a few minutes.`)
+                          ? `Tekrar listende ${review.visibleCount} terim var. Tekrar birkaç dakika sürer.`
+                          : `Your review list has ${review.visibleCount} terms. Review takes a few minutes.`)
                       : (isTr
                           ? `Sıradaki tekrar: ${formatDueLabel(review.nextDueIso, true)}`
                           : `Next review: ${formatDueLabel(review.nextDueIso, false)}`)}
@@ -1456,10 +1456,10 @@ const ProUserDashboard = ({
 
             {/* Tekrar / Favorilerim Butonu */}
             <Link
-              to={review.count === 0 ? '/study' : review.dueTodayCount > 0 ? '/tekrar' : '/favorilerim'}
+              to={review.visibleCount === 0 ? '/study' : review.dueTodayCount > 0 ? '/tekrar' : '/favorilerim'}
               className="block text-center bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:opacity-95 text-white font-bold text-[15px] py-3.5 px-4 rounded-[12px] shadow-xs transition-all"
             >
-              {review.count === 0
+              {review.visibleCount === 0
                 ? (isTr ? 'Terimlere git →' : 'Browse terms →')
                 : review.dueTodayCount > 0
                   ? (isTr ? 'Bugünkü tekrarını yap →' : 'Start today’s review →')

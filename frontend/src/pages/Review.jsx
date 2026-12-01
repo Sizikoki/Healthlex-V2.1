@@ -20,7 +20,7 @@ export const Review = () => {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
-  const { loaded, dueTodayIds, answerCard, nextDueIso, count, isPaid } = useReview();
+  const { loaded, dueTodayIds, answerCard, nextDueIso, visibleCount, isPaid } = useReview();
 
   // Oturum kuyruğu: sayfa açıldığında bugün vadesi gelen terimlerle bir kez kurulur
   const [queue, setQueue] = useState(null);
@@ -109,7 +109,7 @@ export const Review = () => {
               : `You reviewed ${reviewedIds.size} terms · answered "I know" ${knownCount} times.`}
           </p>
         )}
-        {count === 0 ? (
+        {visibleCount === 0 ? (
           <p className="text-[13px] text-[#6b7a90] dark:text-muted-foreground max-w-sm">
             {isTr
               ? (isPaid
@@ -135,11 +135,11 @@ export const Review = () => {
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <Link
-            to={count === 0 ? '/study' : '/favorilerim'}
+            to={visibleCount === 0 ? '/study' : '/favorilerim'}
             className="inline-flex items-center justify-center gap-1.5 border border-[#d5dbe7] dark:border-border text-[#0f1b33] dark:text-foreground font-bold text-[14px] py-3 px-5 rounded-[12px] hover:bg-muted"
           >
             <Heart className="w-4 h-4" aria-hidden="true" />
-            {count === 0 ? (isTr ? 'Terimlere git' : 'Browse terms') : (isTr ? 'Favorilerim' : 'My favorites')}
+            {visibleCount === 0 ? (isTr ? 'Terimlere git' : 'Browse terms') : (isTr ? 'Favorilerim' : 'My favorites')}
           </Link>
         </div>
       </div>
