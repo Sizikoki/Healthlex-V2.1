@@ -1,0 +1,41 @@
+export const VIZE_QUIZZES = {
+  'konu-anlatimi-1': {
+    baslik: 'Konu Anlatımı 1 · Vize Soruları',
+    altBaslik: 'Terimin yapısı, kaynaştırma ünlüsü ve sondan başa çözümleme',
+    sorular: [
+      { kaynak: 'site', soru: 'Bir tıbbi terim çözümlenirken anlam genellikle hangi parçadan başlanarak kurulur?',
+        siklar: ['Ön ek', 'İlk kök', 'Son ek', 'Kaynaştırma ünlüsü', 'Son kök'], dogru: 2,
+        aciklama: 'Son ek terimin türünü söyler (iltihap mı, büyüme mi, bilim dalı mı). Önce son eki okursun, sonra başa doğru ilerlersin.' },
+      { kaynak: 'video', soru: '"Kalbin büyümesi" anlamına gelen terim hangisidir?',
+        siklar: ['Cardiology', 'Cardiomegaly', 'Carditis', 'Cardialgia', 'Tachycardia'], dogru: 1,
+        parcalar: [['cardi/o','kok','kalp'],['-megaly','son_ek','büyüme']],
+        aciklama: '-megaly büyüme, cardi/o kalp. Cardiology bilim dalı, carditis iltihap, cardialgia ağrı, tachycardia hızlı kalp atımıdır.' },
+      { kaynak: 'site', soru: 'Aşağıdaki son ek–anlam eşleştirmelerinden hangisi yanlıştır?',
+        siklar: ['-itis: iltihap', '-ectomy: cerrahi olarak çıkarma', '-tomy: kesi', '-megaly: büyüme', '-algia: tümör'], dogru: 4,
+        aciklama: '-algia ağrı demektir (neuralgia: sinir ağrısı). Tümör anlamını -oma verir.' },
+      { kaynak: 'video', soru: 'Pericarditis teriminin anlamı nedir?',
+        siklar: ['Kalp kası iltihabı', 'Kalp iç zarı iltihabı', 'Kalbi saran zarın iltihabı', 'Kalbin büyümesi', 'Kalp ağrısı'], dogru: 2,
+        parcalar: [['peri-','on_ek','çevresi'],['cardi/o','kok','kalp'],['-itis','son_ek','iltihap']],
+        aciklama: 'Sondan başla: -itis iltihap, cardi kalp, peri- çevresi. Kalp kası iltihabı myocarditis, kalp iç zarı iltihabı endocarditis olurdu.' },
+      { kaynak: 'video', soru: 'Aşağıdaki terimlerin hangisinde kök ile son ek arasına kaynaştırma ünlüsü gelmemiştir?',
+        siklar: ['Gastroscopy', 'Cardiology', 'Neuritis', 'Osteopathy', 'Neurology'], dogru: 2,
+        aciklama: '-itis ünlüyle başladığı için araya "o" girmez: neur + itis. Diğerlerinde son ek ünsüzle başladığı için "o" gelir: gastr-o-scopy, cardi-o-logy.' },
+      { kaynak: 'site', soru: 'Aşağıdaki terimlerden hangisi iki kök içerir?',
+        siklar: ['Gastritis', 'Hepatomegaly', 'Osteoarthritis', 'Neuralgia', 'Hypertrophy'], dogru: 2,
+        parcalar: [['oste/o','kok','kemik'],['arthr/o','kok','eklem'],['-itis','son_ek','iltihap']],
+        aciklama: 'Osteoarthritis: oste (kemik) + arthr (eklem) + -itis. Diğer seçeneklerde tek kök var.' },
+      { kaynak: 'site', soru: 'Aşağıdaki terimlerin hangisinde ön ek "yokluk" anlamı taşır?',
+        siklar: ['Hypertension', 'Anemia', 'Tachycardia', 'Endoscopy', 'Pericardium'], dogru: 1,
+        parcalar: [['an-','on_ek','yokluk'],['em','kok','kan'],['-ia','son_ek','durum']],
+        aciklama: 'an- yokluk, em kan, -ia durum. hyper- fazlalık, tachy- hızlı, endo- içinde, peri- çevresi demektir.' },
+      { kaynak: 'video', soru: 'Gastroenterology terimiyle ilgili hangisi yanlıştır?',
+        siklar: ['gastr kök, mide anlamındadır', 'enter kök, ince bağırsak anlamındadır', '-logy son ek, bilim dalı anlamındadır', 'Terimde iki kaynaştırma ünlüsü vardır', 'Terimde bir ön ek bulunur'], dogru: 4,
+        parcalar: [['gastr/o','kok','mide'],['enter/o','kok','ince bağırsak'],['-logy','son_ek','bilim dalı']],
+        aciklama: 'Yapı: kök + o + kök + o + son ek (gastr-o-enter-o-logy). Terimde ön ek yok.' },
+      { kaynak: 'video', soru: 'Hepatosplenomegaly için hangisi doğrudur?',
+        siklar: ['Bir ön ek ve bir kökten oluşur', 'İki kök ve bir son ek içerir; anlamı karaciğer ve dalağın büyümesidir', 'İki kök içerir; anlamı karaciğer ve dalak iltihabıdır', 'Bir kök ve iki son ekten oluşur', '"hepat" ön ek, "splen" köktür'], dogru: 1,
+        parcalar: [['hepat/o','kok','karaciğer'],['splen/o','kok','dalak'],['-megaly','son_ek','büyüme']],
+        aciklama: '-megaly büyüme, hepat/o karaciğer, splen/o dalak. C şıkkı son eke bakmadan okuyanlar için tuzak: iltihap -itis olurdu.' }
+    ]
+  }
+};
