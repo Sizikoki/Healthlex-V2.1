@@ -94,6 +94,20 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Vize testleri ilerlemesi: kullanıcı başına tek belge (user_vize/{uid})
+    // quizzes: { "<slug>": { answers: { "<soru kodu>": şık }, current, lastScore, bestScore, attempts, completedAt, updatedAt } }
+    match /user_vize/{userId} {
+      function validVizeShape() {
+        return request.resource.data.keys().hasOnly(['userId', 'quizzes', 'updatedAt'])
+          && request.resource.data.userId == userId
+          && request.resource.data.quizzes is map
+          && request.resource.data.quizzes.size() <= 50;
+      }
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validVizeShape();
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
