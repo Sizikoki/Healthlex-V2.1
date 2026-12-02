@@ -1,7 +1,22 @@
+// İsimlendirme kuralı: başlık ve adres (slug) konunun adından gelir, bir kez konur ve
+// değişmez (slug, user_vize kaydındaki anahtardır). Videoyla bağ `video` etiketiyle kurulur.
+// Testler `deste` alanına göre gruplanır; /vize sayfası birden fazla deste olunca
+// desteleri ayrı başlıklar halinde gösterir.
+
+// Eski adresler → yeni adresler (paylaşılmış linkler kırılmasın diye)
+export const VIZE_SLUG_ALIASES = {
+  'konu-anlatimi-1': 'terimin-yapisi',
+};
+
+// Destelerin görünme sırası (listede olmayan desteler sona eklenir)
+export const VIZE_DESTE_SIRASI = ['Temel Kavramlar'];
+
 export const VIZE_QUIZZES = {
-  'konu-anlatimi-1': {
-    baslik: 'Konu Anlatımı 1 · Vize Soruları',
-    altBaslik: 'Terimin yapısı, kaynaştırma ünlüsü ve sondan başa çözümleme',
+  'terimin-yapisi': {
+    baslik: 'Terimin Yapısı ve Çözümleme',
+    altBaslik: 'Ön ek, kök, son ek, kaynaştırma ünlüsü ve sondan başa çözümleme',
+    deste: 'Temel Kavramlar',
+    video: 'Konu Anlatımı 1',
     // Yayın bayrağı: false iken test yalnızca doğrudan linkle açılır, noindex olur,
     // /vize listesinde, rehberde ve oyunlar sayfasında görünmez (önizleme: ?onizleme=1).
     // Yayın günü true yapılır.

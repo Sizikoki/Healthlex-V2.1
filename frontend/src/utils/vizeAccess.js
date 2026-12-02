@@ -32,6 +32,8 @@ export const getVisibleVizeQuizzes = () => {
       slug,
       baslik: quiz.baslik,
       altBaslik: quiz.altBaslik,
+      deste: quiz.deste || 'Diğer',
+      video: quiz.video || null,
       yayinda: Boolean(quiz.yayinda),
       sorular: Array.isArray(quiz.sorular) ? quiz.sorular : [],
     }));

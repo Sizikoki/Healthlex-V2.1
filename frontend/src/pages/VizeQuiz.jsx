@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, deleteField, increment, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '@/firebase/config';
-import { VIZE_QUIZZES } from '@/data/vizeQuizzes';
+import { VIZE_QUIZZES, VIZE_SLUG_ALIASES } from '@/data/vizeQuizzes';
 import { MorphemeBadge } from '@/pages/Guide/components/MorphemeBadge';
 
 // İlerleme kaydı: Firestore user_vize/{uid} → { userId, quizzes: { "<slug>": {...} }, updatedAt }
@@ -23,7 +23,9 @@ const soruKodu = (soru, idx) => soru.kod || `q${idx + 1}`;
 
 export const VizeQuiz = () => {
   const { slug } = useParams();
+  const { search } = useLocation();
   const quiz = VIZE_QUIZZES[slug];
+  const aliasSlug = VIZE_SLUG_ALIASES[slug];
 
   const [authState, setAuthState] = useState({ user: null, loading: true });
   const [progressLoading, setProgressLoading] = useState(true);
@@ -50,7 +52,7 @@ export const VizeQuiz = () => {
     if (!quiz) return undefined;
 
     const prevTitle = document.title;
-    document.title = 'Konu Anlatımı 1 Vize Soruları | HealthLexMed';
+    document.title = `${quiz.baslik} · Vize Soruları | HealthLexMed`;
 
     let meta = document.querySelector('meta[name="robots"]');
     const hadMeta = Boolean(meta);
@@ -152,6 +154,10 @@ export const VizeQuiz = () => {
     [uid, slug]
   );
 
+  if (aliasSlug) {
+    return <Navigate to={`/vize/${aliasSlug}${search}`} replace />;
+  }
+
   if (!quiz || sorular.length === 0) {
     return <Navigate to="/" replace />;
   }
@@ -237,6 +243,11 @@ export const VizeQuiz = () => {
       <p className="m-0 font-medium text-[14px] sm:text-[15px] leading-[1.45] text-[#cbd5e1]">
         {quiz.altBaslik}
       </p>
+      {quiz.video && (
+        <p className="m-0 font-semibold text-[12px] sm:text-[13px] leading-[1.4] text-[#94a3b8]">
+          📺 {quiz.video} videosunun soruları
+        </p>
+      )}
     </div>
   );
 
@@ -541,7 +552,7 @@ export const VizeQuiz = () => {
                     Rehberde konuyu tekrar et →
                   </Link>
                   <Link
-                    to="/games?from=vize-ka1"
+                    to={`/games?from=vize-${slug}`}
                     className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-[20px] py-[12px] rounded-[11px] bg-[#2563eb] text-white font-['Nunito',sans-serif] font-extrabold text-[15px] leading-[1.3] text-center hover:bg-[#1d4ed8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2"
                   >
                     Oyunlarla pekiştir →

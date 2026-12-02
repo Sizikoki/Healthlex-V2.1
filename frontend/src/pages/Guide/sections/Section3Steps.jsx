@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { isVizeVisible } from '@/utils/vizeAccess';
 import { VIZE_QUIZZES } from '@/data/vizeQuizzes';
 
-const VIZE_SLUG = 'konu-anlatimi-1';
+const VIZE_SLUG = 'terimin-yapisi';
 
 export const Section3Steps = () => {
   return (
@@ -227,7 +227,7 @@ export const Section3Steps = () => {
           </div>
           <div className="p-[16px] sm:p-[20px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-[12px]">
             <p className="m-0 font-normal text-[15px] leading-[1.6] text-[#475569]">
-              Terimin yapısı, kaynaştırma ünlüsü ve sondan başa çözümleme. İlerlemen hesabına kaydedilir.
+              {VIZE_QUIZZES[VIZE_SLUG]?.baslik}. İlerlemen hesabına kaydedilir.
             </p>
             <Link
               to={`/vize/${VIZE_SLUG}`}
