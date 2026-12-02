@@ -57,8 +57,8 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
     } else if (result === 'limit') {
       toast.error(
         isTr
-          ? `Ücretsiz hesapta en fazla ${FREE_REVIEW_LIMIT} favori terim tutabilirsin. Pro ile sınırsız.`
-          : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} favorite terms. Unlimited with Pro.`,
+          ? `Ücretsiz hesapta listende en fazla ${FREE_REVIEW_LIMIT} terim olabilir (hata defteri dahil). Yer açmak için Favorilerim'den terim çıkarabilirsin.`
+          : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} terms (mistake notebook included). Remove a term in My Favorites to free up space.`,
         {
           action: {
             label: isTr ? 'Tarifeler' : 'Pricing',

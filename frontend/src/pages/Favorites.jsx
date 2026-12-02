@@ -112,8 +112,12 @@ export const Favorites = () => {
                     ? `${favCount} favori · ${mistakeCount} hata defterinde`
                     : `${favCount} favorites · ${mistakeCount} in mistake notebook`)
                 : (isTr
-                    ? `${count} / ${FREE_REVIEW_LIMIT} terim · Pro ile sınırsız`
-                    : `${count} / ${FREE_REVIEW_LIMIT} terms · Unlimited with Pro`)}
+                    ? (mistakeCount > 0
+                        ? `${count} / ${FREE_REVIEW_LIMIT} terim (${mistakeCount} tanesi hata defterinden) · Pro ile sınırsız`
+                        : `${count} / ${FREE_REVIEW_LIMIT} terim · Pro ile sınırsız`)
+                    : (mistakeCount > 0
+                        ? `${count} / ${FREE_REVIEW_LIMIT} terms (${mistakeCount} from mistake notebook) · Unlimited with Pro`
+                        : `${count} / ${FREE_REVIEW_LIMIT} terms · Unlimited with Pro`))}
             </span>
           </div>
           <button
@@ -130,8 +134,8 @@ export const Favorites = () => {
         {overLimit && (
           <div className="rounded-[12px] border border-amber-200 bg-amber-50 text-amber-900 text-[13px] leading-relaxed p-4">
             {isTr
-              ? `Ücretsiz hesapta listede en fazla ${FREE_REVIEW_LIMIT} terim tutulabiliyor. Mevcut ${count} terimini tekrar etmeye devam edebilirsin; ${FREE_REVIEW_LIMIT}'nin altına inene kadar yeni favori ekleyemezsin.`
-              : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} terms in the list. You can keep reviewing your ${count} terms, but can’t add new favorites until you are below ${FREE_REVIEW_LIMIT}.`}
+              ? `Ücretsiz hesapta listede en fazla ${FREE_REVIEW_LIMIT} terim tutulabiliyor. Mevcut ${count} terimini tekrar etmeye devam edebilirsin; ${FREE_REVIEW_LIMIT}'nin altına inene kadar yeni favori ekleyemezsin.${mistakeCount > 0 ? ' Hata defterindeki terimler de bu sayıya dahil; hata defterinden terim çıkararak da yer açabilirsin.' : ''}`
+              : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} terms in the list. You can keep reviewing your ${count} terms, but can’t add new favorites until you are below ${FREE_REVIEW_LIMIT}.${mistakeCount > 0 ? ' Terms in your mistake notebook count too; removing terms from it also frees up space.' : ''}`}
           </div>
         )}
 

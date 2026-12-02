@@ -27,6 +27,7 @@ export const Review = () => {
   const [revealed, setRevealed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [reviewedIds, setReviewedIds] = useState(() => new Set());
+  const [answeredIds, setAnsweredIds] = useState(() => new Set());
   const [knownCount, setKnownCount] = useState(0);
   const sessionSize = useRef(0);
 
@@ -53,6 +54,7 @@ export const Review = () => {
     setSaving(false);
     setRevealed(false);
     setReviewedIds((prev) => new Set(prev).add(currentId));
+    setAnsweredIds((prev) => new Set(prev).add(currentId));
     if (known) setKnownCount((n) => n + 1);
     if (next?.cleared) {
       toast.success(
@@ -146,37 +148,56 @@ export const Review = () => {
     );
   }
 
-  const remainingUnique = new Set(queue).size;
+  const queueSet = new Set(queue);
+  const remainingUnique = queueSet.size;
   const progressDone = Math.max(0, sessionSize.current - remainingUnique);
+  const inLearning = [...queueSet].filter((id) => answeredIds.has(id)).length;
+  const barValue = sessionSize.current ? ((progressDone + inLearning * 0.5) / sessionSize.current) * 100 : 0;
 
   return shell(
     <>
       {/* Üst çubuk: çıkış + ilerleme */}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          aria-label={isTr ? 'Tekrardan çık' : 'Exit review'}
-          className="w-10 h-10 rounded-xl border border-[#d5dbe7] dark:border-border flex items-center justify-center text-[#6b7a90] hover:bg-muted cursor-pointer"
-        >
-          <X className="w-5 h-5" aria-hidden="true" />
-        </button>
-        <div className="flex-1 h-2 rounded-full bg-[#e5e9f2] dark:bg-muted overflow-hidden">
-          <div
-            className="h-full bg-[#0f766e] transition-all duration-300"
-            style={{ width: `${sessionSize.current ? (progressDone / sessionSize.current) * 100 : 0}%` }}
-          />
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label={isTr ? 'Tekrardan çık' : 'Exit review'}
+            className="w-10 h-10 rounded-xl border border-[#d5dbe7] dark:border-border flex items-center justify-center text-[#6b7a90] hover:bg-muted cursor-pointer"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <div className="flex-1 h-2 rounded-full bg-[#e5e9f2] dark:bg-muted overflow-hidden">
+            <div
+              className="h-full bg-[#0f766e] transition-all duration-300"
+              style={{ width: `${barValue}%` }}
+            />
+          </div>
+          <span className="text-[12px] font-bold text-[#6b7a90] tabular-nums">
+            {progressDone} / {sessionSize.current}
+          </span>
         </div>
-        <span className="text-[12px] font-bold text-[#6b7a90] tabular-nums">
-          {progressDone} / {sessionSize.current}
-        </span>
+        {inLearning > 0 && (
+          <p className="text-[12px] text-[#6b7a90] dark:text-muted-foreground">
+            {isTr
+              ? 'Yeni ve bilinmeyen terimler pekişmesi için birkaç dakika sonra bu oturumda bir kez daha gelir.'
+              : 'New and missed terms come back once more in this session after a few minutes to help them stick.'}
+          </p>
+        )}
       </div>
 
       {/* Kart */}
       <div className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[18px] p-6 sm:p-8 min-h-[300px] flex flex-col gap-4 shadow-xs">
-        <span className="font-extrabold text-[11px] tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-          {isTr ? 'BU TERİMİ HATIRLIYOR MUSUN?' : 'DO YOU REMEMBER THIS TERM?'}
-        </span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-extrabold text-[11px] tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
+            {isTr ? 'BU TERİMİ HATIRLIYOR MUSUN?' : 'DO YOU REMEMBER THIS TERM?'}
+          </span>
+          {answeredIds.has(currentId) && (
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#0f766e]/10 text-[#0f766e]">
+              {isTr ? 'İkinci kez' : 'Again'}
+            </span>
+          )}
+        </div>
         <h1 lang="la" className="font-['Lora',Georgia,serif] font-semibold text-[28px] sm:text-[32px] leading-tight text-[#0f1b33] dark:text-foreground break-words">
           {term.term}
         </h1>
