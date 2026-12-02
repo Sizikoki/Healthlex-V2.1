@@ -40,6 +40,7 @@ import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/te
 import { getTermsByCategory } from '@/data/medicalTerms';
 import { TOTAL_MORPHEMES, PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
 import { ReviewDueCard } from '@/components/ReviewDueCard';
+import { VizeResumeCard } from '@/components/VizeResumeCard';
 import { useReview } from '@/hooks/useReview';
 import { formatDueLabel } from '@/utils/reviewScheduler';
 
@@ -291,6 +292,9 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
 
         {/* Bugün tekrar edilecek (Favorilerim + aralıklı tekrar) */}
         <ReviewDueCard isTr={isTr} />
+
+        {/* Yarım kalan vize testi (yalnızca yarım test varsa görünür) */}
+        <VizeResumeCard />
 
         {/* 4'lü Kota ve Limit Özet Şeridi */}
         <div className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[14px] p-4 sm:p-[18px_24px] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 shadow-xs">
@@ -841,6 +845,9 @@ const ProUserDashboard = ({
             </Link>
           </div>
         )}
+
+        {/* Yarım kalan vize testi (yalnızca yarım test varsa görünür) */}
+        <VizeResumeCard />
 
         {/* 2'Lİ ÜST IZGARA: BUGÜNKÜ TEKRAR & SEVİYE VE SERİ */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] xl:grid-cols-[1.35fr_1fr] gap-5 xl:gap-6 items-stretch">
