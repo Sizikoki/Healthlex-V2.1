@@ -177,41 +177,39 @@ export const VizeQuiz = () => {
           <div className="p-[18px] sm:p-[24px] flex flex-col gap-[16px]">
             {!isFinished ? (
               <>
-                {/* İlerleme Noktaları */}
+                {/* İlerleme Çubuğu (her soru bir bölme; 40 soruda da mobilde taşmaz) */}
                 <div className="flex items-center justify-between gap-[12px]">
                   <div
-                    className="flex items-center gap-[8px]"
+                    className="flex-1 min-w-0 flex items-center gap-[2px]"
                     role="list"
                     aria-label="Soru ilerlemesi"
                   >
                     {sorular.map((_, idx) => {
                       const pastAnswer = answers[idx];
-                      let dotClass = 'w-[10px] h-[10px] bg-[#cbd5e1]';
-                      let dotLabel = `Soru ${idx + 1}`;
+                      let segClass = 'bg-[#cbd5e1]';
+                      let segLabel = `Soru ${idx + 1}`;
 
                       if (pastAnswer) {
-                        dotClass = pastAnswer.isCorrect
-                          ? 'w-[10px] h-[10px] bg-[#16a34a]'
-                          : 'w-[10px] h-[10px] bg-[#dc2626]';
-                        dotLabel = pastAnswer.isCorrect
+                        segClass = pastAnswer.isCorrect ? 'bg-[#16a34a]' : 'bg-[#dc2626]';
+                        segLabel = pastAnswer.isCorrect
                           ? `Soru ${idx + 1}: doğru`
                           : `Soru ${idx + 1}: yanlış`;
                       } else if (idx === currentIndex) {
-                        dotClass = 'w-[24px] h-[10px] bg-[#0f766e]';
-                        dotLabel = `Soru ${idx + 1}: şu anki soru`;
+                        segClass = 'bg-[#0f766e]';
+                        segLabel = `Soru ${idx + 1}: şu anki soru`;
                       }
 
                       return (
                         <span
                           key={idx}
                           role="listitem"
-                          aria-label={dotLabel}
-                          className={`rounded-full transition-all duration-200 ${dotClass}`}
+                          aria-label={segLabel}
+                          className={`flex-1 min-w-[3px] h-[8px] rounded-full transition-colors duration-200 ${segClass}`}
                         />
                       );
                     })}
                   </div>
-                  <span className="font-bold text-[12px] text-[#64748b]">
+                  <span className="shrink-0 font-bold text-[12px] text-[#64748b]">
                     {currentIndex + 1} / {sorular.length}
                   </span>
                 </div>
