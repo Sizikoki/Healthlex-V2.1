@@ -147,8 +147,6 @@ export const HomePricingSection = () => {
 
     const planTitle = plan.id === 'pro'
       ? 'Annual Pro Membership'
-      : plan.id === 'basic'
-      ? 'Basic Plan (Yearly)'
       : 'Lifetime Membership';
 
     const priceId = getPriceIdForPlan(plan.id);

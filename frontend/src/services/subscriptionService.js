@@ -5,8 +5,6 @@
  * Dashboard.jsx ve Pricing.jsx AYNI bu fonksiyonu kullanır — kopyala-yapıştır mantık yok.
  *
  * Desteklenen yönler:
- *   basic  → pro       : Paddle subscriptions.update (prorated_immediately)
- *   pro    → basic     : Paddle subscriptions.update (full_next_billing_period)
  *   any    → lifetime  : Paddle subscriptions.cancel → openPaddleCheckout (Lifetime)
  *   null   → any       : openPaddleCheckout (yeni abonelik)
  */
@@ -15,7 +13,7 @@ import { auth } from '@/firebase/config';
 import { getPriceIdForPlan, openPaddleCheckout, IS_PAYMENT_ACTIVE } from '@/services/paddle';
 
 // Planlar arasındaki hiyerarşi: yüksek indeks = daha kapsamlı plan
-const PLAN_RANK = { basic: 1, pro: 2, lifetime: 3 };
+const PLAN_RANK = { pro: 2, lifetime: 3 };
 
 /**
  * Plan değişikliği yapar — yükseltme, düşürme veya Lifetime geçişi.
@@ -23,8 +21,8 @@ const PLAN_RANK = { basic: 1, pro: 2, lifetime: 3 };
  * @param {object} options
  * @param {import('firebase/auth').User} options.firebaseUser   - Firebase Auth kullanıcısı (getIdToken için)
  * @param {object}  options.firestoreData   - Firestore kullanıcı belgesi (paddleSubscriptionId için)
- * @param {string}  options.targetPlanKey   - 'basic' | 'pro' | 'lifetime'
- * @param {string}  options.currentPlanKey  - 'basic' | 'pro' | 'lifetime' | null
+ * @param {string}  options.targetPlanKey   - 'pro' | 'lifetime'
+ * @param {string}  options.currentPlanKey  - 'pro' | 'lifetime' | null
  * @param {boolean} options.isTr            - Türkçe mi?
  * @returns {Promise<{ success: boolean, requiresCheckout?: boolean, error?: string }>}
  */
@@ -180,7 +178,6 @@ async function _handleLifetimeTransition({ firebaseUser, firestoreData, isTr }) 
 async function _openCheckout({ firebaseUser, targetPlanKey, isTr }) {
   const planTitles = {
     pro: 'Annual Pro Membership',
-    basic: 'Basic Plan (Yearly)',
     lifetime: 'Lifetime Membership'
   };
 

@@ -32,7 +32,7 @@ export const MatchGame = () => {
   const [currentUid, setCurrentUid] = useState(initialUid);
   const [userIsLoggedIn, setUserIsLoggedIn] = useState(() => Boolean(previewRole || initialUid || isLoggedIn()));
   const [isPro, setIsPro] = useState(() => previewRole === 'pro' || checkIsPro(localUser));
-  const [hasPlan, setHasPlan] = useState(previewRole === 'pro' || previewRole === 'basic' || checkHasPaidPlan(localUser));
+  const [hasPlan, setHasPlan] = useState(previewRole === 'pro' || checkHasPaidPlan(localUser));
   const [hasActiveRound, setHasActiveRound] = useState(false);
   const [trialTick, setTrialTick] = useState(0);
   const pendingConsumeRef = useRef(true);

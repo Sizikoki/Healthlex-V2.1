@@ -296,12 +296,9 @@ export const TrialDashboardView = ({ user: propUser, userData: propUserData }) =
 
   // Yenilenmiş, ferah ve dinamik Kilit Kartı Bileşeni
   const ProLockCard = ({ text, badge = 'PRO', ctaText = null }) => {
-    const isBasicOrBoth = badge.includes('TEMEL') || badge.includes('BASIC');
-    const badgeBg = isBasicOrBoth
-      ? 'bg-gradient-to-r from-sky-600 to-blue-600 text-white'
-      : 'bg-gradient-to-r from-amber-500 via-purple-600 to-violet-600 text-white';
+    const badgeBg = 'bg-gradient-to-r from-amber-500 via-purple-600 to-violet-600 text-white';
 
-    const buttonText = ctaText || (isBasicOrBoth ? (isTr ? 'Plan Seç →' : 'Choose Plan →') : t.goPro);
+    const buttonText = ctaText || t.goPro;
 
     return (
       <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6 bg-[#f5f7fb]/75 dark:bg-background/75 backdrop-blur-[2px]">

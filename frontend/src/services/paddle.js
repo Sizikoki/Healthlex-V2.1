@@ -23,18 +23,12 @@ export const PADDLE_PRICE_ID =
   process.env.REACT_APP_PADDLE_PRICE_PRO ||
   'pri_01m1hbkgmff67g3mght6w6bj2q';
 
-export const PADDLE_PRICE_BASIC =
-  process.env.REACT_APP_PADDLE_PRICE_BASIC ||
-  process.env.PADDLE_PRICE_BASIC ||
-  'pri_01m2c1yyzta4wwxdwf6h5mbyh7';
-
 export const PADDLE_PRICE_LIFETIME =
   process.env.REACT_APP_PADDLE_PRICE_LIFETIME ||
   process.env.PADDLE_PRICE_LIFETIME ||
   PADDLE_PRICE_ID;
 
 export const getPriceIdForPlan = (planId) => {
-  if (planId === 'basic') return PADDLE_PRICE_BASIC;
   if (planId === 'lifetime') return PADDLE_PRICE_LIFETIME;
   return PADDLE_PRICE_ID;
 };
@@ -92,7 +86,7 @@ export const getPaddle = async () => {
             const planId = pendingCheckoutPlan || event?.data?.custom_data?.planId;
             const totalVal = event?.data?.totals?.total;
             const isZeroCharge = totalVal === 0 || totalVal === '0' || totalVal === '0.00' || totalVal === undefined;
-            const isTrial = planId !== 'lifetime' && (planId === 'basic' || planId === 'pro' || isZeroCharge || pendingCheckoutPlan !== 'lifetime');
+            const isTrial = planId !== 'lifetime' && (planId === 'pro' || isZeroCharge || pendingCheckoutPlan !== 'lifetime');
             const msgTr = isTrial
               ? 'Deneme sürecine başarıyla başladın! Hoş geldin 🎉'
               : 'Ödemen başarıyla tamamlandı! Hoş geldin 🎉';
@@ -138,13 +132,13 @@ export const getPaddle = async () => {
         if (typeof window !== 'undefined') {
           window.Paddle = paddle;
           if (process.env.NODE_ENV !== 'production') {
-            window.__triggerPaddleCheckoutCompleted = (plan = 'basic', mockData = {}) => {
+            window.__triggerPaddleCheckoutCompleted = (plan = 'pro', mockData = {}) => {
               pendingCheckoutPlan = plan;
               const isEn = localStorage.getItem('healthlex_lang') === 'en';
               const planId = plan;
               const totalVal = mockData?.totals?.total;
               const isZeroCharge = totalVal === 0 || totalVal === '0' || totalVal === '0.00' || totalVal === undefined;
-              const isTrial = planId !== 'lifetime' && (planId === 'basic' || planId === 'pro' || isZeroCharge);
+              const isTrial = planId !== 'lifetime' && (planId === 'pro' || isZeroCharge);
               const msgTr = isTrial
                 ? 'Deneme sürecine başarıyla başladın! Hoş geldin 🎉'
                 : 'Ödemen başarıyla tamamlandı! Hoş geldin 🎉';
@@ -311,7 +305,7 @@ export const openPaddleCheckout = async ({
     const activePriceId = priceId || PADDLE_PRICE_ID;
     pendingCheckoutPlan =
       customData?.planId ||
-      (activePriceId === PADDLE_PRICE_BASIC ? 'basic' : activePriceId === PADDLE_PRICE_LIFETIME ? 'lifetime' : 'pro');
+      (activePriceId === PADDLE_PRICE_LIFETIME ? 'lifetime' : 'pro');
 
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const resolvedSuccessUrl = successUrl || (origin ? `${origin}/welcome?plan=${pendingCheckoutPlan}` : `/welcome?plan=${pendingCheckoutPlan}`);

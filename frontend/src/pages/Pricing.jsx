@@ -7,7 +7,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { openPaddleCheckout, getPriceIdForPlan, PADDLE_PRICE_ID, IS_PAYMENT_ACTIVE } from '@/services/paddle';
 import { changePlan } from '@/services/subscriptionService';
-import { checkIsPro, getPreviewRole } from '@/utils/planAccess';
+import { checkIsPro, isLegacyBasic, getPreviewRole } from '@/utils/planAccess';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { toast } from 'sonner';
 
@@ -211,7 +211,7 @@ export const PricingView = () => {
   // Plan ve Pro Durumu Kontrolü (Firestore canlı dinleme + localStorage fallback)
   useEffect(() => {
     if (previewRole) {
-      setUserData({ isPro: previewRole === 'pro', isBasic: previewRole === 'basic' });
+      setUserData({ isPro: previewRole === 'pro' });
       return;
     }
     const uid = userUid || auth?.currentUser?.uid;
@@ -246,7 +246,7 @@ export const PricingView = () => {
     }
   }, [previewRole, userUid]);
 
-  // Kullanıcının mevcut planının tespiti (subscriptionStatus, plan, isLifetime, isBasic, isPro)
+  // Kullanıcının mevcut planının tespiti (subscriptionStatus, plan, isLifetime, isPro)
   const userCurrentPlan = useMemo(() => {
     const data = userData || (currentUser?.uid ? currentUser : null) || getUser() || {};
     
@@ -257,19 +257,19 @@ export const PricingView = () => {
       (data.plan || '').toLowerCase().includes('ömür');
     if (isLifetime) return 'lifetime';
 
+    // Eski Temel plan kaydı: aktif ücretli plan sayılmaz
+    if (isLegacyBasic(data)) return null;
+
     const subStatus = (data.subscriptionStatus || '').toLowerCase();
-    const isBasicFlag = data.isBasic === true || data.planType === 'basic' || (data.plan || '').toLowerCase().includes('basic') || (data.plan || '').toLowerCase().includes('temel');
     const isProFlag = data.isPro === true || data.planType === 'pro' || (data.plan || '').toLowerCase().includes('pro');
 
     // Aktif abonelik kontrolü
-    const hasActiveSubscription = subStatus === 'active' || subStatus === 'trialing' || subStatus === 'past_due' || isBasicFlag || isProFlag;
+    const hasActiveSubscription = subStatus === 'active' || subStatus === 'trialing' || subStatus === 'past_due' || isProFlag;
     if (!hasActiveSubscription || subStatus === 'canceled' || subStatus === 'free') {
       return null;
     }
 
-    if (isBasicFlag && !isProFlag) return 'basic';
     if (isProFlag) return 'pro';
-    if ((data.plan || '').toLowerCase().includes('basic') || (data.plan || '').toLowerCase().includes('temel')) return 'basic';
     if ((data.plan || '').toLowerCase().includes('pro')) return 'pro';
 
     return null;
@@ -332,19 +332,6 @@ export const PricingView = () => {
     // Kullanıcının mevcut aktif aboneliği varsa → merkezi changePlan servisi
     const hasActiveSub = !!(userData?.paddleSubscriptionId);
     if (hasActiveSub && userCurrentPlan && clickedPlanKey !== userCurrentPlan) {
-      // Downgrade onayı
-      const currentRank = { basic: 1, pro: 2, lifetime: 3 }[userCurrentPlan] || 0;
-      const targetRank  = { basic: 1, pro: 2, lifetime: 3 }[clickedPlanKey]  || 0;
-
-      if (targetRank < currentRank && clickedPlanKey !== 'lifetime') {
-        const confirmed = window.confirm(
-          isTr
-            ? `${userCurrentPlan === 'pro' ? 'Pro' : 'mevcut'} planından Temel plana düşürüleceksin. Mevcut dönem sonunda yeni fiyat uygulanacak, anlık iade yapılmayacak. Onaylıyor musun?`
-            : `You will downgrade to the Basic plan. The new price takes effect at the end of your current billing period. No immediate refund. Proceed?`
-        );
-        if (!confirmed) return;
-      }
-
       if (clickedPlanKey === 'lifetime' && userData?.paddleSubscriptionId) {
         const confirmed = window.confirm(
           isTr
@@ -388,8 +375,6 @@ export const PricingView = () => {
     // Yeni kullanıcı (abonelik yok) veya ilk kez satın alma → doğrudan checkout
     const planTitle = clickedPlanKey === 'pro'
       ? 'Annual Pro Membership'
-      : clickedPlanKey === 'basic'
-      ? 'Basic Plan (Yearly)'
       : 'Lifetime Membership';
 
     setCheckoutLoading(true);
@@ -423,7 +408,7 @@ export const PricingView = () => {
       } catch (e) {}
     }
 
-    if (planToCheckout && ['basic', 'pro', 'lifetime'].includes(planToCheckout)) {
+    if (planToCheckout && ['pro', 'lifetime'].includes(planToCheckout)) {
       try {
         sessionStorage.removeItem('healthlex_selected_plan');
       } catch (e) {}

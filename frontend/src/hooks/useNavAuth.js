@@ -4,7 +4,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '@/firebase/config';
 import { getUser, isLoggedIn, getUserTrialState, formatTurkishName } from '@/utils/storage';
-import { getPreviewRole } from '@/utils/planAccess';
+import { getPreviewRole, isLegacyBasic } from '@/utils/planAccess';
 
 const NavAuthContext = createContext(null);
 
@@ -20,7 +20,6 @@ function useNavAuthInternal() {
     previewRole === 'trial' ? { subscriptionStatus: 'trialing', isTrial: true } : null
   );
   const [isPro, setIsPro] = useState(previewRole === 'pro');
-  const [isBasic, setIsBasic] = useState(previewRole === 'basic');
   const [isLifetime, setIsLifetime] = useState(previewRole === 'lifetime');
 
   useEffect(() => {
@@ -29,27 +28,18 @@ function useNavAuthInternal() {
       if (previewRole === 'lifetime') {
         setIsLifetime(true);
         setIsPro(false);
-        setIsBasic(false);
         setUserData(null);
       } else if (previewRole === 'pro') {
         setIsLifetime(false);
         setIsPro(true);
-        setIsBasic(false);
-        setUserData(null);
-      } else if (previewRole === 'basic') {
-        setIsLifetime(false);
-        setIsPro(false);
-        setIsBasic(true);
         setUserData(null);
       } else if (previewRole === 'trial') {
         setIsLifetime(false);
         setIsPro(false);
-        setIsBasic(false);
         setUserData({ subscriptionStatus: 'trialing', isTrial: true });
       } else {
         setIsLifetime(false);
         setIsPro(false);
-        setIsBasic(false);
         setUserData(null);
       }
       return;
@@ -60,7 +50,7 @@ function useNavAuthInternal() {
     return () => unsubscribe();
   }, [previewRole]);
 
-  // Pro & Temel Durumu Kontrolü (Tekil Firestore canlı dinleme + localStorage fallback)
+  // Pro Durumu Kontrolü (Tekil Firestore canlı dinleme + localStorage fallback)
   useEffect(() => {
     if (previewRole) return;
     const uid = firebaseUser?.uid || getUser()?.uid;
@@ -72,16 +62,12 @@ function useNavAuthInternal() {
         localUser?.planType === 'lifetime' ||
         (localUser?.plan || '').toLowerCase().includes('lifetime') ||
         (localUser?.plan || '').toLowerCase().includes('ömür');
-      const isBasicPlan =
-        !isLifetimePlan &&
-        (localUser?.isBasic === true || (localUser?.plan || '').toLowerCase().includes('basic'));
       const isProPlan =
         !isLifetimePlan &&
-        !isBasicPlan &&
+        !isLegacyBasic(localUser) &&
         (localUser?.isPro === true || localUser?.subscriptionStatus === 'active');
       setIsLifetime(isLifetimePlan);
       setIsPro(isProPlan);
-      setIsBasic(isBasicPlan);
       return;
     }
 
@@ -98,24 +84,17 @@ function useNavAuthInternal() {
               data.planType === 'lifetime' ||
               (data.plan || '').toLowerCase().includes('lifetime') ||
               (data.plan || '').toLowerCase().includes('ömür');
-            const isBasicPlan =
-              !isLifetimePlan &&
-              (data.isBasic === true ||
-                data.subscriptionStatus === 'basic' ||
-                (data.plan || '').toLowerCase().includes('basic'));
             const status = (data.subscriptionStatus || '').toLowerCase();
             const isPaidPro =
               !isLifetimePlan &&
-              !isBasicPlan &&
+              !isLegacyBasic(data) &&
               (data.isPro === true || status === 'active' || status === 'pro');
             setIsLifetime(isLifetimePlan);
             setIsPro(isPaidPro);
-            setIsBasic(isBasicPlan);
           } else {
             setUserData(null);
             setIsLifetime(false);
             setIsPro(false);
-            setIsBasic(false);
           }
         },
         (err) => {
@@ -145,7 +124,7 @@ function useNavAuthInternal() {
       user?.email?.split('@')[0]
   );
   const userInitial = (formattedUserName.charAt(0) || 'U').toLocaleUpperCase('tr-TR');
-  const isFreeUser = loggedIn && !isPro && !isLifetime && !isTrialActive && !isBasic;
+  const isFreeUser = loggedIn && !isPro && !isLifetime && !isTrialActive;
 
   return {
     loggedIn,
@@ -153,7 +132,6 @@ function useNavAuthInternal() {
     firebaseUser,
     userData,
     isPro,
-    isBasic,
     isLifetime,
     isTrialActive,
     trialDaysLeft,

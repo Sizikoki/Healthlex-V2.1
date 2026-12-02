@@ -33,7 +33,7 @@ import {
   syncMorphemeProgressFromFirestore,
   isLoggedIn
 } from '@/utils/storage';
-import { isMorphemeUnlocked, checkIsPro, checkIsBasic, getPreviewRole, MAX_BASIC_MORPHEMES, MAX_GUEST_MORPHEMES, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
+import { isMorphemeUnlocked, checkIsPro, getPreviewRole, MAX_GUEST_MORPHEMES, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { scoreAndRankMorphemes, normalizeSearchText } from '@/utils/searchHelper';
 import { toast } from 'sonner';
@@ -76,7 +76,6 @@ export const MorphemeExplorer = () => {
 
   const previewRole = getPreviewRole();
   const [isPro, setIsPro] = useState(previewRole === 'pro');
-  const [isBasic, setIsBasic] = useState(previewRole === 'basic');
   const [userLoggedIn, setUserLoggedIn] = useState(() => {
     if (previewRole) return previewRole !== 'guest';
     return isLoggedIn();
@@ -106,13 +105,11 @@ export const MorphemeExplorer = () => {
         const localUser = getUser();
         setUserLoggedIn(Boolean(localUser));
         setIsPro(checkIsPro(localUser));
-        setIsBasic(checkIsBasic(localUser));
         return;
       }
 
       setUserLoggedIn(true);
       setIsPro(checkIsPro(targetUser));
-      setIsBasic(checkIsBasic(targetUser));
 
       try {
         const userDocRef = doc(db, 'users', uid);
@@ -121,26 +118,22 @@ export const MorphemeExplorer = () => {
             const data = docSnap.data();
             setUserLoggedIn(true);
             setIsPro(checkIsPro(data));
-            setIsBasic(checkIsBasic(data));
           } else {
             const localUser = getUser();
             setUserLoggedIn(Boolean(localUser));
             setIsPro(checkIsPro(localUser));
-            setIsBasic(checkIsBasic(localUser));
           }
         }, (err) => {
           console.warn('[MorphemeExplorer] Could not check pro status:', err);
           const localUser = getUser();
           setUserLoggedIn(Boolean(localUser));
           setIsPro(checkIsPro(localUser));
-          setIsBasic(checkIsBasic(localUser));
         });
       } catch (e) {
         console.warn('[MorphemeExplorer] Error checking pro status:', e);
         const localUser = getUser();
         setUserLoggedIn(Boolean(localUser));
         setIsPro(checkIsPro(localUser));
-        setIsBasic(checkIsBasic(localUser));
       }
     });
 
@@ -490,13 +483,9 @@ export const MorphemeExplorer = () => {
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>
-                  {isBasic
-                    ? (isTr
-                        ? `Temel Paket: İlk ${MAX_BASIC_MORPHEMES} morfem açık. 550+ morfemin tamamı için Pro’ya geç.`
-                        : `Basic Plan: First ${MAX_BASIC_MORPHEMES} morphemes unlocked. Upgrade to Pro for all 550+.`)
-                    : (isTr
-                        ? `Misafir Modu: İlk ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
-                        : `Guest Mode: First ${MAX_GUEST_MORPHEMES} morphemes unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`)}
+                  {isTr
+                    ? `Misafir Modu: İlk ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
+                    : `Guest Mode: First ${MAX_GUEST_MORPHEMES} morphemes unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`}
                 </span>
               </div>
               <Link to="/pricing" className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline">
@@ -581,25 +570,17 @@ export const MorphemeExplorer = () => {
           <section aria-label={isTr ? 'Morfem Kartları' : 'Morpheme Cards'} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {paginatedMorphemes.map((item) => {
               const slug = (item.displayTerm || '').split(/[\/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
-              const locked = !isPro && !isMorphemeUnlocked(item.globalIndex, isPro, isBasic, userLoggedIn);
+              const locked = !isPro && !isMorphemeUnlocked(item.globalIndex, isPro, userLoggedIn);
               const isLearned = !!morphemeProgress[slug]?.learned;
 
               const handleCardClick = (e) => {
                 if (locked) {
                   e.preventDefault();
-                  if (!isBasic) {
-                    toast.info(
-                      isTr
-                        ? `İlk ${MAX_GUEST_MORPHEMES} morfem misafirlere açıktır. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
-                        : `The first ${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`
-                    );
-                  } else {
-                    toast.info(
-                      isTr
-                        ? `İlk ${MAX_BASIC_MORPHEMES} morfem Temel planda açıktır. 550+ morfemin tamamına erişmek için Pro ve üzeri planlara geç.`
-                        : `The first ${MAX_BASIC_MORPHEMES} morphemes are available in the Basic plan. Upgrade to Pro and above to unlock all 550+ morphemes.`
-                    );
-                  }
+                  toast.info(
+                    isTr
+                      ? `İlk ${MAX_GUEST_MORPHEMES} morfem misafirlere açıktır. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
+                      : `The first ${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`
+                  );
                   navigate('/pricing');
                 }
               };

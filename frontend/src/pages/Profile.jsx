@@ -6,7 +6,7 @@ import { collection, query, where, getDocs, writeBatch, doc, onSnapshot } from '
 import { auth, db } from '@/firebase/config';
 import { toast } from 'sonner';
 import { useLanguage } from '@/context/LanguageContext';
-import { checkIsPro, getPreviewRole, MAX_BASIC_MORPHEMES } from '@/utils/planAccess';
+import { checkIsPro, getPreviewRole, isLegacyBasic } from '@/utils/planAccess';
 import { generateProgressPdf } from '@/utils/generateProgressPdf';
 import { getAllTerms } from '@/data/medicalTerms';
 
@@ -38,9 +38,6 @@ export const Profile = () => {
     if (previewRole === 'lifetime') {
       return { isLifetime: true, isPro: true, planType: 'lifetime', subscriptionStatus: 'active' };
     }
-    if (previewRole === 'basic') {
-      return { isBasic: true, isPro: false, planType: 'basic', subscriptionStatus: 'active' };
-    }
     if (previewRole === 'pro') {
       return { isPro: true, planType: 'pro', subscriptionStatus: 'active' };
     }
@@ -57,13 +54,6 @@ export const Profile = () => {
     planName.includes('lifetime') ||
     subStatus === 'lifetime';
 
-  const isBasic =
-    !isLifetime &&
-    (previewRole === 'basic' ||
-      effectiveUserData?.isBasic === true ||
-      planName.includes('basic') ||
-      subStatus === 'basic');
-
   const trialState = getUserTrialState(
     previewRole === 'trial'
       ? { ...effectiveUserData, subscriptionStatus: 'trialing', isTrial: true }
@@ -74,20 +64,20 @@ export const Profile = () => {
 
   const isProPlan =
     !isLifetime &&
-    !isBasic &&
+    !isLegacyBasic(effectiveUserData) &&
     (previewRole === 'pro' ||
       effectiveUserData?.isPro === true ||
       isPro ||
       subStatus === 'active' ||
       subStatus === 'pro');
 
-  // Aktif yinelenen abonelik (Temel veya Pro; Ömür Boyu hariç):
+  // Aktif yinelenen abonelik (Ömür Boyu hariç; eski Temel aboneliği varsa yönetip iptal edebilmeli):
   const hasActiveSubscription =
     !isLifetime &&
     (subStatus === 'active' ||
       subStatus === 'trialing' ||
       subStatus === 'past_due' ||
-      (previewRole && (previewRole === 'pro' || previewRole === 'basic')) ||
+      previewRole === 'pro' ||
       Boolean(effectiveUserData?.paddleSubscriptionId));
 
   useEffect(() => {
@@ -236,9 +226,7 @@ export const Profile = () => {
           ? (isTr ? 'Deneme' : 'Trial')
           : isProPlan
             ? 'Pro'
-            : isBasic
-              ? (isTr ? 'Temel' : 'Basic')
-              : (isTr ? 'Ücretsiz' : 'Free');
+            : (isTr ? 'Ücretsiz' : 'Free');
 
       await generateProgressPdf({
         user: effectiveUser,
@@ -574,11 +562,6 @@ export const Profile = () => {
                         ? (isTr ? 'Deneme (Son gün)' : 'Trial (Last day)')
                         : (isTr ? `Deneme (${trialDaysLeft} gün kaldı)` : `Trial (${trialDaysLeft} days left)`)}
                     </span>
-                  ) : isBasic ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
-                      <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                      {isTr ? 'Temel · Aktif' : 'Basic · Active'}
-                    </span>
                   ) : isProPlan ? (
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -596,19 +579,15 @@ export const Profile = () => {
                 <div className="max-w-xl">
                   <div className="flex items-center gap-2.5 mb-1.5">
                     <span className="text-xl">
-                      {isLifetime ? '👑' : isProPlan ? '⭐' : isBasic ? '⚡' : isTrialActive ? '⏳' : '🌱'}
+                      {isLifetime ? '👑' : isProPlan ? '⭐' : isTrialActive ? '⏳' : '🌱'}
                     </span>
                     <h3 className="text-[1.1rem] font-bold text-[var(--ink)] m-0">
                       {isLifetime
                         ? (isTr ? 'Ömür Boyu Plan' : 'Lifetime Plan')
                         : isTrialActive
-                        ? (isBasic
-                            ? (isTr ? 'Temel Plan (Ücretsiz Deneme)' : 'Basic Plan (Free Trial)')
-                            : (isTr ? 'Pro Plan (Ücretsiz Deneme)' : 'Pro Plan (Free Trial)'))
+                        ? (isTr ? 'Pro Plan (Ücretsiz Deneme)' : 'Pro Plan (Free Trial)')
                         : isProPlan
                         ? (isTr ? 'Yıllık Pro Plan' : 'Annual Pro Plan')
-                        : isBasic
-                        ? (isTr ? 'Temel Plan Üyesi' : 'Basic Plan Member')
                         : (isTr ? 'Ücretsiz Plan' : 'Free Plan')}
                     </h3>
                   </div>
@@ -618,21 +597,13 @@ export const Profile = () => {
                           ? 'Tüm tıbbi terminoloji morfemlerine, 4 oyun moduna ve gelecekte eklenecek tüm özelliklere süresiz ömür boyu erişim.'
                           : 'Unlimited lifetime access to all medical terminology morphemes, game modes, and all future updates.')
                       : isTrialActive
-                      ? (isBasic
-                          ? (isTr
-                              ? '3 günlük ücretsiz deneme sürecindesin. Tüm 16 kategori, 550+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.'
-                              : 'You are on a 3-day free trial. Full access to all 16 categories, 550+ morphemes, and 4 game modes.')
-                          : (isTr
-                              ? '3 günlük ücretsiz deneme sürecindesin. 16 kategorinin tamamı, 550+ morfem ve 4 oyun moduna sınırsız erişebilirsin.'
-                              : 'You are on a 3-day free trial. Full access to all 16 categories, 550+ morphemes, and 4 game modes.'))
+                      ? (isTr
+                          ? '3 günlük ücretsiz deneme sürecindesin. 16 kategorinin tamamı, 550+ morfem ve 4 oyun moduna sınırsız erişebilirsin.'
+                          : 'You are on a 3-day free trial. Full access to all 16 categories, 550+ morphemes, and 4 game modes.')
                       : isProPlan
                       ? (isTr
                           ? 'Tüm tıbbi terminoloji morfemlerine, oyun modlarına ve detaylı analizlere sınırsız erişim.'
                           : 'Unlimited access to all medical terminology morphemes, game modes, and in-depth analyses.')
-                      : isBasic
-                      ? (isTr
-                          ? `Temel plandasın: 16 kategori sözlüğü, ${MAX_BASIC_MORPHEMES} morfem ve sınırsız Flashcard & Eşleştirme açık. Tüm 550+ morfem ve Quiz için Pro'ya geçebilirsin.`
-                          : `You are on the Basic plan: 16 categories glossary, ${MAX_BASIC_MORPHEMES} morphemes, and unlimited Flashcards & Matching unlocked. Upgrade to Pro for all 550+ morphemes and Quiz.`)
                       : (isTr
                           ? 'Ücretsiz hesaptasın: Flashcard sınırsız, Eşleştirme, Quiz ve Morfem Yapıcı’da haftada 5’er hak (Pazartesi yenilenir). 550+ morfemin tamamı ve sınırsız oyun için Pro’ya geç.'
                           : 'You’re on a free account: unlimited Flashcards, plus 5 plays/week in Matching, Quiz, and Morpheme Builder (resets Monday). Upgrade to Pro for all 550+ morphemes and unlimited games.')}

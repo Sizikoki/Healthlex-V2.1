@@ -20,7 +20,6 @@ export const Navbar = () => {
   const {
     loggedIn,
     isPro,
-    isBasic,
     isLifetime,
     isTrialActive,
     trialDaysLeft,
@@ -97,7 +96,7 @@ export const Navbar = () => {
     </div>
   );
 
-  const hasPlanBadge = isLifetime || isPro || isBasic || isTrialActive;
+  const hasPlanBadge = isLifetime || isPro || isTrialActive;
 
   const PlanBadge = ({ compact = false }) => {
     const isEn = currentLanguage === 'en';
@@ -139,25 +138,6 @@ export const Navbar = () => {
         <div className="pro-badge flex items-center gap-1.5 bg-gradient-to-r from-amber-500/15 via-yellow-500/20 to-amber-500/15 dark:from-amber-400/20 dark:to-yellow-500/20 border border-amber-500/40 text-amber-700 dark:text-amber-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
           <span className="text-amber-500 dark:text-amber-400 font-black text-sm leading-none">★</span>
           <span className="tracking-wide">PRO</span>
-        </div>
-      );
-    }
-
-    if (isBasic) {
-      if (compact) {
-        return (
-          <div
-            aria-label="TEMEL"
-            className="basic-badge flex items-center gap-1 bg-blue-500/15 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs select-none"
-          >
-            <span className="w-2 h-2 rounded-full bg-blue-500 min-[400px]:hidden" aria-hidden="true" />
-            <span className="hidden min-[400px]:inline tracking-wide">TEMEL</span>
-          </div>
-        );
-      }
-      return (
-        <div className="basic-badge flex items-center gap-1.5 bg-blue-500/15 border border-blue-500/40 text-blue-700 dark:text-blue-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs">
-          <span className="tracking-wide">TEMEL</span>
         </div>
       );
     }

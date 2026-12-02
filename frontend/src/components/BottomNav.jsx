@@ -16,7 +16,7 @@ import { shouldShowBottomNav } from '@/utils/bottomNav';
 export const BottomNav = () => {
   const location = useLocation();
   const { t } = useLanguage();
-  const { loggedIn, isPro, isLifetime, isBasic, isTrialActive } = useNavAuth();
+  const { loggedIn, isPro, isLifetime, isTrialActive } = useNavAuth();
 
   const [studyMenuOpen, setStudyMenuOpen] = useState(false);
   const studyButtonRef = useRef(null);
@@ -80,7 +80,7 @@ export const BottomNav = () => {
   const isLoginActive = p === '/login' || p === '/register';
   const isAccountActive = p === '/profile';
 
-  const isFreeUser = loggedIn && !isPro && !isLifetime && !isTrialActive && !isBasic;
+  const isFreeUser = loggedIn && !isPro && !isLifetime && !isTrialActive;
 
   const firstTab = loggedIn
     ? {

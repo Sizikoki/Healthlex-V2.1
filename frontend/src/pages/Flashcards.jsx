@@ -389,7 +389,7 @@ export const Flashcards = () => {
               <p className="text-muted-foreground">{t('cardCount')} {currentIndex + 1} / {terms.length}</p>
             </div>
             <div className="flex items-center gap-2">
-              {/* Sınırlı kullanıcı (misafir/basic) restart hakkı göstergesi */}
+              {/* Sınırlı kullanıcı (misafir/ücretsiz) restart hakkı göstergesi */}
               {isLimited && (
                 <div className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full border ${
                   guestRestartInfo.remaining <= 2
@@ -423,7 +423,7 @@ export const Flashcards = () => {
               <X className="w-4 h-4 text-muted-foreground" />
               <span>{t('skippedLabel')}: {skippedCount}</span>
             </div>
-            {/* Sınırlı kullanıcı (misafir/basic) günlük oynama hakkı göstergesi */}
+            {/* Sınırlı kullanıcı (misafir/ücretsiz) günlük oynama hakkı göstergesi */}
             {isLimited && (
               <div className={`flex items-center gap-1.5 ml-auto text-xs font-medium px-2.5 py-1 rounded-full border ${
                 guestPlayInfo.remaining <= 1

@@ -1,6 +1,6 @@
 // Local-only game trial counters for guest (2 total per game) and
 // registered free users (5 per week per game, resetting Monday 00:00 local time).
-// Paid plans (Basic / Pro / Lifetime) are unaffected.
+// Paid plans (Pro / Lifetime) are unaffected.
 
 export const TRIAL_GAMES = ['match', 'quiz', 'morpheme'];
 export const GUEST_TRIAL_STORAGE_KEY = 'hlx_guest_game_trials_v1';
@@ -123,8 +123,8 @@ export const consumeFreeGameTrial = (uid, gameId, now = new Date()) => {
 /**
  * Resolves the trial/access state for a game without altering paid plan logic:
  * - Pro / Lifetime: all games unlocked (`paid_unlocked`)
- * - Basic (`hasPlan && !isPro`): flashcards & match unlocked (`paid_unlocked`), quiz & morpheme locked (`paid_locked`)
- * - Registered free (`isLoggedIn && !hasPlan && uid`): 5 weekly trials per game (`free_weekly`)
+ * - Paid plan (`hasPlan`): match unlocked (`paid_unlocked`)
+ * - Registered free (`isLoggedIn && uid`): 5 weekly trials per game (`free_weekly`)
  * - Guest (`!isLoggedIn`): 2 total trials per game (`guest`)
  */
 export const getGameTrialState = ({ gameId, isLoggedIn = false, uid = null, isPro = false, hasPlan = false }) => {
@@ -134,10 +134,6 @@ export const getGameTrialState = ({ gameId, isLoggedIn = false, uid = null, isPr
 
   if (isPro || (hasPlan && gameId === 'match')) {
     return { mode: 'paid_unlocked', canPlay: true, remaining: Infinity, limit: Infinity };
-  }
-
-  if (hasPlan && !isPro) {
-    return { mode: 'paid_locked', canPlay: false, remaining: 0, limit: 0 };
   }
 
   if (isLoggedIn && uid) {

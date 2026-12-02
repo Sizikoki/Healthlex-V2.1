@@ -317,12 +317,6 @@ export const getUserTrialState = (currentUser) => {
     }
   }
 
-  const isBasic =
-    user.isBasic === true ||
-    user.planType === 'basic' ||
-    (user.plan || '').toLowerCase().includes('basic') ||
-    (user.plan || '').toLowerCase().includes('temel');
-
   const formattedEndDate = (lang = 'tr') => {
     return endDate.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', {
       day: 'numeric',
@@ -340,9 +334,6 @@ export const getUserTrialState = (currentUser) => {
   };
 
   const amountText = (isTr = true) => {
-    if (isBasic) {
-      return isTr ? '₺790/yıl' : '₺790/yr';
-    }
     return isTr ? '₺2.000/yıl' : '₺2,000/yr';
   };
 

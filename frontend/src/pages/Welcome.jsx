@@ -6,7 +6,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth, db } from '@/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { getTermCount, getInitialTermCount } from '@/services/termCountService';
-import { checkIsPro, checkIsBasic, checkHasPaidPlan, MAX_BASIC_MORPHEMES, MAX_GUEST_MORPHEMES, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
+import { checkIsPro, checkHasPaidPlan, MAX_GUEST_MORPHEMES, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
 import { updateCanonicalUrl } from '@/utils/seo';
 
 export const Welcome = () => {
@@ -79,10 +79,9 @@ export const Welcome = () => {
   );
 
   const isPro = useMemo(() => checkIsPro(effectiveUser), [effectiveUser]);
-  const isBasic = useMemo(() => checkIsBasic(effectiveUser), [effectiveUser]);
   const hasPaidPlan = useMemo(
-    () => checkHasPaidPlan(effectiveUser) || isPro || isBasic || searchParams.get('plan') === 'pro' || searchParams.get('plan') === 'basic' || searchParams.get('plan') === 'lifetime',
-    [effectiveUser, isPro, isBasic, searchParams]
+    () => checkHasPaidPlan(effectiveUser) || isPro || searchParams.get('plan') === 'pro' || searchParams.get('plan') === 'lifetime',
+    [effectiveUser, isPro, searchParams]
   );
   const isRegistered = useMemo(
     () => Boolean(currentUser?.uid || storedUser?.uid || effectiveUser?.uid),
@@ -111,14 +110,11 @@ export const Welcome = () => {
     if (isPro || searchParams.get('plan') === 'pro') {
       return isTr ? 'HOŞ GELDİN · PRO HESAP' : 'WELCOME · PRO ACCOUNT';
     }
-    if (isBasic || searchParams.get('plan') === 'basic') {
-      return isTr ? 'HOŞ GELDİN · TEMEL PLAN' : 'WELCOME · BASIC PLAN';
-    }
     if (isRegistered) {
       return isTr ? 'HOŞ GELDİN · ÜCRETSİZ HESAP' : 'WELCOME · FREE ACCOUNT';
     }
     return isTr ? 'HOŞ GELDİN · MİSAFİR HESAP' : 'WELCOME · GUEST ACCOUNT';
-  }, [effectiveUser, isPro, isBasic, searchParams, isRegistered, isTr]);
+  }, [effectiveUser, isPro, searchParams, isRegistered, isTr]);
 
   const greetingTitle = useMemo(() => {
     if (userName) {
@@ -133,11 +129,6 @@ export const Welcome = () => {
         ? 'Pro üyeliğin aktif edildi. Kütüphanenin tamamını, tüm 550+ morfemi ve 4 oyun modunun hepsini sınırsızca kullanabilirsin. Aşağıda tüm ayrıcalıklarını görebilirsin.'
         : 'Your Pro membership is active. Enjoy full unrestricted access to all terms, 550+ morphemes, and 4 game modes. Review your privileges below.';
     }
-    if (isBasic) {
-      return isTr
-        ? `Temel planın aktif edildi. Tüm kategoriler, ${MAX_BASIC_MORPHEMES} temel morfem ve sınırsız Flashcard & Eşleştirme oyunları kullanımına hazır. Aşağıda detayları görebilirsin.`
-        : `Your Basic plan is active. All categories, ${MAX_BASIC_MORPHEMES} core morphemes, and unlimited Flashcard & Matching games are ready. Review your plan below.`;
-    }
     if (isRegistered) {
       return isTr
         ? 'Ücretsiz hesapla giriş yaptın. Kütüphanenin büyük bölümünü gezebilirsin; oyunlar ve morfem listesi sınırlı. Aşağıda neye, ne kadar erişebildiğini görürsün.'
@@ -146,7 +137,7 @@ export const Welcome = () => {
     return isTr
       ? 'Şu an misafir olarak giriş yaptın. Kütüphanenin büyük bölümünü ücretsiz gezebilirsin; oyunlar ve morfem listesi sınırlıdır. Aşağıda neye, ne kadar erişebileceğini görürsün.'
       : 'You are currently logged in as a guest. You can explore most of the library for free; games and the morpheme list are limited. Below you can see what and how much you can access.';
-  }, [isPro, effectiveUser, isBasic, isRegistered, isTr]);
+  }, [isPro, effectiveUser, isRegistered, isTr]);
 
   // 3 Quotas Cards
   const quotas = useMemo(() => {
@@ -179,38 +170,6 @@ export const Welcome = () => {
           note: isTr
             ? '4 oyun modu (Flashcard, Eşleştirme, Quiz, Morfem Yapıcı) sınırsız açık.'
             : 'All 4 game modes (Flashcards, Matching, Quiz, Morpheme Builder) open.'
-        }
-      ];
-    }
-
-    if (isBasic) {
-      return [
-        {
-          label: isTr ? 'TERİM' : 'TERMS',
-          v: termsVal,
-          unit: isTr ? 'terim detayı' : 'medical terms',
-          mobileUnit: isTr ? 'terim detayı' : 'terms',
-          note: isTr
-            ? 'Tüm tıp kategorilerindeki terim sayfaları tam içerikle görüntülenir.'
-            : 'Term pages across all medical categories display full content.'
-        },
-        {
-          label: isTr ? 'MORFEM' : 'MORPHEMES',
-          v: String(MAX_BASIC_MORPHEMES),
-          unit: isTr ? '/ 550+ morfem' : '/ 550+ morphemes',
-          mobileUnit: isTr ? '/ 550+ açık' : '/ 550+ open',
-          note: isTr
-            ? `En çok kullanılan ilk ${MAX_BASIC_MORPHEMES} morfem açık. İleri seviye morfemler Pro gerektirir.`
-            : `Top ${MAX_BASIC_MORPHEMES} core morphemes unlocked. Advanced morphemes require Pro.`
-        },
-        {
-          label: isTr ? 'OYUNLAR' : 'GAMES',
-          v: '∞',
-          unit: isTr ? 'sınırsız oyun' : 'unlimited plays',
-          mobileUnit: isTr ? 'sınırsız' : 'unlimited',
-          note: isTr
-            ? 'Flashcard ve Eşleştirme modları sınırsız; Quiz ve Morfem Yapıcı Pro plandadır.'
-            : 'Flashcards and Matching modes unlimited; Quiz and Morpheme Builder in Pro.'
         }
       ];
     }
@@ -249,7 +208,7 @@ export const Welcome = () => {
               : 'Daily Flashcard plays refresh every midnight; 2 free tries total in each of the other 3 games.')
       }
     ];
-  }, [termCount, isPro, isBasic, effectiveUser, isTr, freeMorphemes, isRegistered]);
+  }, [termCount, isPro, effectiveUser, isTr, freeMorphemes, isRegistered]);
 
   // Feature Comparison Table Rows
   const rows = useMemo(() => {
@@ -266,19 +225,6 @@ export const Welcome = () => {
           { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'open', limit: 'Sınırsız', sub: 'Tüm zorluk derecelerinde açık', pro: 'Sınırsız' },
           { name: 'Morfem Yapıcı', desc: 'Terimi parçalarından kur', type: 'open', limit: 'Sınırsız', sub: 'Tüm seviyeler açık', pro: 'Sınırsız' },
           { name: 'İlerleme ve günlük seri', desc: 'Günlük tekrar ve seri takibi', type: 'open', limit: 'Aktif', sub: 'Tüm başarılar ve istatistikler', pro: 'Açık' }
-        ];
-      }
-
-      if (isBasic) {
-        return [
-          { name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Kilit yok', pro: 'Sınırsız' },
-          { name: 'Terim detay sayfaları', desc: 'Link veya arama ile erişim', type: 'open', limit: `${termsCountStr} terim, tam içerik`, sub: 'Link veya aramayla; tanım, köken, örnek açık', pro: 'Tüm terimler' },
-          { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'part', limit: `İlk ${MAX_BASIC_MORPHEMES} morfem açık`, sub: 'İleri düzey için Pro gerekir', pro: '550+ morfem' },
-          { name: 'Flashcard', desc: 'Kartlarla tekrar', type: 'open', limit: 'Sınırsız', sub: 'Limitsiz kart çalışması', pro: 'Sınırsız' },
-          { name: 'Eşleştirme', desc: 'Terim ↔ Türkçe karşılık', type: 'open', limit: 'Sınırsız', sub: 'Temel plan ile sınırsız açık', pro: 'Açık' },
-          { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'lock', limit: 'Kapalı', sub: 'Pro ve üzeri gerekir', pro: 'Açık' },
-          { name: 'Morfem Yapıcı', desc: 'Terimi parçalarından kur', type: 'lock', limit: 'Kapalı', sub: 'Pro ve üzeri gerekir', pro: 'Açık' },
-          { name: 'İlerleme ve günlük seri', desc: 'Günlük tekrar ve seri takibi', type: 'open', limit: 'Açık', sub: 'İlerleme, günlük seri ve kategori takibi açık', pro: 'Açık' }
         ];
       }
 
@@ -309,19 +255,6 @@ export const Welcome = () => {
       ];
     }
 
-    if (isBasic) {
-      return [
-        { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'No lock', pro: 'Unlimited' },
-        { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins & examples open', pro: 'All terms' },
-        { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'part', limit: `Top ${MAX_BASIC_MORPHEMES} morphemes open`, sub: 'Advanced morphemes require Pro', pro: '550+ morphemes' },
-        { name: 'Flashcards', desc: 'Card review', type: 'open', limit: 'Unlimited', sub: 'Unrestricted card sessions', pro: 'Unlimited' },
-        { name: 'Matching Game', desc: 'Term ↔ Meaning', type: 'open', limit: 'Unlimited', sub: 'Fully unlocked with Basic plan', pro: 'Unlocked' },
-        { name: 'Quiz', desc: 'Category-specific multiple choice', type: 'lock', limit: 'Locked', sub: 'Requires Pro and above', pro: 'Unlocked' },
-        { name: 'Morpheme Builder', desc: 'Build terms from parts', type: 'lock', limit: 'Locked', sub: 'Requires Pro and above', pro: 'Unlocked' },
-        { name: 'Progress & Streaks', desc: 'Daily reviews & streaks', type: 'open', limit: 'Unlocked', sub: 'Progress, daily streak and category tracking unlocked', pro: 'Unlocked' }
-      ];
-    }
-
     return [
       { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'No lock', pro: 'Unlimited' },
       { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins and examples open', pro: 'All terms' },
@@ -332,7 +265,7 @@ export const Welcome = () => {
       { name: 'Morpheme Builder', desc: 'Build terms from parts', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
       { name: 'Progress & Streaks', desc: 'Daily review & streak tracking', type: isRegistered ? 'part' : 'lock', limit: isRegistered ? 'Progress saved' : 'Locked', sub: isRegistered ? 'Streak & learned terms saved; category percentages & game history in Pro' : 'Progress saved with free account; category percentages & game history in Pro', pro: 'Unlocked' }
     ];
-  }, [termCount, isTr, isPro, isBasic, effectiveUser, freeMorphemes, isRegistered]);
+  }, [termCount, isTr, isPro, effectiveUser, freeMorphemes, isRegistered]);
 
   // Style helper for table badges & indicators
   const getRowStyle = (type) => {
@@ -383,22 +316,6 @@ export const Welcome = () => {
       };
     }
 
-    if (isBasic) {
-      return {
-        title: isTr ? 'Daha fazlası için Pro’ya yükselt' : 'Upgrade to Pro for more',
-        subtitle: isTr
-          ? '550+ morfem, Quiz ve Morfem Yapıcı için dilediğin zaman Pro plana geçebilirsin.'
-          : 'Upgrade to Pro anytime to unlock all 550+ morphemes and advanced games.',
-        mobileSubtitle: isTr
-          ? '550+ morfem, Quiz ve Morfem Yapıcı için Pro plana geçebilirsin.'
-          : 'Upgrade to Pro for 550+ morphemes, Quiz, and Morpheme Builder.',
-        secondaryText: isTr ? 'Çalışmaya Başla' : 'Start Studying',
-        secondaryLink: '/study',
-        primaryText: isTr ? 'Pro’ya Yükselt →' : 'Upgrade to Pro →',
-        primaryLink: '/pricing'
-      };
-    }
-
     return {
       title: isTr ? 'Tamamını açmak için bir plan seç' : 'Choose a plan to unlock everything',
       subtitle: isTr
@@ -414,7 +331,7 @@ export const Welcome = () => {
       primaryText: isTr ? 'Tarifeleri gör →' : 'View plans →',
       primaryLink: '/pricing'
     };
-  }, [isPro, isBasic, effectiveUser, isRegistered, isTr]);
+  }, [isPro, effectiveUser, isRegistered, isTr]);
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-[#f5f7fb] dark:bg-background py-8 sm:py-12 lg:py-14 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 flex justify-center font-sans antialiased">
@@ -568,9 +485,7 @@ export const Welcome = () => {
                   {isTr ? 'Flashcard & Tekrar' : 'Flashcard & Review'}
                 </div>
                 <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {isBasic
-                    ? (isTr ? 'Kartlarla terim ve anlam tekrarı yap.' : 'Review terms and meanings with flashcards.')
-                    : (isPro || effectiveUser?.isLifetime)
+                  {(isPro || effectiveUser?.isLifetime)
                     ? (isTr ? 'Tüm kategorilerde sınırsız kart tekrarı yap.' : 'Review terms with unlimited flashcards.')
                     : isRegistered
                     ? (isTr ? 'Ücretsiz hesapta sınırsız kart tekrarı yap.' : 'Unlimited flashcard review with free account.')
@@ -596,9 +511,7 @@ export const Welcome = () => {
                   {isTr ? 'İnteraktif Oyun Modları' : 'Interactive Games'}
                 </div>
                 <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {isBasic
-                    ? (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı ile pekiştir.' : 'Matching, Quiz and Morpheme Builder games.')
-                    : (isPro || effectiveUser?.isLifetime)
+                  {(isPro || effectiveUser?.isLifetime)
                     ? (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı sınırsız açık.' : 'Matching, Quiz, and Morpheme Builder — unlimited.')
                     : isRegistered
                     ? (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı: haftada 5’er hak · Pazartesi yenilenir.' : 'Matching, Quiz & Morpheme Builder: 5 plays/week each · Resets Monday.')

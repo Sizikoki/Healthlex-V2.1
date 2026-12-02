@@ -19,7 +19,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { trackMetaEvent } from '@/services/metaPixel';
 
-const PAID_PLANS = ['basic', 'pro', 'lifetime'];
+const PAID_PLANS = ['pro', 'lifetime'];
 const SELECTED_PLAN_KEY = 'healthlex_selected_plan';
 
 // Secili plani bir kez okur, sessionStorage'dan siler ve yalnizca gecerli bir ucretli plansa dondurur.
@@ -418,15 +418,6 @@ export const Register = () => {
                   {isTr
                     ? 'Seçilen plan: Pro · 3 Gün Ücretsiz Dene (Sonra ₺2.000/yıl)'
                     : 'Selected plan: Pro · 3-Day Free Trial (Then ₺2,000/yr)'}
-                </span>
-              </div>
-            ) : chosenPlan === 'basic' ? (
-              <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-                <span className="text-base">⚡</span>
-                <span>
-                  {isTr
-                    ? 'Seçilen plan: Temel · 3 Gün Ücretsiz Dene (Sonra ₺790/yıl)'
-                    : 'Selected plan: Basic · 3-Day Free Trial (Then ₺790/yr)'}
                 </span>
               </div>
             ) : null}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getStats, getQuizScores, getMatchScores, getMorphemeScores, getFlashcardSessions, getUser, getStreak, getProgress, isLoggedIn, getUserTrialState } from '@/utils/storage';
 import { getAllTerms } from '@/data/medicalTerms';
@@ -7,16 +7,13 @@ import { TrialDashboardView } from '@/components/TrialDashboardView';
 import { auth, db } from '@/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { checkIsPro, checkIsBasic, getPreviewRole } from '@/utils/planAccess';
+import { checkIsPro, isLegacyBasic, getPreviewRole } from '@/utils/planAccess';
 
 const resolveIsPro = (userData) => {
   if (!userData) return false;
   if (userData.isLifetime === true) return true;
-  if (userData.isBasic === true) return false;
-  const planStr = (userData.plan || '').toLowerCase();
-  if (planStr.includes('basic') || planStr.includes('temel')) return false;
+  if (isLegacyBasic(userData)) return false;
   const status = (userData.subscriptionStatus || '').toLowerCase();
-  if (status === 'basic') return false;
   if (status === 'trial' || status === 'trialing') {
     const trial = getUserTrialState(userData);
     return trial.isActive;
@@ -36,10 +33,9 @@ export const ProgressPage = () => {
   const [firestoreData, setFirestoreData] = useState(
     previewRole ? {
       isPro: previewRole === 'pro' || previewRole === 'lifetime',
-      isBasic: previewRole === 'basic',
       isLifetime: previewRole === 'lifetime',
       plan: previewRole,
-      subscriptionStatus: previewRole === 'basic' ? 'basic' : (previewRole === 'pro' ? 'active' : 'free'),
+      subscriptionStatus: previewRole === 'pro' ? 'active' : 'free',
       displayName: 'Dr. Ahmet Kaya'
     } : null
   );
@@ -92,8 +88,7 @@ export const ProgressPage = () => {
 
   const progressPercentage = Math.round((stats.learnedTerms / totalTerms) * 100);
 
-  const [activeTab, setActiveTab] = useState(() => (previewRole === 'basic' ? 'flashcard' : 'quiz'));
-  const hasInitializedTab = useRef(false);
+  const [activeTab, setActiveTab] = useState('quiz');
   const [inProp, setInProp] = useState(false);
 
   useEffect(() => {
@@ -103,23 +98,14 @@ export const ProgressPage = () => {
   const effectiveData = firestoreData || user;
   const trialState = getUserTrialState(effectiveData || firebaseUser);
 
-  // Temel plan tespiti (Preview veya Firestore verisi veya checkIsBasic)
-  const isBasicPlan =
-    previewRole === 'basic' ||
-    effectiveData?.isBasic === true ||
-    (effectiveData?.plan || '').toLowerCase().includes('basic') ||
-    (effectiveData?.plan || '').toLowerCase().includes('temel') ||
-    (effectiveData?.subscriptionStatus || '').toLowerCase() === 'basic' ||
-    checkIsBasic(effectiveData);
-
-  // Pro / Lifetime tespiti (Temel planda ise Pro olamaz)
+  // Pro / Lifetime tespiti (Eski Temel kaydı Pro olamaz)
   const isLifetime =
     previewRole === 'lifetime' ||
     effectiveData?.isLifetime === true ||
     (effectiveData?.plan || '').toLowerCase().includes('lifetime');
 
   const effectiveIsPro =
-    !isBasicPlan &&
+    !isLegacyBasic(effectiveData) &&
     (isLifetime ||
       previewRole === 'pro' ||
       isPro ||
@@ -128,16 +114,7 @@ export const ProgressPage = () => {
 
   const hasAccess =
     effectiveIsPro ||
-    isBasicPlan ||
     (trialState?.isActive && !trialState?.isExpired);
-
-  // Temel plan kullanıcısı için varsayılan sekmeyi Flashcard yap (Tüm erken return'lerin üstünde)
-  useEffect(() => {
-    if (!hasInitializedTab.current && isBasicPlan) {
-      setActiveTab('flashcard');
-      hasInitializedTab.current = true;
-    }
-  }, [isBasicPlan]);
 
   const formatName = (name) => {
     if (!name) return currentLanguage === 'en' ? 'User' : 'Kullanıcı';
@@ -557,15 +534,9 @@ export const ProgressPage = () => {
                   onClick={() => setActiveTab('quiz')}
                   className={`tab-btn border-none bg-none p-[9px_16px] rounded-[8px] font-bold text-[0.86rem] transition-all flex items-center gap-1.5 cursor-pointer ${
                     activeTab === 'quiz' ? 'active bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                  } ${isBasicPlan ? 'opacity-90' : ''}`}
+                  }`}
                 >
-                  {isBasicPlan && <span className="text-[11px]">🔒</span>}
                   {t('quizHistory')}
-                  {isBasicPlan && (
-                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-300/40">
-                      Pro
-                    </span>
-                  )}
                 </button>
                 <button
                   type="button"
@@ -581,15 +552,9 @@ export const ProgressPage = () => {
                   onClick={() => setActiveTab('morpheme')}
                   className={`tab-btn border-none bg-none p-[9px_16px] rounded-[8px] font-bold text-[0.86rem] transition-all flex items-center gap-1.5 cursor-pointer ${
                     activeTab === 'morpheme' ? 'active bg-white text-[var(--ink)] shadow-sm' : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                  } ${isBasicPlan ? 'opacity-90' : ''}`}
+                  }`}
                 >
-                  {isBasicPlan && <span className="text-[11px]">🔒</span>}
                   {t('morphemeHistory')}
-                  {isBasicPlan && (
-                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-300/40">
-                      Pro
-                    </span>
-                  )}
                 </button>
                 <button
                   type="button"
@@ -604,50 +569,32 @@ export const ProgressPage = () => {
 
               {/* 1. QUIZ HISTORY PANEL */}
               <div className={`hist-panel bg-white border border-[var(--line)] rounded-[var(--radius)] p-[26px] ${activeTab === 'quiz' ? 'active block' : 'hidden'}`}>
-                {isBasicPlan ? (
-                  <div className="empty-state text-center py-[40px] px-[10px]">
-                    <div className="text-3xl mb-3">🔒</div>
-                    <div className="hist-title font-bold text-[1.05rem] text-[var(--ink)] mb-2">
-                      {t('quizLockedForBasicTitle', 'Quiz — Pro Planına Özel')}
-                    </div>
-                    <p className="text-[var(--muted)] text-[0.88rem] mt-1 mb-[18px] max-w-sm mx-auto leading-relaxed">
-                      {t('quizLockedForBasicDesc', 'Quiz modu ve ilerleme geçmişi yalnızca Pro ve Ömür Boyu üyelerine açıktır. Temel planda Flashcard ve Eşleştirme geçmişi sınırsız olarak aktiftir.')}
-                    </p>
-                    <Link to="/pricing" className="btn btn-primary bg-[var(--teal)] hover:bg-[var(--teal-deep)] text-white font-semibold text-[0.9rem] px-5 py-2.5 rounded-[9px] shadow-sm transition-all inline-flex items-center gap-1.5">
-                      <span>{t('upgradeToPro', "Pro'ya Yükselt")}</span>
-                      <span>→</span>
-                    </Link>
+                <div className="hist-head flex justify-between items-start gap-[20px] flex-wrap mb-[18px]">
+                  <div>
+                    <div className="hist-title font-bold text-[1rem] text-[var(--ink)] mb-[2px]">{t('recentQuizzes')}</div>
+                    <div className="hist-sub text-[0.84rem] text-[var(--muted)]">{t('last10QuizPerf')}</div>
                   </div>
-                ) : (
-                  <>
-                    <div className="hist-head flex justify-between items-start gap-[20px] flex-wrap mb-[18px]">
+                </div>
+                {quizScores.length > 0 ? (
+                  quizScores.map((score, idx) => (
+                    <div className="hist-item flex justify-between items-center bg-[var(--paper)] rounded-[9px] p-[14px_18px] mb-[10px] last:mb-0" key={idx}>
                       <div>
-                        <div className="hist-title font-bold text-[1rem] text-[var(--ink)] mb-[2px]">{t('recentQuizzes')}</div>
-                        <div className="hist-sub text-[0.84rem] text-[var(--muted)]">{t('last10QuizPerf')}</div>
+                        <div className="l1 font-semibold text-[0.92rem]">{score.score} / {score.total}</div>
+                        <div className="l2 text-[0.78rem] text-[var(--muted)] mt-[2px]">{formatDate(score.date)}</div>
+                      </div>
+                      <div className={`score font-serif font-semibold text-[1.15rem] ${
+                        score.percentage >= 70 ? 'score-good text-[var(--teal-deep)]' : 'score-mid text-[var(--gold)]'
+                      }`}>
+                        %{score.percentage}
                       </div>
                     </div>
-                    {quizScores.length > 0 ? (
-                      quizScores.map((score, idx) => (
-                        <div className="hist-item flex justify-between items-center bg-[var(--paper)] rounded-[9px] p-[14px_18px] mb-[10px] last:mb-0" key={idx}>
-                          <div>
-                            <div className="l1 font-semibold text-[0.92rem]">{score.score} / {score.total}</div>
-                            <div className="l2 text-[0.78rem] text-[var(--muted)] mt-[2px]">{formatDate(score.date)}</div>
-                          </div>
-                          <div className={`score font-serif font-semibold text-[1.15rem] ${
-                            score.percentage >= 70 ? 'score-good text-[var(--teal-deep)]' : 'score-mid text-[var(--gold)]'
-                          }`}>
-                            %{score.percentage}
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="empty-state text-center py-[30px] px-[10px]">
-                        <div className="hist-title font-bold text-[1rem]">{t('noQuizYet')}</div>
-                        <p className="text-[var(--muted)] text-[0.92rem] mt-2 mb-[18px]">{t('noQuizSub')}</p>
-                        <Link to="/quiz" className="btn btn-primary bg-[var(--teal)] text-white font-semibold text-[0.9rem] p-[10px_18px] rounded-[9px]">{t('solveQuiz')} →</Link>
-                      </div>
-                    )}
-                  </>
+                  ))
+                ) : (
+                  <div className="empty-state text-center py-[30px] px-[10px]">
+                    <div className="hist-title font-bold text-[1rem]">{t('noQuizYet')}</div>
+                    <p className="text-[var(--muted)] text-[0.92rem] mt-2 mb-[18px]">{t('noQuizSub')}</p>
+                    <Link to="/quiz" className="btn btn-primary bg-[var(--teal)] text-white font-semibold text-[0.9rem] p-[10px_18px] rounded-[9px]">{t('solveQuiz')} →</Link>
+                  </div>
                 )}
               </div>
 
@@ -682,48 +629,30 @@ export const ProgressPage = () => {
 
               {/* 3. MORPHEME HISTORY PANEL */}
               <div className={`hist-panel bg-white border border-[var(--line)] rounded-[var(--radius)] p-[26px] ${activeTab === 'morpheme' ? 'active block' : 'hidden'}`}>
-                {isBasicPlan ? (
-                  <div className="empty-state text-center py-[40px] px-[10px]">
-                    <div className="text-3xl mb-3">🔒</div>
-                    <div className="hist-title font-bold text-[1.05rem] text-[var(--ink)] mb-2">
-                      {t('morphemeLockedForBasicTitle', 'Morfem Yapıcı — Pro Planına Özel')}
-                    </div>
-                    <p className="text-[var(--muted)] text-[0.88rem] mt-1 mb-[18px] max-w-sm mx-auto leading-relaxed">
-                      {t('morphemeLockedForBasicDesc', 'Morfem Yapıcı oyunu ve ilerleme geçmişi yalnızca Pro ve Ömür Boyu üyelerine açıktır. Temel planda Flashcard ve Eşleştirme geçmişi sınırsız olarak aktiftir.')}
-                    </p>
-                    <Link to="/pricing" className="btn btn-primary bg-[var(--teal)] hover:bg-[var(--teal-deep)] text-white font-semibold text-[0.9rem] px-5 py-2.5 rounded-[9px] shadow-sm transition-all inline-flex items-center gap-1.5">
-                      <span>{t('upgradeToPro', "Pro'ya Yükselt")}</span>
-                      <span>→</span>
-                    </Link>
+                <div className="hist-head flex justify-between items-start gap-[20px] flex-wrap mb-[18px]">
+                  <div>
+                    <div className="hist-title font-bold text-[1rem] text-[var(--ink)] mb-[2px]">{t('recentMorphemes')}</div>
+                    <div className="hist-sub text-[0.84rem] text-[var(--muted)]">{t('last10MorphemePerf')}</div>
                   </div>
-                ) : (
-                  <>
-                    <div className="hist-head flex justify-between items-start gap-[20px] flex-wrap mb-[18px]">
+                </div>
+                {morphemeScores.length > 0 ? (
+                  morphemeScores.map((score, idx) => (
+                    <div className="hist-item flex justify-between items-center bg-[var(--paper)] rounded-[9px] p-[14px_18px] mb-[10px] last:mb-0" key={idx}>
                       <div>
-                        <div className="hist-title font-bold text-[1rem] text-[var(--ink)] mb-[2px]">{t('recentMorphemes')}</div>
-                        <div className="hist-sub text-[0.84rem] text-[var(--muted)]">{t('last10MorphemePerf')}</div>
+                        <div className="l1 font-semibold text-[0.92rem]">{score.score} / {score.total} pts</div>
+                        <div className="l2 text-[0.78rem] text-[var(--muted)] mt-[2px]">{formatDate(score.date)}</div>
+                      </div>
+                      <div className="score font-serif font-semibold text-[1.15rem] score-good text-[var(--teal-deep)]">
+                        %{score.percentage}
                       </div>
                     </div>
-                    {morphemeScores.length > 0 ? (
-                      morphemeScores.map((score, idx) => (
-                        <div className="hist-item flex justify-between items-center bg-[var(--paper)] rounded-[9px] p-[14px_18px] mb-[10px] last:mb-0" key={idx}>
-                          <div>
-                            <div className="l1 font-semibold text-[0.92rem]">{score.score} / {score.total} pts</div>
-                            <div className="l2 text-[0.78rem] text-[var(--muted)] mt-[2px]">{formatDate(score.date)}</div>
-                          </div>
-                          <div className="score font-serif font-semibold text-[1.15rem] score-good text-[var(--teal-deep)]">
-                            %{score.percentage}
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="empty-state text-center py-[30px] px-[10px]">
-                        <div className="hist-title font-bold text-[1rem]">{t('noMorphemeYet')}</div>
-                        <p className="text-[var(--muted)] text-[0.92rem] mt-2 mb-[18px]">{t('noMorphemeSub')}</p>
-                        <Link to="/games" className="btn btn-primary bg-[var(--teal)] text-white font-semibold text-[0.9rem] p-[10px_18px] rounded-[9px]">{t('playMorpheme')} →</Link>
-                      </div>
-                    )}
-                  </>
+                  ))
+                ) : (
+                  <div className="empty-state text-center py-[30px] px-[10px]">
+                    <div className="hist-title font-bold text-[1rem]">{t('noMorphemeYet')}</div>
+                    <p className="text-[var(--muted)] text-[0.92rem] mt-2 mb-[18px]">{t('noMorphemeSub')}</p>
+                    <Link to="/games" className="btn btn-primary bg-[var(--teal)] text-white font-semibold text-[0.9rem] p-[10px_18px] rounded-[9px]">{t('playMorpheme')} →</Link>
+                  </div>
                 )}
               </div>
 

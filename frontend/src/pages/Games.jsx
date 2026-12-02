@@ -21,7 +21,6 @@ import QuizGameFable from '@/components/games/QuizGameFable';
 import { checkIsPro, checkHasPaidPlan, getPreviewRole } from '@/utils/planAccess';
 import { getGameTrialState, consumeGameTrial, getTrialRemainingText } from '@/utils/gameTrials';
 import { updateCanonicalUrl } from '@/utils/seo';
-import { toast } from 'sonner';
 
 const GAMES_CATEGORY_KEY = 'healthlex_selected_game_category';
 
@@ -58,7 +57,7 @@ export const Games = () => {
   const [currentUid, setCurrentUid] = useState(() => initialUser?.uid || auth?.currentUser?.uid || null);
   const [userIsLoggedIn, setUserIsLoggedIn] = useState(() => Boolean(previewRole || initialUser?.uid || auth?.currentUser?.uid || isLoggedIn()));
   const [isPro, setIsPro] = useState(() => previewRole === 'pro' || checkIsPro(initialUser));
-  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro' || previewRole === 'basic' || checkHasPaidPlan(initialUser));
+  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro' || checkHasPaidPlan(initialUser));
   const [trialTick, setTrialTick] = useState(0);
 
   useEffect(() => {
@@ -362,18 +361,6 @@ export const Games = () => {
   const handleGamePlayClick = (e, gameId, gamePath) => {
     const trial = getTrialForGame(gameId);
 
-    if (trial.mode === 'paid_locked') {
-      e.preventDefault();
-      const gameObj = games.find((g) => g.id === gameId);
-      toast.info(
-        isTr
-          ? `${gameObj?.title || 'Bu oyun'} modu Pro ve üzeri planlara özeldir.`
-          : `${gameObj?.title || 'This game'} mode is exclusive to Pro and above plans.`
-      );
-      navigate('/pricing');
-      return;
-    }
-
     if ((trial.mode === 'guest' || trial.mode === 'free_weekly') && !trial.canPlay) {
       e.preventDefault();
       return;
@@ -496,7 +483,6 @@ export const Games = () => {
               {games.map((game) => {
                 const Icon = game.icon;
                 const trial = getTrialForGame(game.id);
-                const isPaidLocked = trial.mode === 'paid_locked';
                 const isGuestTrial = trial.mode === 'guest';
                 const isFreeWeekly = trial.mode === 'free_weekly';
                 const isTrialMode = isGuestTrial || isFreeWeekly;
@@ -507,15 +493,12 @@ export const Games = () => {
                   : isFreeFlashcards
                   ? (isTr ? 'Ücretsiz hesapta sınırsız' : 'Unlimited with free account')
                   : '';
-                const isMatch = game.id === 'match';
 
                 return (
                   <Card
                     key={game.id}
                     className={`group flex flex-col justify-between transition-all duration-300 ${
-                      isPaidLocked
-                        ? 'opacity-90 border-dashed hover:border-amber-500/50'
-                        : isTrialExhausted
+                      isTrialExhausted
                         ? 'opacity-95 border-border'
                         : 'hover:shadow-2xl hover:-translate-y-2'
                     }`}
@@ -525,28 +508,12 @@ export const Games = () => {
                         <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${game.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                           <Icon className="w-8 h-8 text-white" />
                         </div>
-                        {isPaidLocked && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                            <Lock className="w-3 h-3" />
-                            {isTr ? 'Pro / Ömür Boyu' : 'Pro / Lifetime'}
-                          </span>
-                        )}
                       </div>
                       <CardTitle className="text-2xl">{game.title}</CardTitle>
                       <CardDescription className="text-base">{game.description}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      {isPaidLocked ? (
-                        <Button
-                          onClick={(e) => handleGamePlayClick(e, game.id, game.path)}
-                          className="w-full transition-all cursor-pointer bg-muted hover:bg-amber-500/15 text-foreground border border-border hover:border-amber-500/40"
-                        >
-                          <Lock className="mr-2 w-4 h-4 text-amber-500" />
-                          {isMatch
-                            ? (isTr ? 'Pro ile Aç' : 'Unlock with Pro')
-                            : (isTr ? 'Pro ve Üzeri' : 'Pro & Above')}
-                        </Button>
-                      ) : isTrialExhausted ? (
+                      {isTrialExhausted ? (
                         <div className="space-y-2.5 text-center">
                           <p className="text-sm font-medium text-foreground">
                             {trialText}

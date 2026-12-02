@@ -17,7 +17,6 @@ import { getGameTrialState, consumeGameTrial } from '@/utils/gameTrials';
 import { auth, db } from '@/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { updateCanonicalUrl } from '@/utils/seo';
-import { toast } from 'sonner';
 
 export const MorphemeGame = () => {
   const navigate = useNavigate();
@@ -35,7 +34,6 @@ export const MorphemeGame = () => {
   const [isPro, setIsPro] = useState(() => {
     try {
       if (previewRole === 'pro') return true;
-      if (previewRole === 'basic') return false;
       return checkIsPro(initialUser);
     } catch (e) {
       return false;
@@ -43,7 +41,7 @@ export const MorphemeGame = () => {
   });
   const [hasPlan, setHasPlan] = useState(() => {
     try {
-      if (previewRole === 'pro' || previewRole === 'basic') return true;
+      if (previewRole === 'pro') return true;
       return checkHasPaidPlan(initialUser);
     } catch (e) {
       return false;
@@ -129,18 +127,6 @@ export const MorphemeGame = () => {
     [userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
   );
 
-  useEffect(() => {
-    if (!planReady) return;
-    if (trialState.mode === 'paid_locked') {
-      toast.info(
-        currentLanguage === 'en'
-          ? 'Morpheme Builder mode is exclusive to Pro and above plans.'
-          : 'Morfem Yapıcı oyunu Pro ve üzeri planlara özeldir.'
-      );
-      navigate('/pricing');
-    }
-  }, [planReady, trialState.mode, currentLanguage, navigate]);
-
   const handleRoundStart = useCallback(() => {
     setHasActiveRound(true);
     consumeGameTrial({
@@ -196,10 +182,6 @@ export const MorphemeGame = () => {
         <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
       </div>
     );
-  }
-
-  if (trialState.mode === 'paid_locked') {
-    return null;
   }
 
   if (

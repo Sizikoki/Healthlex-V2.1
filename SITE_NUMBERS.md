@@ -186,35 +186,24 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/MorphemeDetail.jsx` | `: 'Master Latin medical terminology through 570+ morphemes, 16 categories and 4 game modes. Flashcards, Matching, Quiz, and Morpheme Breakdown.'}` | sabit metin | Morfem detay alt açıklama (EN) |
 | `frontend/src/pages/Guide/components/RightSidebar.jsx` | `570&apos;ten fazla ön ek, kök ve son eki örnek çözümlemeleriyle keşfet.` | sabit metin | Rehber yan çubuk Morfem Atlası tanıtım kutusu |
 | `frontend/src/pages/Guide/sections/Section8HowToStudy.jsx` | `desc: "570'ten fazla ön ek, kök ve son ek, örnek çözümlemeleriyle.",` | sabit metin | Rehber Bölüm 8 Morfem Atlası çalışma tavsiyesi |
-| `frontend/src/components/HomePricingSection.jsx` | `['–', 'Tüm 550+ morfem havuzu (Pro ve üzeri)']` | sabit metin | Ana sayfa fiyatlandırma tablosu Temel plan satırı (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 kategori · 550+ morfem'],` | sabit metin | Ana sayfa fiyatlandırma tablosu Pro plan satırı (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 kategori · 550+ morfem'],` | sabit metin | Ana sayfa fiyatlandırma tablosu Ömür Boyu plan satırı (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `['–', 'Full 550+ morpheme library (Pro & above)']` | sabit metin | Ana sayfa fiyatlandırma tablosu Temel plan satırı (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 categories · 550+ morphemes'],` | sabit metin | Ana sayfa fiyatlandırma tablosu Pro plan satırı (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 categories · 550+ morphemes'],` | sabit metin | Ana sayfa fiyatlandırma tablosu Ömür Boyu plan satırı (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['–', 'Tüm 550+ morfem havuzu (Pro ve üzeri)']` | sabit metin | Fiyatlandırma sayfası tablosu Temel plan satırı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `['✓', '16 kategori · 550+ morfem'],` | sabit metin | Fiyatlandırma sayfası tablosu Pro plan satırı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `['✓', '16 kategori · 550+ morfem'],` | sabit metin | Fiyatlandırma sayfası tablosu Ömür Boyu plan satırı (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['Morfem kütüphanesi', '150 morfem', '550+ (Tümü)', '550+ (Tümü)'],` | sabit metin | Fiyatlandırma detaylı karşılaştırma tablosu satırı (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['–', 'Full 550+ morpheme library (Pro & above)']` | sabit metin | Fiyatlandırma sayfası tablosu Temel plan satırı (EN) |
 | `frontend/src/pages/Pricing.jsx` | `['✓', '16 categories · 550+ morphemes'],` | sabit metin | Fiyatlandırma sayfası tablosu Pro plan satırı (EN) |
 | `frontend/src/pages/Pricing.jsx` | `['✓', '16 categories · 550+ morphemes'],` | sabit metin | Fiyatlandırma sayfası tablosu Ömür Boyu plan satırı (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['Morpheme library', '150 morphemes', '550+ (All)', '550+ (All)'],` | sabit metin | Fiyatlandırma detaylı karşılaştırma tablosu satırı (EN) |
 | `frontend/src/pages/FAQ.jsx` | `Pro planda ise 571+ morfemin tamamı, Quiz ve Morfem Çözümleme oyun modları...` | sabit metin | SSS cevabı 2 (TR) |
 | `frontend/src/pages/FAQ.jsx` | `The Pro plan provides unrestricted access to all 571+ morphemes, Quiz and Morpheme Builder...` | sabit metin | SSS cevabı 2 (EN) |
 | `frontend/scripts/prerender-faq.mjs` | `Pro planda ise 571+ morfemin tamamı, Quiz ve Morfem Çözümleme oyun modları...` | betik/meta | Prerender FAQ statik HTML metni (TR) |
 | `frontend/src/pages/Profile.jsx` | `Tüm 16 kategori, 571+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsiniz.` | sabit metin | Profil deneme bannerı metni (TR) |
 | `frontend/src/pages/Profile.jsx` | `Full access to all 16 categories, 571+ morphemes, and 4 game modes.` | sabit metin | Profil deneme bannerı metni (EN) |
 | `frontend/src/pages/Profile.jsx` | `16 kategorinin tamamı, 571+ morfem ve 4 oyun moduna sınırsız erişebilirsiniz.` | sabit metin | Profil deneme durumu bildirim metni (TR) |
-| `frontend/src/pages/Profile.jsx` | `Tüm 571+ morfem ve Quiz için Pro'ya geçebilirsiniz.` | sabit metin | Profil Temel plan yükseltme uyarısı (TR) |
-| `frontend/src/pages/Profile.jsx` | `Upgrade to Pro for all 571+ morphemes and Quiz.` | sabit metin | Profil Temel plan yükseltme uyarısı (EN) |
 | `frontend/src/pages/Profile.jsx` | `571 morfem kütüphanesi, 4 oyun modu ve seviye sisteminin tamamına sınırsız erişmek için Pro'ya geçin.` | sabit metin | Profil süresi bitmiş deneme yükseltme metni (TR) |
 | `frontend/src/pages/Profile.jsx` | `Upgrade to Pro to unlock 571 morphemes, 4 game modes, and unlimited tracking.` | sabit metin | Profil süresi bitmiş deneme yükseltme metni (EN) |
 | `frontend/src/pages/Dashboard.jsx` | `unit: isTr ? '/ 571 açık' : '/ 571 open',` | sabit metin | Pano misafir morfem kutusu birimi |
 | `frontend/src/pages/Dashboard.jsx` | `<span>{isTr ? '24 / 571 açık' : '24 / 571 open'}</span>` | sabit metin | Pano misafir ilerleme çubuğu etiketi |
-| `frontend/src/pages/Dashboard.jsx` | `<span>{isTr ? '150 / 571 açık' : '150 / 571 open'}</span>` | sabit metin | Pano Temel plan ilerleme çubuğu etiketi |
-| `frontend/src/pages/Dashboard.jsx` | `? 'Temel planda 150 morfem sınırsız açıktır. Kalan 421 morfem için Pro’ya geçebilirsiniz.'` | sabit metin | Pano Temel plan açıklama metni (421 = 571-150) |
-| `frontend/src/pages/Dashboard.jsx` | `: '150 morphemes are unlocked in Basic plan. Upgrade to Pro for the remaining 421.'` | sabit metin | Pano Temel plan açıklama metni (EN) |
 | `frontend/src/pages/Dashboard.jsx` | `const morphemePct = Math.round((learnedMorphemes / 571) * 100);` | kod içi tekrar | Pano öğrenilen morfem yüzdesi formülü (sabit bölen 571) |
 | `frontend/src/pages/Dashboard.jsx` | `571 {isTr ? 'Morfem Kütüphanesi' : 'Morphemes'}` | sabit metin | Pano morfem kütüphanesi kart başlığı |
 | `frontend/src/pages/Dashboard.jsx` | `{learnedMorphemes} / 571` | kod içi tekrar | Pano öğrenilen morfem kesir göstergesi (sabit payda 571) |
@@ -234,15 +223,11 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Welcome.jsx` | `16 kategori, 571+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.` | sabit metin | Karşılama sayfası Pro özellik listesi başlığı (TR) |
 | `frontend/src/pages/Welcome.jsx` | `Enjoy unlimited access to all 16 categories, 571+ morphemes, and 4 game modes.` | sabit metin | Karşılama sayfası Pro özellik listesi başlığı (EN) |
 | `frontend/src/pages/Welcome.jsx` | `16 kategori, 571+ morfem ve 4 oyun modu sınırsız kullanımına hazır.` | sabit metin | Karşılama sayfası Pro hazır mesajı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `571+ morfem, Quiz ve Morfem Yapıcı için dilediğin zaman Pro plana geçebilirsin.` | sabit metin | Karşılama sayfası Temel plan yükseltme önerisi (TR) |
-| `frontend/src/pages/Welcome.jsx` | `Upgrade to Pro anytime to unlock all 571+ morphemes and advanced games.` | sabit metin | Karşılama sayfası Temel plan yükseltme önerisi (EN) |
 | `frontend/src/pages/Welcome.jsx` | `{isTr ? '571 ön ek, kök ve son ek analizi ve türetim mantığı.' : '571 prefixes, roots and suffixes with logic.'}` | sabit metin | Karşılama sayfası özellik kartı alt metni |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Temel Paket: İlk 150 morfem açık. 571+ morfemin tamamı için Pro’ya geçin.` | sabit metin | Morfem Atlası kilitli içerik bannerı (TR) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Basic Plan: First 150 morphemes unlocked. Upgrade to Pro for all 571+.` | sabit metin | Morfem Atlası kilitli içerik bannerı (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. 150 morfem için Temel plana, 571+ morfemin tamamı için Pro’ya geçin.` | sabit metin | Morfem Atlası misafir bannerı (TR) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Upgrade to Basic for 150 or Pro for all 571+.` | sabit metin | Morfem Atlası misafir bannerı (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. 150 morfem için Temel plana, 571 morfemin tamamına erişmek için Pro ve üzeri planlara geçin.` | sabit metin | Morfem kartı kilit modalı misafir açıklaması |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 150 morfem Temel planda açıktır. 571 morfemin tamamına erişmek için Pro ve üzeri planlara geçin.` | sabit metin | Morfem kartı kilit modalı Temel plan açıklaması |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem Atlası misafir bannerı (TR) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem Atlası misafir bannerı (EN) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem kartı kilit modalı misafir açıklaması (TR) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `The first 24 morphemes are open for guests. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem kartı kilit modalı misafir açıklaması (EN) |
 
 ### d) Morfem Sayısı Senkronizasyon Notu
 - Toplam morfem sayısı `frontend/src/data/morphemesData.js` içindeki `TOTAL_MORPHEMES` (`PREFIXES.length + ROOTS.length + SUFFIXES.length` = `116 + 318 + 137 = 571`) üzerinden dinamik okunur; `Dashboard.jsx` dağılım kartı da `PREFIXES.length`, `ROOTS.length`, `SUFFIXES.length` kullanır (12e).
@@ -330,12 +315,11 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 
 ---
 
-## 4. Plan Limitleri (Misafir, Ücretsiz, Temel, Flashcard Kotası, Yeniden Başlatma)
+## 4. Plan Limitleri (Misafir, Ücretsiz, Pro, Flashcard Kotası, Yeniden Başlatma)
 
 ### a) Gerçek Değerler ve Kaynakları
 - **Misafir Morfem Kotası:** **24** morfem. Kaynak: `frontend/src/utils/planAccess.js` (`export const MAX_GUEST_MORPHEMES = 24;`).
-- **Kayıtlı Ücretsiz Kullanıcı Morfem Kotası:** **50** morfem. Kaynak: `frontend/src/utils/planAccess.js` (`export const MAX_FREE_USER_MORPHEMES = 50;`).
-- **Temel Plan Morfem Kotası:** **150** morfem. Kaynak: `frontend/src/utils/planAccess.js` (`export const MAX_BASIC_MORPHEMES = 150;`).
+- **Kayıtlı Ücretsiz Kullanıcı Morfem Kotası:** **50** morfem (eski Temel plan kayıtları dahil `isLegacyBasic`). Kaynak: `frontend/src/utils/planAccess.js` (`export const MAX_FREE_USER_MORPHEMES = 50;`).
 - **Pro & Ömür Boyu Morfem Kotası:** Tümü (**571** = `116 + 318 + 137`). Kaynak: `frontend/src/data/morphemesData.js` (`TOTAL_MORPHEMES`).
 - **Günlük Flashcard Hakkı (Misafir):** **5** oturum; **Kayıtlı Ücretsiz ve Üstü:** **Sınırsız**. Kaynak: `frontend/src/utils/storage.js` (`export const MAX_GUEST_DAILY_FLASHCARDS = 5;`, 8 Kasım kararı / Adım 13).
 - **Günlük Yeniden Başlatma Hakkı (Misafir):** **10** oturum. Kaynak: `frontend/src/utils/storage.js` (`export const MAX_GUEST_DAILY_RESTARTS = 10;`).
@@ -345,7 +329,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 ### b) Pazarlama Yazım Kuralı
 - **Misafir Morfem:** "İlk 24 morfem açık" / İngilizce: "First 24 morphemes open"
 - **Kayıtlı Ücretsiz Morfem:** "İlk 50 morfem açık" / İngilizce: "First 50 morphemes open"
-- **Temel Plan Morfem:** "İlk 150 morfem açık" / İngilizce: "Top 150 morphemes open"
 - **Pro / Ömür Boyu Morfem:** "550+ morfem (Tümü)" / İngilizce: "550+ morphemes (All)"
 - **Günlük Flashcard Hakkı:** "5" (8 Kasım kararı).
 - **Yeniden Başlatma Hakkı:** "10" kez yeniden başlatma.
@@ -359,7 +342,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | :--- | :--- | :--- | :--- |
 | `frontend/src/utils/planAccess.js` | `export const MAX_GUEST_MORPHEMES = 24;` | kod sabiti | Misafirlerin Morfem Atlası'nda görebileceği açık morfem limiti |
 | `frontend/src/utils/planAccess.js` | `export const MAX_FREE_USER_MORPHEMES = 50;` | kod sabiti | Kayıtlı ücretsiz kullanıcıların Morfem Atlası'nda görebileceği açık morfem limiti |
-| `frontend/src/utils/planAccess.js` | `export const MAX_BASIC_MORPHEMES = 150;` | kod sabiti | Temel plan abonelerinin Morfem Atlası'nda görebileceği açık morfem limiti |
 | `frontend/src/data/morphemesData.js` | `export const TOTAL_MORPHEMES = PREFIXES.length + ROOTS.length + SUFFIXES.length;` | kod sabiti | Pro & Ömür Boyu tüm morfem toplamı (`571`) |
 | `frontend/src/utils/storage.js` | `export const MAX_GUEST_DAILY_FLASHCARDS = 5;` | kod sabiti | Misafir günlük Flashcard oturum limiti (8 Kasım kararı) |
 | `frontend/src/utils/storage.js` | `export const MAX_GUEST_DAILY_RESTARTS = 10;` | kod sabiti | Misafir günlük oturum yeniden başlatma limiti |
@@ -380,43 +362,20 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Dashboard.jsx` | `const totalPlays = flashcardInfo?.maxPlays ?? 5;` | kod içi tekrar | Pano günlük toplam oyun hakkı fallback değeri (`MAX_GUEST_DAILY_FLASHCARDS` yerine sabit 5) |
 | `frontend/src/pages/Dashboard.jsx` | `<span>{isTr ? '24 / 571 açık' : '24 / 571 open'}</span>` | sabit metin | Pano misafir morfem ilerleme çubuğu etiketi |
 | `frontend/src/pages/Dashboard.jsx` | `v: '24',` | sabit metin | Pano misafir morfem kartı açık sayısı |
-| `frontend/src/pages/Dashboard.jsx` | `<span>{isTr ? '150 / 571 açık' : '150 / 571 open'}</span>` | sabit metin | Pano Temel plan morfem ilerleme çubuğu etiketi |
-| `frontend/src/pages/Dashboard.jsx` | `{ label: isTr ? 'MORFEM' : 'MORPHEMES', v: '150', unit: isTr ? 'açık' : 'unlocked' }` | sabit metin | Pano Temel plan üst istatistik kutusu |
-| `frontend/src/pages/Dashboard.jsx` | `? 'Temel planda 150 morfem sınırsız açıktır. Kalan 421 morfem için Pro’ya geçebilirsiniz.'` | sabit metin | Pano Temel plan açıklama metni |
-| `frontend/src/pages/Dashboard.jsx` | `: '150 morphemes are unlocked in Basic plan. Upgrade to Pro for the remaining 421.'` | sabit metin | Pano Temel plan açıklama metni (EN) |
 | `frontend/src/pages/Flashcards.jsx` | `const initialGuestInfo = (planReady && isLimited) ? getFlashcardGuestDailyInfo() : { canPlay: true, remaining: MAX_GUEST_DAILY_FLASHCARDS };` | dinamik | Flashcard oyunu başlangıç kota bilgisi |
 | `frontend/src/pages/Flashcards.jsx` | `? \`\${guestPlayInfo.remaining} of \${MAX_GUEST_DAILY_FLASHCARDS} daily plays left\`` | dinamik metin | Kalan hak göstergesi (EN) |
 | `frontend/src/pages/Flashcards.jsx` | `: \`Günlük \${guestPlayInfo.remaining}/\${MAX_GUEST_DAILY_FLASHCARDS} oynama hakkı\`` | dinamik metin | Kalan hak göstergesi (TR) |
 | `frontend/src/pages/Flashcards.jsx` | `? t('userFlashcardRestartLimitDesc', \`Günlük en fazla \${MAX_GUEST_DAILY_RESTARTS} kez yeniden başlatabilirsiniz. Sınırsız pratik yapmak için lütfen planınızı yükseltin.\`)` | dinamik metin | Yeniden başlatma limit uyarısı |
 | `frontend/src/pages/Games.jsx` | `? t('userFlashcardDailyLimitDesc', 'Günlük en fazla 5 kelime kartı çalışması hakkınız doldu. Sınırsız pratik yapmak ve tüm içeriklere erişmek için lütfen planınızı yükseltin.')` | sabit metin fallback | Oyunlar sayfası Flashcard kilit açıklaması (TR) |
 | `frontend/src/pages/Games.jsx` | `: t('guestFlashcardDailyLimitDesc', 'Misafir kullanıcılar günde en fazla 5 kelime kartı çalışması yapabilir. Sınırsız pratik yapmak için lütfen planınızı yükseltin.')` | sabit metin fallback | Oyunlar sayfası Flashcard kilit açıklaması (TR misafir) |
-| `frontend/src/pages/FAQ.jsx` | `Misafirler ilk 24 morfeme ve günde 5 tur Flashcard oyununa ücretsiz erişebilir. Temel plan; ilk 150 morfemi...` | sabit metin | SSS cevabı 2 (TR) |
-| `frontend/src/pages/FAQ.jsx` | `Guests can explore the first 24 morphemes and play up to 5 Flashcard sessions daily. The Basic plan unlocks the top 150 morphemes...` | sabit metin | SSS cevabı 2 (EN) |
-| `frontend/scripts/prerender-faq.mjs` | `Misafirler ilk 24 morfeme ve günde 5 tur Flashcard oyununa ücretsiz erişebilir. Temel plan; ilk 150 morfemi...` | betik/meta | Prerender FAQ statik HTML metni (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `tag: '16 kategori sözlüğü, 150 morfem, sınırsız Flashcard & Eşleştirme.',` | sabit metin | Temel plan etiketi (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 anatomik kategori · 150 morfem'],` | sabit metin | Temel plan maddesi (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `tag: '16 categories glossary, 150 morphemes, unlimited Flashcards & Matching.',` | sabit metin | Temel plan etiketi (EN) |
-| `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 anatomical categories · 150 morphemes'],` | sabit metin | Temel plan maddesi (EN) |
-| `frontend/src/pages/Pricing.jsx` | `tag: '16 kategori sözlüğü, 150 morfem, sınırsız Flashcard & Eşleştirme.',` | sabit metin | Fiyatlandırma Temel plan etiketi (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['✓', '16 anatomik kategori · 150 morfem'],` | sabit metin | Fiyatlandırma Temel plan maddesi (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['Morfem kütüphanesi', '150 morfem', '571+ (Tümü)', '571+ (Tümü)'],` | sabit metin | Karşılaştırma tablosu morfem satırı (TR) |
-| `frontend/src/pages/Pricing.jsx` | `tag: '16 categories glossary, 150 morphemes, unlimited Flashcards & Matching.',` | sabit metin | Fiyatlandırma Temel plan etiketi (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['✓', '16 anatomical categories · 150 morphemes'],` | sabit metin | Fiyatlandırma Temel plan maddesi (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['Morpheme library', '150 morphemes', '571+ (All)', '571+ (All)'],` | sabit metin | Karşılaştırma tablosu morfem satırı (EN) |
-| `frontend/src/pages/Profile.jsx` | `Temel plandasınız: 16 kategori sözlüğü, 150 morfem ve sınırsız Flashcard & Eşleştirme açık.` | sabit metin | Profil Temel plan durumu (TR) |
-| `frontend/src/pages/Profile.jsx` | `You are on the Basic plan: 16 categories glossary, 150 morphemes, and unlimited Flashcards & Matching unlocked.` | sabit metin | Profil Temel plan durumu (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Temel Paket: İlk 150 morfem açık. 571+ morfemin tamamı için Pro’ya geçin.` | sabit metin | Morfem Atlası Temel plan kilit uyarısı (TR) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Basic Plan: First 150 morphemes unlocked. Upgrade to Pro for all 571+.` | sabit metin | Morfem Atlası Temel plan kilit uyarısı (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. 150 morfem için Temel plana, 571+ morfemin tamamı için Pro’ya geçin.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (TR) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Upgrade to Basic for 150 or Pro for all 571+.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. 150 morfem için Temel plana, 571 morfemin tamamına erişmek için Pro ve üzeri planlara geçin.` | sabit metin | Morfem kart kilidi modalı (Misafir) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 150 morfem Temel planda açıktır. 571 morfemin tamamına erişmek için Pro ve üzeri planlara geçin.` | sabit metin | Morfem kart kilidi modalı (Temel) |
-| `frontend/src/pages/Welcome.jsx` | `100 temel morfem ve sınırsız Flashcard & Eşleştirme oyunları kullanımına hazır.` | sabit metin | Karşılama sayfası Temel plan aktivasyon metni |
-| `frontend/src/pages/Welcome.jsx` | `En çok kullanılan ilk 150 morfem açık. İleri seviye morfemler Pro gerektirir.` | sabit metin | Karşılama sayfası Temel morfem kartı |
+| `frontend/src/pages/FAQ.jsx` | `Misafirler ilk 24 morfeme ve günde 5 tur Flashcard oyununa ücretsiz erişebilir...` | sabit metin | SSS cevabı 2 (TR) |
+| `frontend/src/pages/FAQ.jsx` | `Guests can explore the first 24 morphemes and play up to 5 Flashcard sessions daily...` | sabit metin | SSS cevabı 2 (EN) |
+| `frontend/scripts/prerender-faq.mjs` | `Misafirler ilk 24 morfeme ve günde 5 tur Flashcard oyununa ücretsiz erişebilir...` | betik/meta | Prerender FAQ statik HTML metni (TR) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (TR) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (EN) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem kart kilidi modalı (Misafir) |
 | `frontend/src/pages/Welcome.jsx` | `İlk 24 morfem açık; gerisinde ad görünür, anlam ve detay bulanık.` | sabit metin | Karşılama sayfası Misafir morfem kartı |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morfem listesi', ..., limit: 'İlk 150 morfem açık', sub: 'İleri düzey için Pro gerekir', pro: '571+ morfem' },` | sabit metin | Karşılama tablosu satırı (TR) |
 | `frontend/src/pages/Welcome.jsx` | `{ name: 'Morfem listesi', ..., limit: 'İlk 24 morfem açık', sub: 'Gerisi kilitli: ad görünür, anlam bulanık', pro: '571+ morfem' },` | sabit metin | Karşılama tablosu satırı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morpheme list', ..., limit: 'Top 150 morphemes open', sub: 'Advanced morphemes require Pro', pro: '571+ morphemes' },` | sabit metin | Karşılama tablosu satırı (EN) |
 | `frontend/src/pages/Welcome.jsx` | `{ name: 'Morpheme list', ..., limit: 'First 24 morphemes open', sub: 'Rest locked: name visible, meaning blurred', pro: '571+ morphemes' },` | sabit metin | Karşılama tablosu satırı (EN) |
 
 ### d) Plan Limitlerinde Şu An Yanlış / Eski Olanlar
@@ -449,37 +408,31 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/components/TopInfoBar.jsx` | `'3 GÜN ÜCRETSİZ DENE · DİLEDİĞİN AN İPTAL ET'` | sabit metin | Kayan üst duyuru bandı (TR) |
 | `frontend/src/components/TopInfoBar.jsx` | `'TRY 3 DAYS FREE · CANCEL ANYTIME'` | sabit metin | Kayan üst duyuru bandı (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `sub: 'Abonelik planlarında 3 gün ₺0 deneme süresi. Dilediğin an iptal et.',` | sabit metin | Ana sayfa fiyatlandırma alt başlığı (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺790/yıl (₺66/ay)',` | sabit metin | Temel plan taksit/deneme notu (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `cta: '3 Gün Ücretsiz Dene',` | sabit metin | Temel ve Pro plan CTA buton metni (TR) |
+| `frontend/src/components/HomePricingSection.jsx` | `cta: '3 Gün Ücretsiz Dene',` | sabit metin | Pro plan CTA buton metni (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺2.000/yıl (₺167/ay)',` | sabit metin | Pro plan taksit/deneme notu (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `sub: '3-day $0 trial on subscription plans. Cancel anytime in 1 click.',` | sabit metin | Ana sayfa fiyatlandırma alt başlığı (EN - Para birimi tutarsızlığı: $0) |
-| `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 days free · Then ₺790/yr (₺66/mo)',` | sabit metin | Temel plan taksit/deneme notu (EN) |
-| `frontend/src/components/HomePricingSection.jsx` | `cta: 'Start 3-Day Free Trial',` | sabit metin | Temel ve Pro plan CTA buton metni (EN) |
+| `frontend/src/components/HomePricingSection.jsx` | `cta: 'Start 3-Day Free Trial',` | sabit metin | Pro plan CTA buton metni (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 days free · Then ₺2,000/yr (₺167/mo)',` | sabit metin | Pro plan taksit/deneme notu (EN) |
 | `frontend/src/pages/Pricing.jsx` | `sub: 'Abonelik planlarında 3 gün ₺0 deneme süresi. Dilediğin an tek tıkla iptal et.',` | sabit metin | Fiyatlandırma sayfası alt başlığı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `subVisitor: 'Abonelik planlarında 3 gün ₺0 deneme. Dilediğin an tek tıkla iptal et, 3 gün sonra yıllık faturalandırılır.',` | sabit metin | Ziyaretçi fiyatlandırma alt başlığı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `startTrial: '3 gün ücretsiz dene',` | sabit metin | Deneme başlatma buton metni (TR) |
-| `frontend/src/pages/Pricing.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺790/yıl (₺66/ay)',` | sabit metin | Temel plan taksit/deneme notu (TR) |
 | `frontend/src/pages/Pricing.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺2.000/yıl (₺167/ay)',` | sabit metin | Pro plan taksit/deneme notu (TR) |
 | `frontend/src/pages/Pricing.jsx` | `['3 Gün Ücretsiz Deneme (₺0)', '✓', '✓', '– (Doğrudan Satın Alma)']` | sabit metin | Karşılaştırma tablosu deneme satırı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `trialUpper: '3-DAY TRIAL',` | sabit metin | Deneme rozeti (EN) |
 | `frontend/src/pages/Pricing.jsx` | `sub: '3-day $0 trial on subscription plans. Cancel anytime in one click.',` | sabit metin | Fiyatlandırma alt başlığı (EN - Para birimi tutarsızlığı: $0) |
 | `frontend/src/pages/Pricing.jsx` | `subVisitor: '3-day $0 trial on subscription plans. Cancel anytime in 1 click, billed annually after 3 days.',` | sabit metin | Ziyaretçi alt başlığı (EN - Para birimi tutarsızlığı: $0) |
 | `frontend/src/pages/Pricing.jsx` | `trialNote: '$0 billed today · Cancel anytime in 1 click',` | sabit metin | Kart deneme notu (EN - Para birimi tutarsızlığı: $0) |
-| `frontend/src/pages/Pricing.jsx` | `noteYr: '3 days free · Then ₺790/yr (₺66/mo)',` | sabit metin | Temel plan taksit/deneme notu (EN) |
 | `frontend/src/pages/Pricing.jsx` | `noteYr: '3 days free · Then ₺2,000/yr (₺167/mo)',` | sabit metin | Pro plan taksit/deneme notu (EN) |
 | `frontend/src/pages/Pricing.jsx` | `['3-Day Free Trial ($0)', '✓', '✓', '– (Direct Purchase)']` | sabit metin | Karşılaştırma tablosu (EN - Para birimi tutarsızlığı: $0) |
 | `frontend/src/pages/Auth.jsx` | `? 'Seçilen plan: Pro · 3 Gün Ücretsiz Dene (Sonra ₺2.000/yıl)'` | sabit metin | Kayıt/Giriş ekranı Pro plan seçimi (TR) |
 | `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Pro · 3-Day Free Trial (Then ₺2,000/yr)'}` | sabit metin | Kayıt/Giriş ekranı Pro plan seçimi (EN) |
-| `frontend/src/pages/Auth.jsx` | `? 'Seçilen plan: Temel · 3 Gün Ücretsiz Dene (Sonra ₺790/yıl)'` | sabit metin | Kayıt/Giriş ekranı Temel plan seçimi (TR) |
-| `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Basic · 3-Day Free Trial (Then ₺790/yr)'}` | sabit metin | Kayıt/Giriş ekranı Temel plan seçimi (EN) |
 | `frontend/src/pages/Profile.jsx` | `? '3 günlük ücretsiz deneme sürecindesiniz. Tüm 16 kategori, 571+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsiniz.'` | sabit metin | Profil deneme bildirim bannerı (TR) |
 | `frontend/src/pages/Profile.jsx` | `: 'You are on a 3-day free trial. Full access to all 16 categories, 571+ morphemes, and 4 game modes.'` | sabit metin | Profil deneme bildirim bannerı (EN) |
-| `frontend/src/pages/FAQ.jsx` | `Temel ve Pro üyelik paketlerimizde 3 günlük ₺0 ücretsiz deneme süresi sunulmaktadır... 3 gün dolmadan önce dilediğiniz an tek tıkla iptal edebilirsiniz...` | sabit metin | SSS deneme sorusu cevabı (TR) |
-| `frontend/src/pages/FAQ.jsx` | `We offer a 3-day $0 free trial for both Basic and Pro membership plans... You can cancel anytime in 1 click before the 3 days end...` | sabit metin | SSS deneme sorusu cevabı (EN - Para birimi tutarsızlığı: $0) |
+| `frontend/src/pages/FAQ.jsx` | `Pro üyelik paketimizde 3 günlük ₺0 ücretsiz deneme süresi sunulmaktadır...` | sabit metin | SSS deneme sorusu cevabı (TR) |
+| `frontend/src/pages/FAQ.jsx` | `We offer a 3-day $0 free trial for the Pro membership plan...` | sabit metin | SSS deneme sorusu cevabı (EN) |
 | `frontend/src/pages/FAQ.jsx` | `Ayrıca 3 günlük ücretsiz deneme sürecinde tüm Pro özelliklerini sınırsızca deneyimleyebilirsiniz.` | sabit metin | SSS paket kapsamı cevabı (TR) |
 | `frontend/src/pages/FAQ.jsx` | `Additionally, the 3-day free trial grants complete, unrestricted access to all Pro features.` | sabit metin | SSS paket kapsamı cevabı (EN) |
-| `frontend/scripts/prerender-faq.mjs` | `"text": "Temel ve Pro üyelik paketlerimizde 3 günlük ₺0 ücretsiz deneme süresi sunulmaktadır.` | betik/meta | Prerender FAQ statik HTML metni (TR) |
+| `frontend/scripts/prerender-faq.mjs` | `"text": "Pro üyelik paketimizde 3 günlük ₺0 ücretsiz deneme süresi sunulmaktadır.` | betik/meta | Prerender FAQ statik HTML metni (TR) |
 | `frontend/src/i18n/translations.js` | `guestPlaysRemaining: "3 Günlük Ücretsiz Deneme:",` | sabit metin | Misafir deneme kalan hak başlığı (TR) |
 | `frontend/src/i18n/translations.js` | `guestPlaysRemaining: "3-Day Free Trial:",` | sabit metin | Misafir deneme kalan hak başlığı (EN) |
 | `frontend/src/i18n/translations.js` | `guestLimitTitle: "3 Günlük Ücretsiz Deneme Süreniz Sona Erdi! 🎯",` | sabit metin | Deneme bitti modal başlığı (TR) |
@@ -503,8 +456,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 ## 6. Fiyatlar ve İndirim Rozetleri (Prices & Discounts)
 
 ### a) Gerçek Değer ve Kaynağı
-- **Temel Plan (Yıllık):** **₺790/yıl** (aylık ₺66/ay).
-  - Kaynak: Paddle paneli (`PADDLE_PRICE_BASIC = pri_01m2c1yyzta4wwxdwf6h5mbyh7`).
 - **Pro Plan Güncel Fiyat (Yıllık Lansman İndirimi):** **₺2.000/yıl** (aylık ₺167/ay).
   - Kaynak: Paddle paneli (`PADDLE_PRICE_PRO = pri_01m1hbkgmff67g3mght6w6bj2q`).
 - **Pro Plan Eski / Üstü Çizili Fiyat:** **₺4.500/yıl** (Canlıda üstü çizili olarak gösterilir).
@@ -527,11 +478,11 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 - **Pazarlama Yazım Kuralı:**
   - Para birimi simgesi: `₺` (başa gelir).
   - Binlik basamak ayracı:
-    - Türkçe metinlerde nokta (`.`): `₺790`, `₺2.000/yıl`, `₺5.990`.
-    - İngilizce metinlerde virgül (`,`): `₺790`, `₺2,000/yr`, `₺5,990`.
+    - Türkçe metinlerde nokta (`.`): `₺2.000/yıl`, `₺5.990`.
+    - İngilizce metinlerde virgül (`,`): `₺2,000/yr`, `₺5,990`.
   - Aylık kırılım formatı:
-    - Türkçe: `(₺66/ay)` ve `(₺167/ay)`.
-    - İngilizce: `(₺66/mo)` ve `(₺167/mo)`.
+    - Türkçe: `(₺167/ay)`.
+    - İngilizce: `(₺167/mo)`.
   - Lansman rozetleri (eski fiyat ve yüzde indirim gösterilmez):
     - Türkçe: `Lansman fiyatı`.
     - İngilizce: `Launch price`.
@@ -541,32 +492,22 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | Dosya | Aranacak Metin | Tür | Not |
 | :--- | :--- | :--- | :--- |
 | `frontend/src/services/paddle.js` | `'pri_01m1hbkgmff67g3mght6w6bj2q'` | kod sabiti / env fallback | Paddle Pro plan fiyat ID'si (₺2.000/yıl) |
-| `frontend/src/services/paddle.js` | `'pri_01m2c1yyzta4wwxdwf6h5mbyh7'` | kod sabiti / env fallback | Paddle Temel plan fiyat ID'si (₺790/yıl) |
 | `frontend/src/services/paddle.js` | `const PADDLE_PRICE_ID = 'pri_01m1hbkgmff67g3mght6w6bj2q';` | kod sabiti / fallback | Ömür Boyu plan fallback ID'si (Pro ile paylaşımlı fallback) |
-| `api/webhook/paddle.js` | `const basicPriceId = (process.env.PADDLE_PRICE_BASIC || 'pri_01m2c1yyzta4wwxdwf6h5mbyh7').toLowerCase();` | kod sabiti / env | Paddle webhook Temel plan doğrulama ID'si |
-| `frontend/src/components/HomePricingSection.jsx` | `yrp: '₺790',` | sabit metin | Temel plan yıllık tutarı (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺790/yıl (₺66/ay)',` | sabit metin | Temel plan aylık kırılım notu (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `badge: 'Lansman fiyatı',` | sabit metin | Pro plan lansman rozeti (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `yrp: '₺2.000',` | sabit metin | Pro plan yıllık tutarı (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺2.000/yıl (₺167/ay)',` | sabit metin | Pro plan aylık kırılım notu (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `badge: 'Lansman fiyatı',` | sabit metin | Ömür Boyu plan lansman rozeti (TR) |
 | `frontend/src/components/HomePricingSection.jsx` | `once: '₺5.990',` | sabit metin | Ömür Boyu tek seferlik tutar (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `yrp: '₺790',` | sabit metin | Temel plan yıllık tutarı (EN) |
-| `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 days free · Then ₺790/yr (₺66/mo)',` | sabit metin | Temel plan aylık kırılım notu (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `badge: 'Launch price',` | sabit metin | Pro plan lansman rozeti (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `yrp: '₺2,000',` | sabit metin | Pro plan yıllık tutarı (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `noteYr: '3 days free · Then ₺2,000/yr (₺167/mo)',` | sabit metin | Pro plan aylık kırılım notu (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `badge: 'Launch price',` | sabit metin | Ömür Boyu plan lansman rozeti (EN) |
 | `frontend/src/components/HomePricingSection.jsx` | `once: '₺5,990',` | sabit metin | Ömür Boyu tek seferlik tutar (EN) |
-| `frontend/src/pages/Pricing.jsx` | `yrp: '₺790',` | sabit metin | Temel plan yıllık tutarı (TR) |
-| `frontend/src/pages/Pricing.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺790/yıl (₺66/ay)',` | sabit metin | Temel plan aylık kırılım notu (TR) |
 | `frontend/src/pages/Pricing.jsx` | `badge: 'Lansman fiyatı',` | sabit metin | Pro plan lansman rozeti (TR) |
 | `frontend/src/pages/Pricing.jsx` | `yrp: '₺2.000',` | sabit metin | Pro plan yıllık tutarı (TR) |
 | `frontend/src/pages/Pricing.jsx` | `noteYr: '3 gün ücretsiz · Sonra ₺2.000/yıl (₺167/ay)',` | sabit metin | Pro plan aylık kırılım notu (TR) |
 | `frontend/src/pages/Pricing.jsx` | `badge: 'Lansman fiyatı',` | sabit metin | Ömür Boyu plan lansman rozeti (TR) |
 | `frontend/src/pages/Pricing.jsx` | `once: '₺5.990',` | sabit metin | Ömür Boyu tek seferlik tutar (TR) |
-| `frontend/src/pages/Pricing.jsx` | `yrp: '₺790',` | sabit metin | Temel plan yıllık tutarı (EN) |
-| `frontend/src/pages/Pricing.jsx` | `noteYr: '3 days free · Then ₺790/yr (₺66/mo)',` | sabit metin | Temel plan aylık kırılım notu (EN) |
 | `frontend/src/pages/Pricing.jsx` | `badge: 'Launch price',` | sabit metin | Pro plan lansman rozeti (EN) |
 | `frontend/src/pages/Pricing.jsx` | `yrp: '₺2,000',` | sabit metin | Pro plan yıllık tutarı (EN) |
 | `frontend/src/pages/Pricing.jsx` | `noteYr: '3 days free · Then ₺2,000/yr (₺167/mo)',` | sabit metin | Pro plan aylık kırılım notu (EN) |
@@ -578,22 +519,16 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Lifetime · ₺5,990 one-time'}` | sabit metin | Kayıt/Giriş ekranı Ömür Boyu plan seçimi (EN) |
 | `frontend/src/pages/Auth.jsx` | `? 'Seçilen plan: Pro · 3 Gün Ücretsiz Dene (Sonra ₺2.000/yıl)'` | sabit metin | Kayıt/Giriş ekranı Pro plan seçimi (TR) |
 | `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Pro · 3-Day Free Trial (Then ₺2,000/yr)'}` | sabit metin | Kayıt/Giriş ekranı Pro plan seçimi (EN) |
-| `frontend/src/pages/Auth.jsx` | `? 'Seçilen plan: Temel · 3 Gün Ücretsiz Dene (Sonra ₺790/yıl)'` | sabit metin | Kayıt/Giriş ekranı Temel plan seçimi (TR) |
-| `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Basic · 3-Day Free Trial (Then ₺790/yr)'}` | sabit metin | Kayıt/Giriş ekranı Temel plan seçimi (EN) |
-| `frontend/src/pages/Dashboard.jsx` | `? 'Temel ₺790/yıl · Pro lansman fiyatı ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Pano yükseltme bildirim bannerı (TR) |
-| `frontend/src/pages/Dashboard.jsx` | `: 'Basic ₺790/yr · Pro launch price ₺2,000/yr · Lifetime ₺5,990 one-time'}` | sabit metin | Pano yükseltme bildirim bannerı (EN) |
-| `frontend/src/pages/Dashboard.jsx` | `amount: isTr ? '₺790/yıl' : '₺790/yr'` | sabit metin | Pano abonelik detay kartı Temel tutarı |
 | `frontend/src/pages/Dashboard.jsx` | `? 'Pro ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Pano Pro plan yükseltme diyaloğu (TR) |
 | `frontend/src/pages/Dashboard.jsx` | `: 'Pro ₺2,000/yr · Lifetime ₺5,990 one-time'}` | sabit metin | Pano Pro plan yükseltme diyaloğu (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? 'Temel ₺790/yıl · Pro lansman fiyatı ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Karşılama sayfası fiyat özeti (TR) |
-| `frontend/src/pages/Welcome.jsx` | `: 'Basic ₺790/yr · Pro launch price ₺2,000/yr · Lifetime ₺5,990 one-time'` | sabit metin | Karşılama sayfası fiyat özeti (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? 'Temel ₺790/yıl · Pro ₺2.000/yıl · Ömür Boyu ₺5.990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (TR) |
-| `frontend/src/pages/Welcome.jsx` | `: 'Basic ₺790/yr · Pro ₺2,000/yr · Lifetime ₺5,990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (EN) |
-| `frontend/src/utils/storage.js` | `return isTr ? '₺790/yıl' : '₺790/yr';` | sabit metin | Kullanıcı verisinden Temel plan fiyatını döndüren fonksiyon |
+| `frontend/src/pages/Welcome.jsx` | `? 'Pro lansman fiyatı ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Karşılama sayfası fiyat özeti (TR) |
+| `frontend/src/pages/Welcome.jsx` | `: 'Pro launch price ₺2,000/yr · Lifetime ₺5,990 one-time'` | sabit metin | Karşılama sayfası fiyat özeti (EN) |
+| `frontend/src/pages/Welcome.jsx` | `? 'Pro ₺2.000/yıl · Ömür Boyu ₺5.990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (TR) |
+| `frontend/src/pages/Welcome.jsx` | `: 'Pro ₺2,000/yr · Lifetime ₺5,990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (EN) |
 | `frontend/src/utils/storage.js` | `return isTr ? '₺2.000/yıl' : '₺2,000/yr';` | sabit metin | Kullanıcı verisinden Pro plan fiyatını döndüren fonksiyon |
 
 ### d) Fiyatlarda Şu An Yanlış / Eski Olanlar
-- Sitedeki güncel fiyatlar (Temel: ₺790, Pro: ₺2.000, Ömür Boyu: ₺5.990) ve lansman rozetleri (`Lansman fiyatı` / `Launch price`) kendi içinde tutarlıdır; eski fiyat ve yüzde indirim ifadeleri kaldırılmıştır.
+- Sitedeki güncel fiyatlar (Pro: ₺2.000, Ömür Boyu: ₺5.990) ve lansman rozetleri (`Lansman fiyatı` / `Launch price`) kendi içinde tutarlıdır; eski fiyat ve yüzde indirim ifadeleri kaldırılmıştır.
 
 ---
 
@@ -606,7 +541,7 @@ Kullanıcıya kategorilerin açık veya kilitli olduğuna dair sitede verilen t�
 1. **`frontend/src/pages/Pricing.jsx` (Plan Karşılaştırma Tablosu):**
    - TR: `['Çalışma / Sözlük terimleri', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)']`
    - EN: `['Study / Glossary terms', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked']`
-   - Vaat: Misafir, Temel ve Pro dahil tüm kullanıcılara 16 kategorinin sözlük düzeyinde açık olduğu belirtilir.
+   - Vaat: Misafir, ücretsiz ve Pro dahil tüm kullanıcılara 16 kategorinin sözlük düzeyinde açık olduğu belirtilir.
 2. **`frontend/src/pages/FAQ.jsx` ve `frontend/scripts/prerender-faq.mjs` (SSS Cevabı 2):**
    - TR: `16 anatomik kategorinin ve tıbbi terimler sözlüğünün tamamı misafirler dahil tüm kullanıcılara açıktır.`
    - EN: `All 16 anatomical categories and the complete medical glossary are openly accessible to everyone, including guests.`
@@ -615,15 +550,7 @@ Kullanıcıya kategorilerin açık veya kilitli olduğuna dair sitede verilen t�
    - TR: `{ name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Tüm kategoriler açık', pro: 'Sınırsız' }`
    - EN: `{ name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'All categories unlocked', pro: 'Unlimited' }`
    - Vaat: 16 kategoride sınırsız gezinme hakkı vadedilir.
-4. **`frontend/src/pages/Profile.jsx`:**
-   - TR: `Temel plandasınız: 16 kategori sözlüğü, 150 morfem ve sınırsız Flashcard & Eşleştirme açık.`
-   - EN: `You are on the Basic plan: 16 categories glossary, 150 morphemes, and unlimited Flashcards & Matching unlocked.`
-   - Vaat: Temel planda "16 kategori sözlüğü"nün ve oyunların açık olduğu söylenir.
-5. **`frontend/src/components/TrialDashboardView.jsx`:**
-   - TR: `proLockCategories: '16 kategoride ilerleme takibi Temel plan ve üzeri planlarda açılır.'`
-   - EN: `proLockCategories: 'Progress tracking across 16 categories unlocks with Basic plan and above.'`
-   - Vaat: Kategori ilerleme takibinin Temel ve üzeri planlarda açıldığı belirtilir.
-6. **`frontend/src/pages/Games.jsx` ve `frontend/src/i18n/translations.js` (`upgradePlanCardDesc`):**
+4. **`frontend/src/pages/Games.jsx` ve `frontend/src/i18n/translations.js` (`upgradePlanCardDesc`):**
    - TR: `Tüm oyun modlarına ve kategorilere sınırsız erişim için planınızı yükseltin.`
    - EN: `Upgrade your plan for unlimited access to all game modes and categories.`
 
@@ -633,8 +560,8 @@ Kullanıcıya kategorilerin açık veya kilitli olduğuna dair sitede verilen t�
   - 12e kararıyla oyunlarda kategori kısıtlaması tamamen kaldırılmıştır (`UNLOCKED_CATEGORY_IDS` ve `isCategoryUnlocked` silinmiştir). Misafir ve ücretsiz kullanıcılar dahil herkes her oyunda 16 kategorinin tamamını seçebilir.
   - Erişim yalnızca **oyun seviyesinde** kontrol edilir (`getGameTrialState` — `frontend/src/utils/gameTrials.js` ve `getFlashcardGuestDailyInfo` — `frontend/src/utils/storage.js`):
     - **Flashcard:** Misafir günde 5 hak (`MAX_GUEST_DAILY_FLASHCARDS`, her gün yenilenir + günde 10 yeniden başlatma `MAX_GUEST_DAILY_RESTARTS`), kayıtlı ücretsiz ve üstü sınırsız.
-    - **Eşleştirme:** Misafir toplam 2 deneme (`GUEST_TRIAL_LIMIT`), kayıtlı ücretsiz haftada 5 hak (`FREE_WEEKLY_TRIAL_LIMIT`, Pazartesi yenilenir), Temel, Pro (3 günlük deneme dahil) ve Ömür Boyu sınırsız.
-    - **Quiz ve Morfem Yapıcı:** Misafir her oyundan toplam 2 deneme (`GUEST_TRIAL_LIMIT`), kayıtlı ücretsiz her oyundan haftada 5 hak (`FREE_WEEKLY_TRIAL_LIMIT`, Pazartesi yenilenir), Temel planda kapalı (`paid_locked`), Pro (3 günlük deneme dahil) ve Ömür Boyu sınırsız.
+    - **Eşleştirme:** Misafir toplam 2 deneme (`GUEST_TRIAL_LIMIT`), kayıtlı ücretsiz haftada 5 hak (`FREE_WEEKLY_TRIAL_LIMIT`, Pazartesi yenilenir), Pro (3 günlük deneme dahil) ve Ömür Boyu sınırsız.
+    - **Quiz ve Morfem Yapıcı:** Misafir her oyundan toplam 2 deneme (`GUEST_TRIAL_LIMIT`), kayıtlı ücretsiz her oyundan haftada 5 hak (`FREE_WEEKLY_TRIAL_LIMIT`, Pazartesi yenilenir), Pro (3 günlük deneme dahil) ve Ömür Boyu sınırsız.
 
 ---
 
