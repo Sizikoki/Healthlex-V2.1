@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { BookOpen, Shuffle, Brain, ArrowRight, Puzzle, UserPlus, Lock, Info } from 'lucide-react';
+import { BookOpen, Shuffle, Brain, ArrowRight, Puzzle, UserPlus, Lock, Info, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -21,6 +21,7 @@ import QuizGameFable from '@/components/games/QuizGameFable';
 import { checkIsPro, checkHasPaidPlan, getPreviewRole } from '@/utils/planAccess';
 import { getGameTrialState, consumeGameTrial, getTrialRemainingText } from '@/utils/gameTrials';
 import { updateCanonicalUrl } from '@/utils/seo';
+import { getVisibleVizeQuizzes } from '@/utils/vizeAccess';
 
 const GAMES_CATEGORY_KEY = 'healthlex_selected_game_category';
 
@@ -154,6 +155,9 @@ export const Games = () => {
       });
     }
   }, [paramCategory]);
+
+  // Vize testleri kartı: yalnızca yayında (ya da önizlemede) test varsa görünür
+  const vizeQuizSayisi = useMemo(() => getVisibleVizeQuizzes().length, []);
 
   const [activeGame, setActiveGame] = useState(null);
   const [isLimitModalOpen, setIsLimitModalOpen] = useState(false);
@@ -437,6 +441,30 @@ export const Games = () => {
                   </Button>
                 </Link>
               </div>
+            )}
+
+            {/* Vize Testleri Kartı */}
+            {vizeQuizSayisi > 0 && (
+              <Link
+                to="/vize"
+                className="group mb-8 max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#0f1b33] px-5 py-4 sm:px-6 sm:py-5 shadow-md hover:shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 shrink-0 rounded-xl bg-[#5eead4]/15 border border-[#5eead4]/40 flex items-center justify-center">
+                    <ClipboardCheck className="w-6 h-6 text-[#5eead4]" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1 text-left">
+                    <span className="font-extrabold text-lg leading-tight text-white">Vize Testleri</span>
+                    <span className="text-sm leading-snug text-[#cbd5e1]">
+                      Konu anlatımı videolarının vize tarzı soruları. İlerlemen hesabına kaydedilir.
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#2563eb] text-white font-extrabold text-[15px] whitespace-nowrap group-hover:bg-[#1d4ed8] transition-colors">
+                  Testlere git
+                  <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
             )}
 
             {/* Header */}

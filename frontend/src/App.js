@@ -19,6 +19,7 @@ import { TermDetail } from '@/pages/TermDetail';
 import { ProgressPage } from '@/pages/Progress';
 import { Guide } from '@/pages/Guide';
 import { VizeQuiz } from '@/pages/VizeQuiz';
+import { VizeList } from '@/pages/VizeList';
 import { Profile } from '@/pages/Profile';
 import { Contact } from '@/pages/Contact';
 import { FAQ } from '@/pages/FAQ';
@@ -164,6 +165,7 @@ const AppLayout = () => {
         <Route path="/morphemes/:slug" element={<MorphemeDetail />} />
         <Route path="/morpheme-explorer" element={<MorphemeExplorer />} />
         <Route path="/rehber" element={<Guide />} />
+        <Route path="/vize" element={<VizeList />} />
         <Route path="/vize/:slug" element={<VizeQuiz />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/iletisim" element={<Navigate to="/contact" replace />} />

@@ -2,6 +2,10 @@ export const VIZE_QUIZZES = {
   'konu-anlatimi-1': {
     baslik: 'Konu Anlatımı 1 · Vize Soruları',
     altBaslik: 'Terimin yapısı, kaynaştırma ünlüsü ve sondan başa çözümleme',
+    // Yayın bayrağı: false iken test yalnızca doğrudan linkle açılır, noindex olur,
+    // /vize listesinde, rehberde ve oyunlar sayfasında görünmez (önizleme: ?onizleme=1).
+    // Yayın günü true yapılır.
+    yayinda: false,
     // 40 soru: 1–35 sadece sitede (kolaydan zora), 36–40 videoda çözülen sorular.
     // Kaynak: HealthLexMed içerik dosyası konu1_vize_soru_havuzu.md (2 Aralık 2026).
     sorular: [

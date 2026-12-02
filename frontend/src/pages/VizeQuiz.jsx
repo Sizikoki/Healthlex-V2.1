@@ -61,7 +61,8 @@ export const VizeQuiz = () => {
       meta.setAttribute('name', 'robots');
       document.head.appendChild(meta);
     }
-    meta.setAttribute('content', 'noindex, nofollow');
+    // Yayında değilken arama motorlarına kapalı; yayın bayrağı açılınca indekslenir.
+    meta.setAttribute('content', quiz.yayinda ? 'index, follow' : 'noindex, nofollow');
 
     return () => {
       document.title = prevTitle;

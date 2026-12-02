@@ -2,6 +2,11 @@ import React from 'react';
 import { MorphemeBadge } from '../components/MorphemeBadge';
 import { CalloutBox } from '../components/CalloutBox';
 import { RehberQuiz } from '../components/RehberQuiz';
+import { Link } from 'react-router-dom';
+import { isVizeVisible } from '@/utils/vizeAccess';
+import { VIZE_QUIZZES } from '@/data/vizeQuizzes';
+
+const VIZE_SLUG = 'konu-anlatimi-1';
 
 export const Section3Steps = () => {
   return (
@@ -208,6 +213,31 @@ export const Section3Steps = () => {
           { text: '-itis', type: 'suffix' },
         ]}
       />
+
+      {/* Vize soruları kartı (test yayındayken ya da önizlemede görünür) */}
+      {isVizeVisible(VIZE_SLUG) && (
+        <div className="rounded-[14px] sm:rounded-[16px] overflow-hidden border border-[#cbd5e1] bg-white shadow-[0_8px_24px_rgba(15,27,51,0.06)]">
+          <div className="bg-[#0f1b33] px-[18px] py-[14px] sm:px-[22px] flex items-center justify-between gap-[10px] flex-wrap">
+            <span className="font-extrabold text-[16px] sm:text-[17px] leading-[1.3] text-white">
+              Bu konunun vize sorularını çöz
+            </span>
+            <span className="inline-flex items-center px-[10px] py-[3px] rounded-full text-[12px] font-extrabold bg-[#5eead4]/15 text-[#5eead4] border border-[#5eead4]/40">
+              {VIZE_QUIZZES[VIZE_SLUG]?.sorular?.length || 0} soru
+            </span>
+          </div>
+          <div className="p-[16px] sm:p-[20px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-[12px]">
+            <p className="m-0 font-normal text-[15px] leading-[1.6] text-[#475569]">
+              Terimin yapısı, kaynaştırma ünlüsü ve sondan başa çözümleme. İlerlemen hesabına kaydedilir.
+            </p>
+            <Link
+              to={`/vize/${VIZE_SLUG}`}
+              className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center min-h-[48px] px-[22px] py-[12px] rounded-[11px] bg-[#2563eb] text-white font-extrabold text-[15px] leading-[1.3] text-center hover:bg-[#1d4ed8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2"
+            >
+              Vize sorularına git →
+            </Link>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
