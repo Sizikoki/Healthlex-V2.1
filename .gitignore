@@ -97,3 +97,9 @@ serviceAccountKey.json
 **/serviceAccountKey.json
 *serviceAccount*.json
 *firebase-adminsdk*.json
+
+# Yerel yedekler, dışa aktarmalar ve loglar
+firestore-debug.log
+data_archive/backup_*
+data_archive/export_*
+data_archive/exports/
