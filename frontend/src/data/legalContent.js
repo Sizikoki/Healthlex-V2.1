@@ -125,7 +125,7 @@ export const LEGAL_CONTENT = {
             'Hesabını oluşturmak, girişini sağlamak ve öğrenme ilerlemeni saklamak: sözleşmenin kurulması ve ifası (KVKK md. 5/2-c).',
             'Abonelik, ödeme, fatura ve vergi işlemleri: sözleşmenin ifası ve hukuki yükümlülüklerin yerine getirilmesi (md. 5/2-c, 5/2-ç).',
             'Sitenin güvenliği, hataların tespiti ve çerezsiz temel trafik ölçümü (Vercel): meşru menfaat (md. 5/2-f).',
-            'Analitik çerezler (Google Analytics, PostHog): açık rıza (md. 5/1).',
+            'Analitik çerezler (Google Analytics): açık rıza (md. 5/1).',
             'Pazarlama çerezleri ve reklam ölçümü (Meta Pikseli ve Meta Dönüşümler API\'si): açık rıza (md. 5/1).'
           ],
           content: [
@@ -142,7 +142,6 @@ export const LEGAL_CONTENT = {
               ['Google (Firebase)', 'ABD / AB', 'Kimlik doğrulama ve veritabanı', 'Ad, e-posta, parola karması, öğrenme ilerlemesi'],
               ['Vercel Inc.', 'ABD / küresel', 'Barındırma, güvenlik ve çerezsiz trafik ölçümü', 'İstek kayıtları, IP adresi, erişim zamanı'],
               ['Google (Google Analytics 4), yalnızca onayla', 'ABD', 'Ziyaret ve kullanım istatistikleri', 'Cihaz bilgisi, sayfa ve tıklama istatistikleri, çerez kimliği'],
-              ['PostHog Inc., yalnızca onayla', 'ABD', 'Özellik kullanımı analizi', 'Cihaz bilgisi, sayfa ve etkileşim istatistikleri, çerez kimliği'],
               ['Meta Platforms Ireland Ltd., yalnızca onayla', 'İrlanda / ABD', 'Reklam ölçümü ve reklamların ilgilenebilecek kişilere gösterilmesi', 'Çerez ve reklam tıklama kimliği, cihaz bilgisi, kayıt / deneme / satın alma olayları, şifrelenmiş e-posta']
             ]
           },
@@ -185,7 +184,7 @@ export const LEGAL_CONTENT = {
                 headers: ['Tür', 'Sağlayıcı', 'Amaç', 'Onay', 'Süre'],
                 rows: [
                   ['Zorunlu', 'HealthLexMed, Firebase, Vercel', 'Giriş oturumu, güvenlik, dil tercihi ve çerez tercihinin saklanması', 'Gerekmez, kapatılamaz', 'Oturum süresince ya da tercih değiştirilene kadar'],
-                  ['Analitik', 'Google Analytics 4 (_ga, _ga_*), PostHog (ph_*)', 'Sayfa ve özellik kullanımı istatistikleri', 'Gerekir', 'Google Analytics: 2 yıla kadar; PostHog: 1 yıla kadar'],
+                  ['Analitik', 'Google Analytics 4 (_ga, _ga_*)', 'Sayfa ve özellik kullanımı istatistikleri', 'Gerekir', '2 yıla kadar'],
                   ['Pazarlama', 'Meta Pikseli (_fbp, _fbc)', 'Reklam sonuçlarını ölçmek ve reklamları ilgilenebilecek kişilere göstermek', 'Gerekir', '90 gün']
                 ]
               },
@@ -387,7 +386,7 @@ export const LEGAL_CONTENT = {
             'Creating your account, signing you in and saving your learning progress: performance of a contract (KVKK Art. 5/2-c; GDPR Art. 6(1)(b)).',
             'Subscriptions, payments, invoicing and tax: performance of a contract and legal obligations (KVKK Art. 5/2-c, 5/2-ç; GDPR Art. 6(1)(b), 6(1)(c)).',
             'Site security, error detection and cookieless basic traffic measurement (Vercel): legitimate interests (KVKK Art. 5/2-f; GDPR Art. 6(1)(f)).',
-            'Analytics cookies (Google Analytics, PostHog): consent (KVKK Art. 5/1; GDPR Art. 6(1)(a)).',
+            'Analytics cookies (Google Analytics): consent (KVKK Art. 5/1; GDPR Art. 6(1)(a)).',
             'Marketing cookies and ad measurement (Meta Pixel and Meta Conversions API): consent (KVKK Art. 5/1; GDPR Art. 6(1)(a)).'
           ],
           content: [
@@ -404,7 +403,6 @@ export const LEGAL_CONTENT = {
               ['Google (Firebase)', 'US / EU', 'Authentication and database', 'Name, email, password hash, learning progress'],
               ['Vercel Inc.', 'US / global', 'Hosting, security and cookieless traffic measurement', 'Request logs, IP address, timestamps'],
               ['Google (Google Analytics 4), consent only', 'US', 'Visit and usage statistics', 'Device info, page and click statistics, cookie ID'],
-              ['PostHog Inc., consent only', 'US', 'Feature usage analytics', 'Device info, page and interaction statistics, cookie ID'],
               ['Meta Platforms Ireland Ltd., consent only', 'Ireland / US', 'Ad measurement and showing ads to people who may be interested', 'Cookie and ad click IDs, device info, sign-up / trial / purchase events, hashed email']
             ]
           },
@@ -447,7 +445,7 @@ export const LEGAL_CONTENT = {
                 headers: ['Category', 'Provider', 'Purpose', 'Consent', 'Duration'],
                 rows: [
                   ['Essential', 'HealthLexMed, Firebase, Vercel', 'Sign-in session, security, language preference and storing your cookie choice', 'Not required, cannot be turned off', 'Session or until you change your choice'],
-                  ['Analytics', 'Google Analytics 4 (_ga, _ga_*), PostHog (ph_*)', 'Page and feature usage statistics', 'Required', 'Google Analytics: up to 2 years; PostHog: up to 1 year'],
+                  ['Analytics', 'Google Analytics 4 (_ga, _ga_*)', 'Page and feature usage statistics', 'Required', 'Up to 2 years'],
                   ['Marketing', 'Meta Pixel (_fbp, _fbc)', 'Measuring ad results and showing ads to people who may be interested', 'Required', '90 days']
                 ]
               },

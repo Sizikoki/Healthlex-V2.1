@@ -28,7 +28,7 @@ import { Pricing } from '@/pages/Pricing';
 import { Welcome } from '@/pages/Welcome';
 import { Favorites } from '@/pages/Favorites';
 import { Review } from '@/pages/Review';
-import { syncProgressFromFirestore } from '@/utils/storage';
+import { syncProgressFromFirestore, clearStaleLocalUser } from '@/utils/storage';
 import { auth } from '@/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { getPaddle } from '@/services/paddle';
@@ -218,6 +218,10 @@ function App() {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         syncProgressFromFirestore();
+      } else if (!getPreviewRole()) {
+        // Oturum yok: eski localStorage kullanıcı kaydını temizle
+        // (aksi halde sayfalar kullanıcıyı giriş yapmış sanıp /login'e düşürüyor)
+        clearStaleLocalUser();
       }
     });
 

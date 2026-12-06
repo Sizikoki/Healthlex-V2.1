@@ -217,7 +217,7 @@ export const CookieBanner = () => {
               <p className="text-[11px] text-muted-foreground leading-snug">
                 {t(
                   'cookieCategoryAnalyticsDesc',
-                  'Hangi sayfaların ve özelliklerin kullanıldığını anlamamıza yardımcı olur (Google Analytics, PostHog).'
+                  'Hangi sayfaların ve özelliklerin kullanıldığını anlamamıza yardımcı olur (Google Analytics).'
                 )}
               </p>
             </div>

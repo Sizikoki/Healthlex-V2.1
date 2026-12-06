@@ -391,6 +391,16 @@ export const getUser = () => {
   return null;
 };
 
+// Firebase oturumu yoksa localStorage'da kalmış eski kullanıcı kaydını siler.
+// (İlerleme/deneme anahtarlarına dokunmaz.)
+export const clearStaleLocalUser = () => {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.USER);
+  } catch (e) {
+    // localStorage erişilemezse sessizce geç
+  }
+};
+
 export const isLoggedIn = () => {
   // LocalStorage'da geçerli kullanıcı verisi varsa → giriş yapmış
   if (getUser() !== null) return true;

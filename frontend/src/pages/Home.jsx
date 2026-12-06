@@ -5,7 +5,6 @@ import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/te
 import { auth } from '@/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { IS_PAYMENT_ACTIVE } from '@/services/paddle';
-import { getUser } from '@/utils/storage';
 import { useLanguage } from '@/context/LanguageContext';
 import { HOME_CONTENT } from '@/data/homeContent';
 import { LiveMorphemeSplitDemo } from '@/components/LiveMorphemeSplitDemo';
@@ -33,7 +32,7 @@ export const Home = () => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      if (firebaseUser || getUser()) {
+      if (firebaseUser) {
         // Kullanıcı giriş yapmış → dashboard'a yönlendir
         navigate('/dashboard', { replace: true });
       } else {
