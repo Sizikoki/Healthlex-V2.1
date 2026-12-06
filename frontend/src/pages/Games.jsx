@@ -4,11 +4,12 @@ import { BookOpen, Shuffle, Brain, ArrowRight, Puzzle, UserPlus, Lock, Info, Cli
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { isLoggedIn, getFlashcardGuestDailyInfo, getUser } from '@/utils/storage';
+import { getFlashcardGuestDailyInfo } from '@/utils/storage';
 import { GuestLimitModal } from '@/components/GuestLimitModal';
 import { useLanguage } from '@/context/LanguageContext';
-import { auth, db } from '@/firebase/config';
+import { db } from '@/firebase/config';
 import { collection, getDocs, query, where, doc, onSnapshot } from 'firebase/firestore';
+import { useAuthReady } from '@/hooks/useAuthReady';
 import { getAllTerms, getTermsByCategory } from '@/data/medicalTerms';
 import {
   adaptTermsToMorphemeQuestions,
@@ -54,11 +55,14 @@ export const Games = () => {
 
   const isTr = currentLanguage !== 'en';
   const previewRole = getPreviewRole();
-  const initialUser = getUser();
-  const [currentUid, setCurrentUid] = useState(() => initialUser?.uid || auth?.currentUser?.uid || null);
-  const [userIsLoggedIn, setUserIsLoggedIn] = useState(() => Boolean(previewRole || initialUser?.uid || auth?.currentUser?.uid || isLoggedIn()));
-  const [isPro, setIsPro] = useState(() => previewRole === 'pro' || checkIsPro(initialUser));
-  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro' || checkHasPaidPlan(initialUser));
+  const { authReady, uid } = useAuthReady();
+  const effectiveAuthReady = Boolean(previewRole || authReady);
+  const currentUid = previewRole ? null : uid;
+  const userIsLoggedIn = Boolean(previewRole || uid);
+
+  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [isPro, setIsPro] = useState(() => previewRole === 'pro');
+  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
   const [trialTick, setTrialTick] = useState(0);
 
   useEffect(() => {
@@ -66,61 +70,62 @@ export const Games = () => {
   }, []);
 
   useEffect(() => {
-    if (previewRole) return;
+    if (previewRole) {
+      setIsPro(previewRole === 'pro');
+      setHasPlan(previewRole === 'pro');
+      setPlanReady(true);
+      return;
+    }
 
+    if (!authReady) {
+      setPlanReady(false);
+      return;
+    }
+
+    if (!uid) {
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+      setTrialTick((n) => n + 1);
+      return;
+    }
+
+    setPlanReady(false);
     let unsubDoc = null;
-    const unsubAuth = auth.onAuthStateChanged((firebaseUser) => {
-      if (unsubDoc) {
-        unsubDoc();
-        unsubDoc = null;
-      }
 
-      const targetUser = firebaseUser || getUser();
-      const uid = targetUser?.uid || null;
-      setCurrentUid(uid);
-      setUserIsLoggedIn(Boolean(uid || isLoggedIn()));
-
-      if (!uid) {
-        const localUser = getUser();
-        setIsPro(checkIsPro(localUser));
-        setHasPlan(checkHasPaidPlan(localUser));
+    try {
+      const userDocRef = doc(db, 'users', uid);
+      unsubDoc = onSnapshot(userDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          setIsPro(checkIsPro(data));
+          setHasPlan(checkHasPaidPlan(data));
+        } else {
+          setIsPro(false);
+          setHasPlan(false);
+        }
+        setPlanReady(true);
         setTrialTick((n) => n + 1);
-        return;
-      }
-
-      setIsPro(checkIsPro(targetUser));
-      if (checkHasPaidPlan(targetUser)) {
-        setHasPlan(true);
-      }
-
-      try {
-        const userDocRef = doc(db, 'users', uid);
-        unsubDoc = onSnapshot(userDocRef, (docSnap) => {
-          if (docSnap.exists()) {
-            const data = docSnap.data();
-            setIsPro(checkIsPro(data));
-            setHasPlan(checkHasPaidPlan(data));
-          } else {
-            setIsPro(checkIsPro(targetUser));
-            setHasPlan(checkHasPaidPlan(targetUser));
-          }
-          setTrialTick((n) => n + 1);
-        }, (err) => {
-          console.warn('[Games] Could not check pro/plan status:', err);
-        });
-      } catch (e) {
-        console.warn('[Games] Error checking pro/plan status:', e);
-      }
-    });
+      }, (err) => {
+        console.warn('[Games] Could not check pro/plan status:', err);
+        setIsPro(false);
+        setHasPlan(false);
+        setPlanReady(true);
+      });
+    } catch (e) {
+      console.warn('[Games] Error checking pro/plan status:', e);
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+    }
 
     return () => {
       if (unsubDoc) {
         unsubDoc();
         unsubDoc = null;
       }
-      unsubAuth();
     };
-  }, [previewRole]);
+  }, [previewRole, authReady, uid]);
 
   const [selectedCategory, setSelectedCategory] = useState(() => {
     if (paramCategory) return paramCategory;
@@ -334,19 +339,21 @@ export const Games = () => {
     (gameId) =>
       getGameTrialState({
         gameId,
+        authReady: effectiveAuthReady && planReady,
         isLoggedIn: userIsLoggedIn,
         uid: currentUid,
         isPro,
         hasPlan,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
+    [effectiveAuthReady, planReady, userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
   );
 
   const handleInlineRoundStart = useCallback(
     (gameId) => {
       consumeGameTrial({
         gameId,
+        authReady: effectiveAuthReady && planReady,
         isLoggedIn: userIsLoggedIn,
         uid: currentUid,
         isPro,
@@ -354,7 +361,7 @@ export const Games = () => {
       });
       setTrialTick((n) => n + 1);
     },
-    [userIsLoggedIn, currentUid, isPro, hasPlan]
+    [effectiveAuthReady, planReady, userIsLoggedIn, currentUid, isPro, hasPlan]
   );
 
   const handleInlineBack = useCallback(() => {
@@ -363,9 +370,14 @@ export const Games = () => {
   }, []);
 
   const handleGamePlayClick = (e, gameId, gamePath) => {
+    if (!effectiveAuthReady || !planReady) {
+      e.preventDefault();
+      return;
+    }
+
     const trial = getTrialForGame(gameId);
 
-    if ((trial.mode === 'guest' || trial.mode === 'free_weekly') && !trial.canPlay) {
+    if (trial.mode === 'pending' || ((trial.mode === 'guest' || trial.mode === 'free_weekly') && !trial.canPlay)) {
       e.preventDefault();
       return;
     }
@@ -387,7 +399,18 @@ export const Games = () => {
     }
   };
 
+  if (!effectiveAuthReady || !planReady) {
+    return (
+      <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
+        <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   const activeTrial = activeGame ? getTrialForGame(activeGame) : null;
+  const isFlashcardGuestLimitModal =
+    modalMode === 'flashcards' ||
+    (isLimitModalOpen && !userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay);
 
   return (
     <div className="min-h-screen bg-muted/30 py-8">
@@ -606,28 +629,28 @@ export const Games = () => {
           title={
             modalMode === 'match'
               ? t('guestMatchLockedTitle', 'Eşleştirme Deneme Hakkın Doldu! 🎯')
-              : modalMode === 'flashcards' || (!userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay)
+              : isFlashcardGuestLimitModal
               ? t('guestFlashcardDailyLimitTitle', 'Günlük Ücretsiz Kelime Kartı Hakkın Doldu! 🎯')
               : undefined
           }
           description={
             modalMode === 'match'
               ? t('guestMatchLockedDesc', 'Misafir olarak her oyunda toplam 2 deneme hakkın var. Ücretsiz hesap açarak Eşleştirme, Quiz ve Morfem Yapıcı’da haftada 5’er hak kazanabilirsin.')
-              : modalMode === 'flashcards' || (!userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay)
+              : isFlashcardGuestLimitModal
               ? t('guestFlashcardDailyLimitDesc', 'Misafir olarak günde en fazla 5 kelime kartı çalışması yapabilirsin. Sınırsız Flashcard çalışmak ve ilerlemeni kaydetmek için ücretsiz hesap aç.')
               : undefined
           }
           cardTitle={
             modalMode === 'match'
               ? t('guestMatchCardTitle', 'Ücretsiz Hesap Aç · Haftada 5 Hak')
-              : modalMode === 'flashcards' || (!userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay)
+              : isFlashcardGuestLimitModal
               ? t('guestLimitCardTitle', 'Ücretsiz Üye Ol')
               : undefined
           }
           cardDesc={
             modalMode === 'match'
               ? t('guestMatchCardDesc', 'Ücretsiz hesapla Flashcard sınırsız, diğer oyunlar haftada 5’er hak (Pazartesi yenilenir). Pro ile tüm oyunlar sınırsız.')
-              : modalMode === 'flashcards' || (!userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay)
+              : isFlashcardGuestLimitModal
               ? t('guestLimitCardDesc', 'Ücretsiz hesap açarak sınırsız Flashcard çalışabilir, diğer oyunlarda haftada 5’er hak kazanabilir ve ilerlemeni kaydedebilirsin.')
               : undefined
           }

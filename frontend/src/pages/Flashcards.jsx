@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { getRandomTerms, getAllTerms } from '@/data/medicalTerms';
-import { saveProgress, saveFlashcardSession, updateStreak, isLoggedIn, getFlashcardGuestDailyInfo, incrementFlashcardGuestPlay, getFlashcardGuestRestartInfo, incrementFlashcardGuestRestart, MAX_GUEST_DAILY_FLASHCARDS, MAX_GUEST_DAILY_RESTARTS, getUser } from '@/utils/storage';
-import { auth, db } from '@/firebase/config';
+import { saveProgress, saveFlashcardSession, updateStreak, getFlashcardGuestDailyInfo, incrementFlashcardGuestPlay, getFlashcardGuestRestartInfo, incrementFlashcardGuestRestart, MAX_GUEST_DAILY_FLASHCARDS, MAX_GUEST_DAILY_RESTARTS } from '@/utils/storage';
+import { db } from '@/firebase/config';
 import { collection, getDocs, doc, onSnapshot } from 'firebase/firestore';
 import { formatMedicalTerm } from '@/utils/format';
 import { GuestLimitModal } from '@/components/GuestLimitModal';
@@ -14,6 +14,7 @@ import { parseRootsToMorphemes } from '@/utils/termHelper';
 import { useLanguage } from '@/context/LanguageContext';
 import { getPreviewRole } from '@/utils/planAccess';
 import { useReview } from '@/hooks/useReview';
+import { useAuthReady } from '@/hooks/useAuthReady';
 import { updateCanonicalUrl } from '@/utils/seo';
 
 export const Flashcards = () => {
@@ -25,13 +26,14 @@ export const Flashcards = () => {
   const fromParam = searchParams.get('from');
 
   const previewRole = getPreviewRole();
-  const initialUser = getUser();
-  const initialUid = initialUser?.uid || auth?.currentUser?.uid;
-  // Giriş yapmış kullanıcıda planReady=false başlar, ilk onSnapshot cevabında true olur. Misafirde baştan true.
-  const [planReady, setPlanReady] = useState(() => (previewRole ? true : !Boolean(initialUid)));
-  const [currentUserData, setCurrentUserData] = useState(() => getUser());
-  const isUserLoggedIn = Boolean(previewRole || currentUserData?.uid || auth?.currentUser?.uid || isLoggedIn());
-  const isLimited = !isUserLoggedIn;
+  const { authReady, uid } = useAuthReady();
+  const effectiveAuthReady = Boolean(previewRole || authReady);
+  // Giriş durumu yalnızca Firebase oturumundan (veya yerel previewRole'den) okunur.
+  const isUserLoggedIn = Boolean(previewRole || uid);
+  const isLimited = effectiveAuthReady && !isUserLoggedIn;
+
+  // Auth çözülmeden ve giriş yapmış kullanıcıda users/{uid} ilk onSnapshot cevabı gelmeden planReady=false kalır.
+  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
 
   useEffect(() => {
     if (previewRole) {
@@ -39,66 +41,39 @@ export const Flashcards = () => {
       return;
     }
 
+    if (!authReady) {
+      setPlanReady(false);
+      return;
+    }
+
+    if (!uid) {
+      setPlanReady(true);
+      return;
+    }
+
+    setPlanReady(false);
     let unsubDoc = null;
 
-    const unsubAuth = auth.onAuthStateChanged((firebaseUser) => {
-      // Önceki Firestore dinleyicisi varsa kapat (yeni dinleyici açmadan önce veya auth değiştiğinde)
-      if (unsubDoc) {
-        unsubDoc();
-        unsubDoc = null;
-      }
-
-      const targetUser = firebaseUser || getUser();
-      const uid = targetUser?.uid;
-
-      if (!uid) {
-        setCurrentUserData(null);
+    try {
+      const userDocRef = doc(db, 'users', uid);
+      unsubDoc = onSnapshot(userDocRef, () => {
         setPlanReady(true);
-        return;
-      }
-
-      try {
-        const userDocRef = doc(db, 'users', uid);
-        unsubDoc = onSnapshot(userDocRef, (docSnap) => {
-          if (docSnap.exists()) {
-            setCurrentUserData(docSnap.data());
-          } else {
-            setCurrentUserData(targetUser);
-          }
-          setPlanReady(true);
-        }, (err) => {
-          console.warn('[Flashcards] Could not check live user plan status:', err);
-          setCurrentUserData(targetUser);
-          setPlanReady(true);
-        });
-      } catch (e) {
-        console.warn('[Flashcards] Error setting up user listener:', e);
+      }, (err) => {
+        console.warn('[Flashcards] Could not check live user plan status:', err);
         setPlanReady(true);
-      }
-    });
+      });
+    } catch (e) {
+      console.warn('[Flashcards] Error setting up user listener:', e);
+      setPlanReady(true);
+    }
 
     return () => {
       if (unsubDoc) {
         unsubDoc();
         unsubDoc = null;
       }
-      unsubAuth();
     };
-  }, [previewRole]);
-
-  useEffect(() => {
-    if (!planReady) return;
-    if (!isLimited) {
-      setShowGuestModal(false);
-      setLoading(false);
-    } else {
-      const guestInfo = getFlashcardGuestDailyInfo();
-      setGuestPlayInfo(guestInfo);
-      if (!guestInfo.canPlay) {
-        setShowGuestModal(true);
-      }
-    }
-  }, [isLimited, planReady]);
+  }, [previewRole, authReady, uid]);
 
   const [terms, setTerms] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -107,22 +82,39 @@ export const Flashcards = () => {
   const [skippedCount, setSkippedCount] = useState(0);
   const [completedSummary, setCompletedSummary] = useState(null);
 
-  const initialGuestInfo = (planReady && isLimited) ? getFlashcardGuestDailyInfo() : { canPlay: true, remaining: MAX_GUEST_DAILY_FLASHCARDS };
-  const [loading, setLoading] = useState(!planReady || initialGuestInfo.canPlay);
-  const [showGuestModal, setShowGuestModal] = useState(planReady && isLimited && !initialGuestInfo.canPlay);
+  const [loading, setLoading] = useState(true);
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const [guestModalType, setGuestModalType] = useState('play'); // 'play' | 'restart'
-  // Misafir kalan hak sayıları (reaktif state)
-  const [guestPlayInfo, setGuestPlayInfo] = useState(
-    (planReady && isLimited) ? initialGuestInfo : { remaining: MAX_GUEST_DAILY_FLASHCARDS, canPlay: true }
-  );
-  const [guestRestartInfo, setGuestRestartInfo] = useState(
-    (planReady && isLimited) ? getFlashcardGuestRestartInfo() : { remaining: MAX_GUEST_DAILY_RESTARTS, canRestart: true }
-  );
+  // Misafir kalan hak sayıları (reaktif state) — giriş yapmış kullanıcıda misafir sayaçları hiç okunmaz
+  const [guestPlayInfo, setGuestPlayInfo] = useState({
+    remaining: MAX_GUEST_DAILY_FLASHCARDS,
+    canPlay: true,
+  });
+  const [guestRestartInfo, setGuestRestartInfo] = useState({
+    remaining: MAX_GUEST_DAILY_RESTARTS,
+    canRestart: true,
+  });
+
+  useEffect(() => {
+    if (!effectiveAuthReady || !planReady) return;
+    if (!isLimited) {
+      setShowGuestModal(false);
+    } else {
+      const guestInfo = getFlashcardGuestDailyInfo();
+      setGuestPlayInfo(guestInfo);
+      setGuestRestartInfo(getFlashcardGuestRestartInfo());
+      if (!guestInfo.canPlay) {
+        setGuestModalType('play');
+        setShowGuestModal(true);
+        setLoading(false);
+      }
+    }
+  }, [effectiveAuthReady, isLimited, planReady]);
 
   const loadTerms = useCallback(async (isRestart = false, isLanguageChange = false) => {
-    if (!planReady) return;
-    // Limit kontrolü: plan almamış herkes (anonim misafir veya kayıtlı ama plansız)
-    // Dil değişiminde yeni oyun sayılmaz, kota/sayaç tüketilmez
+    if (!effectiveAuthReady || !planReady) return;
+    // Limit kontrolü: yalnızca Firebase oturumu kesin olarak olmayan misafirler için.
+    // Dil değişiminde yeni oyun sayılmaz, kota/sayaç tüketilmez.
     if (isLimited && !isLanguageChange) {
       if (isRestart) {
         // Restart hakkını kontrol et ve tüket
@@ -191,27 +183,32 @@ export const Flashcards = () => {
     } finally {
       setLoading(false);
     }
-  }, [categoryId, isLimited, planReady]);
+  }, [categoryId, effectiveAuthReady, isLimited, planReady]);
 
   const lastLoadedKeyRef = useRef('');
 
   useEffect(() => {
     updateCanonicalUrl('https://www.healthlexmed.com/flashcards');
-    if (!planReady) return;
+    if (!effectiveAuthReady || !planReady) return;
 
-    const currentKey = `${categoryId || 'all'}|${currentLanguage}`;
+    const authKey = previewRole ? 'preview' : (uid || 'guest');
+    const currentKey = `${categoryId || 'all'}|${currentLanguage}|${authKey}`;
     if (lastLoadedKeyRef.current === currentKey) return;
 
     const previousKey = lastLoadedKeyRef.current;
     lastLoadedKeyRef.current = currentKey;
 
-    // Dil değişimi kontrolü: Eğer sadece dil değiştiyse (önceki bir anahtar vardı ve kategori aynı)
-    // günlük oyun hakkı sayacı artırılmamalı.
-    const isLanguageChangeOnly = Boolean(previousKey) && previousKey.split('|')[0] === (categoryId || 'all');
+    // Dil değişimi kontrolü: Yalnızca dil değiştiyse (kategori ve oturum kimliği aynıysa)
+    // günlük oyun hakkı sayacı artırılmamalı. Oturum değiştiğinde kartlar yeniden yüklenir.
+    const prevParts = previousKey ? previousKey.split('|') : [];
+    const isLanguageChangeOnly =
+      prevParts.length === 3 &&
+      prevParts[0] === (categoryId || 'all') &&
+      prevParts[2] === authKey;
 
     loadTerms(false, isLanguageChangeOnly);
     updateStreak();
-  }, [planReady, categoryId, currentLanguage, loadTerms]);
+  }, [effectiveAuthReady, planReady, previewRole, uid, categoryId, currentLanguage, loadTerms]);
 
   const currentTerm = terms[currentIndex];
   const progress = terms.length > 0 ? ((currentIndex) / terms.length) * 100 : 0;
@@ -259,7 +256,7 @@ export const Flashcards = () => {
     loadTerms(true, false); // isRestart=true, isLanguageChange=false
   };
 
-  if (!planReady || loading) {
+  if (!effectiveAuthReady || !planReady || loading) {
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md p-8 text-center shadow-xl">
@@ -271,7 +268,7 @@ export const Flashcards = () => {
     );
   }
 
-  if (showGuestModal) {
+  if (isLimited && showGuestModal) {
     const isRestartLimit = guestModalType === 'restart';
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">

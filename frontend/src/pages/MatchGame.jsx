@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { getAllTerms } from '@/data/medicalTerms';
-import { saveMatchScore, updateStreak, isLoggedIn, getUser } from '@/utils/storage';
+import { saveMatchScore, updateStreak } from '@/utils/storage';
 import { toast } from 'sonner';
-import { auth, db } from '@/firebase/config';
+import { db } from '@/firebase/config';
 import { collection, getDocs, doc, onSnapshot } from 'firebase/firestore';
 import { formatMedicalTerm } from '@/utils/format';
 import { checkIsPro, checkHasPaidPlan, getPreviewRole } from '@/utils/planAccess';
@@ -16,6 +16,7 @@ import { GameTrialExhaustedScreen, GameTrialFinishFooter } from '@/components/ga
 import { useLanguage } from '@/context/LanguageContext';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { useReview } from '@/hooks/useReview';
+import { useAuthReady } from '@/hooks/useAuthReady';
 
 export const MatchGame = () => {
   const { currentLanguage, t } = useLanguage();
@@ -25,14 +26,15 @@ export const MatchGame = () => {
   const categoryId = searchParams.get('category');
 
   const previewRole = getPreviewRole();
-  const localUser = getUser();
-  const initialUid = localUser?.uid || auth?.currentUser?.uid || null;
-  // Giriş yapmış kullanıcıda planReady=false başlar, ilk onSnapshot cevabında true olur. Misafirde baştan true.
-  const [planReady, setPlanReady] = useState(() => (previewRole ? true : !Boolean(initialUid)));
-  const [currentUid, setCurrentUid] = useState(initialUid);
-  const [userIsLoggedIn, setUserIsLoggedIn] = useState(() => Boolean(previewRole || initialUid || isLoggedIn()));
-  const [isPro, setIsPro] = useState(() => previewRole === 'pro' || checkIsPro(localUser));
-  const [hasPlan, setHasPlan] = useState(previewRole === 'pro' || checkHasPaidPlan(localUser));
+  const { authReady, uid } = useAuthReady();
+  const effectiveAuthReady = Boolean(previewRole || authReady);
+  const currentUid = previewRole ? null : uid;
+  const userIsLoggedIn = Boolean(previewRole || uid);
+
+  // Auth çözülmeden ve giriş yapmış kullanıcıda users/{uid} ilk onSnapshot cevabı gelmeden planReady=false kalır.
+  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [isPro, setIsPro] = useState(() => previewRole === 'pro');
+  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
   const [hasActiveRound, setHasActiveRound] = useState(false);
   const [trialTick, setTrialTick] = useState(0);
   const pendingConsumeRef = useRef(true);
@@ -52,79 +54,72 @@ export const MatchGame = () => {
 
   useEffect(() => {
     if (previewRole) {
+      setIsPro(previewRole === 'pro');
+      setHasPlan(previewRole === 'pro');
       setPlanReady(true);
       return;
     }
 
+    if (!authReady) {
+      setPlanReady(false);
+      return;
+    }
+
+    if (!uid) {
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+      return;
+    }
+
+    setPlanReady(false);
     let unsubDoc = null;
 
-    const unsubAuth = auth.onAuthStateChanged((firebaseUser) => {
-      // Önceki Firestore dinleyicisi varsa kapat (yeni dinleyici açmadan önce veya auth değiştiğinde)
-      if (unsubDoc) {
-        unsubDoc();
-        unsubDoc = null;
-      }
-
-      const targetUser = firebaseUser || getUser();
-      const uid = targetUser?.uid || null;
-      setCurrentUid(uid);
-      setUserIsLoggedIn(Boolean(uid || isLoggedIn()));
-
-      if (!uid) {
+    try {
+      const userDocRef = doc(db, 'users', uid);
+      unsubDoc = onSnapshot(userDocRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          setIsPro(checkIsPro(data));
+          setHasPlan(checkHasPaidPlan(data));
+        } else {
+          setIsPro(false);
+          setHasPlan(false);
+        }
+        setPlanReady(true);
+      }, (err) => {
+        console.warn('[MatchGame] Error checking plan:', err);
         setIsPro(false);
         setHasPlan(false);
         setPlanReady(true);
-        return;
-      }
-
-      // İlk yerel kullanıcı kontrolü
-      setIsPro(checkIsPro(targetUser));
-      if (checkHasPaidPlan(targetUser)) {
-        setHasPlan(true);
-      }
-
-      try {
-        const userDocRef = doc(db, 'users', uid);
-        unsubDoc = onSnapshot(userDocRef, (docSnap) => {
-          if (docSnap.exists()) {
-            const data = docSnap.data();
-            setIsPro(checkIsPro(data));
-            setHasPlan(checkHasPaidPlan(data));
-          } else {
-            setIsPro(checkIsPro(targetUser));
-            setHasPlan(checkHasPaidPlan(targetUser));
-          }
-          setPlanReady(true);
-        }, (err) => {
-          console.warn('[MatchGame] Error checking plan:', err);
-          setPlanReady(true);
-        });
-      } catch (e) {
-        console.warn('[MatchGame] Error setting up user listener:', e);
-        setPlanReady(true);
-      }
-    });
+      });
+    } catch (e) {
+      console.warn('[MatchGame] Error setting up user listener:', e);
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+    }
 
     return () => {
       if (unsubDoc) {
         unsubDoc();
         unsubDoc = null;
       }
-      unsubAuth();
     };
-  }, [previewRole]);
+  }, [previewRole, authReady, uid]);
 
   const trialState = useMemo(
     () =>
       getGameTrialState({
         gameId: 'match',
+        authReady: effectiveAuthReady && planReady,
         isLoggedIn: userIsLoggedIn,
         uid: currentUid,
         isPro,
         hasPlan,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
+    [effectiveAuthReady, planReady, userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
   );
 
   const isTrialLimited = trialState.mode === 'guest' || trialState.mode === 'free_weekly';
@@ -191,6 +186,7 @@ export const MatchGame = () => {
       if (isTrialLimited) {
         consumeGameTrial({
           gameId: 'match',
+          authReady: effectiveAuthReady && planReady,
           isLoggedIn: userIsLoggedIn,
           uid: currentUid,
           isPro,
@@ -211,12 +207,14 @@ export const MatchGame = () => {
     setStartTime(Date.now());
     setElapsedTime(0);
     setGameComplete(false);
-  }, [categoryId, currentLanguage, planReady, isTrialLimited, userIsLoggedIn, currentUid, isPro, hasPlan]);
+  }, [categoryId, currentLanguage, effectiveAuthReady, planReady, isTrialLimited, userIsLoggedIn, currentUid, isPro, hasPlan]);
 
   const initializeGame = useCallback(() => {
+    if (!effectiveAuthReady || !planReady) return;
     if (isTrialLimited) {
       const latest = getGameTrialState({
         gameId: 'match',
+        authReady: effectiveAuthReady && planReady,
         isLoggedIn: userIsLoggedIn,
         uid: currentUid,
         isPro,
@@ -231,18 +229,19 @@ export const MatchGame = () => {
     }
     pendingConsumeRef.current = true;
     setupGame(allTerms);
-  }, [isTrialLimited, userIsLoggedIn, currentUid, isPro, hasPlan, setupGame, allTerms]);
+  }, [effectiveAuthReady, planReady, isTrialLimited, userIsLoggedIn, currentUid, isPro, hasPlan, setupGame, allTerms]);
 
   const lastLoadedKeyRef = useRef('');
 
   useEffect(() => {
-    if (!planReady) return;
+    if (!effectiveAuthReady || !planReady) return;
     if (trialExhausted) {
       setLoading(false);
       return;
     }
 
-    const currentKey = `${categoryId || 'all'}|${currentLanguage}`;
+    const authKey = previewRole ? 'preview' : (currentUid || 'guest');
+    const currentKey = `${categoryId || 'all'}|${currentLanguage}|${authKey}`;
     if (lastLoadedKeyRef.current === currentKey) return;
     lastLoadedKeyRef.current = currentKey;
 
@@ -322,7 +321,7 @@ export const MatchGame = () => {
 
     fetchTerms();
     updateStreak();
-  }, [planReady, trialExhausted, userIsLoggedIn, categoryId, currentLanguage, setupGame]);
+  }, [effectiveAuthReady, planReady, previewRole, currentUid, trialExhausted, userIsLoggedIn, categoryId, currentLanguage, setupGame]);
 
 
 
@@ -415,7 +414,7 @@ export const MatchGame = () => {
   const backToGames = () =>
     navigate(categoryId && categoryId !== 'all' ? `/games?category=${categoryId}` : '/games');
 
-  if (!planReady || (loading && !trialExhausted)) {
+  if (!effectiveAuthReady || !planReady || (loading && !trialExhausted)) {
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md p-8 text-center shadow-xl">

@@ -122,21 +122,41 @@ export const consumeFreeGameTrial = (uid, gameId, now = new Date()) => {
 
 /**
  * Resolves the trial/access state for a game without altering paid plan logic:
+ * - Auth not ready (`!authReady`): pending (`pending`), never reads/consumes guest counters
  * - Pro / Lifetime: all games unlocked (`paid_unlocked`)
  * - Paid plan (`hasPlan`): match unlocked (`paid_unlocked`)
  * - Registered free (`isLoggedIn && uid`): 5 weekly trials per game (`free_weekly`)
- * - Guest (`!isLoggedIn`): 2 total trials per game (`guest`)
+ * - Logged in without uid (`isLoggedIn && !uid`): pending (`pending`), never falls back to guest
+ * - Guest (`authReady && !isLoggedIn && !uid`): 2 total trials per game (`guest`)
  */
-export const getGameTrialState = ({ gameId, isLoggedIn = false, uid = null, isPro = false, hasPlan = false }) => {
+export const getGameTrialState = ({ gameId, authReady = true, isLoggedIn = false, uid = null, isPro = false, hasPlan = false }) => {
   if (!TRIAL_GAMES.includes(gameId)) {
     return { mode: 'none', canPlay: true, remaining: Infinity, limit: Infinity };
+  }
+
+  if (!authReady) {
+    return { mode: 'pending', canPlay: false, remaining: 0, limit: 0 };
   }
 
   if (isPro || (hasPlan && gameId === 'match')) {
     return { mode: 'paid_unlocked', canPlay: true, remaining: Infinity, limit: Infinity };
   }
 
-  if (isLoggedIn && uid) {
+  if (isLoggedIn) {
+    if (!uid) {
+      return { mode: 'pending', canPlay: false, remaining: 0, limit: 0 };
+    }
+    const freeTrials = getFreeGameTrials(uid);
+    const remaining = freeTrials[gameId];
+    return {
+      mode: 'free_weekly',
+      canPlay: remaining > 0,
+      remaining,
+      limit: FREE_WEEKLY_TRIAL_LIMIT,
+    };
+  }
+
+  if (uid) {
     const freeTrials = getFreeGameTrials(uid);
     const remaining = freeTrials[gameId];
     return {
@@ -157,8 +177,8 @@ export const getGameTrialState = ({ gameId, isLoggedIn = false, uid = null, isPr
   };
 };
 
-export const consumeGameTrial = ({ gameId, isLoggedIn = false, uid = null, isPro = false, hasPlan = false }) => {
-  const current = getGameTrialState({ gameId, isLoggedIn, uid, isPro, hasPlan });
+export const consumeGameTrial = ({ gameId, authReady = true, isLoggedIn = false, uid = null, isPro = false, hasPlan = false }) => {
+  const current = getGameTrialState({ gameId, authReady, isLoggedIn, uid, isPro, hasPlan });
   if (current.mode === 'guest') {
     const remaining = consumeGuestGameTrial(gameId);
     return { ...current, remaining, canPlay: remaining > 0 };

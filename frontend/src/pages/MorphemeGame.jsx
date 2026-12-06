@@ -11,11 +11,11 @@ import {
   termMatchesMorphemeCategory,
   MORPHEME_GAME_CATEGORIES,
 } from '@/utils/morphemeAdapter';
-import { getUser, isLoggedIn } from '@/utils/storage';
 import { checkIsPro, checkHasPaidPlan, getPreviewRole } from '@/utils/planAccess';
 import { getGameTrialState, consumeGameTrial } from '@/utils/gameTrials';
-import { auth, db } from '@/firebase/config';
+import { db } from '@/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
+import { useAuthReady } from '@/hooks/useAuthReady';
 import { updateCanonicalUrl } from '@/utils/seo';
 
 export const MorphemeGame = () => {
@@ -25,28 +25,14 @@ export const MorphemeGame = () => {
   const { currentLanguage, t } = useLanguage();
 
   const previewRole = getPreviewRole();
-  const initialUser = getUser();
-  const initialUid = initialUser?.uid || auth?.currentUser?.uid || null;
+  const { authReady, uid } = useAuthReady();
+  const effectiveAuthReady = Boolean(previewRole || authReady);
+  const currentUid = previewRole ? null : uid;
+  const userIsLoggedIn = Boolean(previewRole || uid);
 
-  const [planReady, setPlanReady] = useState(() => (previewRole ? true : !Boolean(initialUid)));
-  const [currentUid, setCurrentUid] = useState(initialUid);
-  const [userIsLoggedIn, setUserIsLoggedIn] = useState(() => Boolean(previewRole || initialUid || isLoggedIn()));
-  const [isPro, setIsPro] = useState(() => {
-    try {
-      if (previewRole === 'pro') return true;
-      return checkIsPro(initialUser);
-    } catch (e) {
-      return false;
-    }
-  });
-  const [hasPlan, setHasPlan] = useState(() => {
-    try {
-      if (previewRole === 'pro') return true;
-      return checkHasPaidPlan(initialUser);
-    } catch (e) {
-      return false;
-    }
-  });
+  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [isPro, setIsPro] = useState(() => previewRole === 'pro');
+  const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
 
   const [hasActiveRound, setHasActiveRound] = useState(false);
   const [trialTick, setTrialTick] = useState(0);
@@ -54,90 +40,90 @@ export const MorphemeGame = () => {
   useEffect(() => {
     updateCanonicalUrl('https://www.healthlexmed.com/morpheme');
     if (previewRole) {
+      setIsPro(previewRole === 'pro');
+      setHasPlan(previewRole === 'pro');
       setPlanReady(true);
       return;
     }
 
+    if (!authReady) {
+      setPlanReady(false);
+      return;
+    }
+
+    if (!uid) {
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+      return;
+    }
+
+    setPlanReady(false);
     let unsubDoc = null;
-    const unsubAuth = auth.onAuthStateChanged((firebaseUser) => {
-      if (unsubDoc) {
-        unsubDoc();
-        unsubDoc = null;
-      }
 
-      const targetUser = firebaseUser || getUser();
-      const uid = targetUser?.uid || null;
-      setCurrentUid(uid);
-      setUserIsLoggedIn(Boolean(uid || isLoggedIn()));
-
-      if (!uid) {
-        setIsPro(false);
-        setHasPlan(false);
-        setPlanReady(true);
-        return;
-      }
-
-      setIsPro(checkIsPro(targetUser));
-      setHasPlan(checkHasPaidPlan(targetUser));
-
-      try {
-        unsubDoc = onSnapshot(
-          doc(db, 'users', uid),
-          (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              setIsPro(checkIsPro(data));
-              setHasPlan(checkHasPaidPlan(data));
-            } else {
-              setIsPro(checkIsPro(targetUser));
-              setHasPlan(checkHasPaidPlan(targetUser));
-            }
-            setPlanReady(true);
-          },
-          (err) => {
-            console.warn('Error checking pro status in MorphemeGame:', err);
-            setPlanReady(true);
+    try {
+      unsubDoc = onSnapshot(
+        doc(db, 'users', uid),
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            setIsPro(checkIsPro(data));
+            setHasPlan(checkHasPaidPlan(data));
+          } else {
+            setIsPro(false);
+            setHasPlan(false);
           }
-        );
-      } catch (e) {
-        console.warn('Error checking pro status in MorphemeGame:', e);
-        setPlanReady(true);
-      }
-    });
+          setPlanReady(true);
+        },
+        (err) => {
+          console.warn('Error checking pro status in MorphemeGame:', err);
+          setIsPro(false);
+          setHasPlan(false);
+          setPlanReady(true);
+        }
+      );
+    } catch (e) {
+      console.warn('Error checking pro status in MorphemeGame:', e);
+      setIsPro(false);
+      setHasPlan(false);
+      setPlanReady(true);
+    }
 
     return () => {
       if (unsubDoc) {
         unsubDoc();
         unsubDoc = null;
       }
-      unsubAuth();
     };
-  }, [previewRole]);
+  }, [previewRole, authReady, uid]);
 
   const trialState = useMemo(
     () =>
       getGameTrialState({
         gameId: 'morpheme',
+        authReady: effectiveAuthReady && planReady,
         isLoggedIn: userIsLoggedIn,
         uid: currentUid,
         isPro,
         hasPlan,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
+    [effectiveAuthReady, planReady, userIsLoggedIn, currentUid, isPro, hasPlan, trialTick]
   );
 
   const handleRoundStart = useCallback(() => {
+    if (!effectiveAuthReady || !planReady) return;
     setHasActiveRound(true);
     consumeGameTrial({
       gameId: 'morpheme',
+      authReady: effectiveAuthReady && planReady,
       isLoggedIn: userIsLoggedIn,
       uid: currentUid,
       isPro,
       hasPlan,
     });
     setTrialTick((n) => n + 1);
-  }, [userIsLoggedIn, currentUid, isPro, hasPlan]);
+  }, [effectiveAuthReady, planReady, userIsLoggedIn, currentUid, isPro, hasPlan]);
 
   const allEligibleTerms = useMemo(() => {
     return filterTermsForMorphemeGame(getAllTerms());
@@ -176,7 +162,7 @@ export const MorphemeGame = () => {
   const backToGames = () =>
     navigate(category && category !== 'all' ? `/games?category=${category}` : '/games');
 
-  if (!planReady) {
+  if (!effectiveAuthReady || !planReady) {
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
         <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
