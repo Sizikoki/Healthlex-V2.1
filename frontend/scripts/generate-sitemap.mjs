@@ -10,7 +10,7 @@ async function generateSitemap() {
   console.log('🚀 Generating sitemap.xml for HealthLexMed...');
 
   // Dynamically import data files
-  const { PREFIXES, ROOTS, SUFFIXES } = await import('../src/data/morphemesData.js');
+  const { PREFIXES, ROOTS, SUFFIXES, getMorphemeSlug } = await import('../src/data/morphemesData.js');
   const { getAllTerms } = await import('../src/data/medicalTerms.js');
 
   const today = new Date().toISOString().split('T')[0];
@@ -58,9 +58,9 @@ async function generateSitemap() {
   // 2. Dynamic Morpheme Pages (/morphemes/:slug)
   // Uses the exact slug logic from getAllMorphemes() in src/utils/morphemeHelper.js
   const allMorphemes = [
-    ...PREFIXES.map(p => ({ slug: (p.prefix || '').split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase() })),
-    ...ROOTS.map(r => ({ slug: (r.root || '').split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase() })),
-    ...SUFFIXES.map(s => ({ slug: (s.suffix || '').split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase() }))
+    ...PREFIXES.map(p => ({ slug: getMorphemeSlug(p, p.prefix) })),
+    ...ROOTS.map(r => ({ slug: getMorphemeSlug(r, r.root) })),
+    ...SUFFIXES.map(s => ({ slug: getMorphemeSlug(s, s.suffix) }))
   ];
 
   let morphemeCount = 0;

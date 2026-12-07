@@ -21,5 +21,92 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/morphemes/eritr",
+      "destination": "/morphemes/erythr",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/glok",
+      "destination": "/morphemes/glauc",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/klor",
+      "destination": "/morphemes/chlor",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/ksanth",
+      "destination": "/morphemes/xanth",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/siro",
+      "destination": "/morphemes/cirrh",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/siyan",
+      "destination": "/morphemes/cyan",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/oksi",
+      "destination": "/morphemes/ox",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/vazo",
+      "destination": "/morphemes/vas",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/dez",
+      "destination": "/morphemes/dis",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/ne",
+      "destination": "/morphemes/neo",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/aut",
+      "destination": "/morphemes/auto",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/esophag",
+      "destination": "/morphemes/oesophag",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/hem",
+      "destination": "/morphemes/haem",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/hemangi",
+      "destination": "/morphemes/haemangi",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/hemat",
+      "destination": "/morphemes/haemat",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/gynec",
+      "destination": "/morphemes/gynaec",
+      "permanent": true
+    },
+    {
+      "source": "/morphemes/edema",
+      "destination": "/morphemes/oedema",
+      "permanent": true
+    }
   ]
 }

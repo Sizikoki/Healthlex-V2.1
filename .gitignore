@@ -103,3 +103,6 @@ firestore-debug.log
 data_archive/backup_*
 data_archive/export_*
 data_archive/exports/
+
+# Site haritası her build'de (Vercel dahil) otomatik üretilir, repoya girmez
+frontend/public/sitemap.xml

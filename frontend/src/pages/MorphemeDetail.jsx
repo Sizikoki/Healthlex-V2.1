@@ -40,6 +40,17 @@ export const MorphemeDetail = () => {
   const isTr = currentLanguage === 'tr';
 
   const morpheme = useMemo(() => findMorphemeBySlug(slug), [slug]);
+
+  // Eski veya farklı yazılmış adresle gelindiyse asıl adrese geç (ör. /morphemes/hem → /morphemes/haem)
+  useEffect(() => {
+    if (morpheme?.slug && slug !== morpheme.slug) {
+      let decoded = slug;
+      try { decoded = decodeURIComponent(slug); } catch (e) { /* olduğu gibi */ }
+      if (decoded.toLowerCase() !== morpheme.slug) {
+        navigate(`/morphemes/${morpheme.slug}${window.location.search}`, { replace: true });
+      }
+    }
+  }, [morpheme, slug, navigate]);
   const relatedTerms = useMemo(() => findRelatedTermsForMorpheme(morpheme), [morpheme]);
   const relatedMorphemes = useMemo(() => getRelatedMorphemes(morpheme, 6), [morpheme]);
 

@@ -1,4 +1,4 @@
-import { PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
+import { PREFIXES, ROOTS, SUFFIXES, getMorphemeSlug, MORPHEME_SLUG_ALIASES } from '@/data/morphemesData';
 import { getAllTerms } from '@/data/medicalTerms';
 
 export const CATEGORY_NAMES = {
@@ -26,6 +26,8 @@ export const CATEGORY_NAMES = {
   surgical: { tr: 'Cerrahi Son Ekler', en: 'Surgical Suffixes' },
   diagnostic: { tr: 'Teşhis & Patolojik', en: 'Diagnostic & Pathological' },
   general_suffix: { tr: 'Genel & Tanımlayıcı Son Ekler', en: 'General & Descriptive Suffixes' },
+  adjective: { tr: 'Sıfatlaştıran & İlişkin', en: 'Adjective & Relational' },
+  noun: { tr: 'İsim, Küçültme & Özel', en: 'Noun & Specialty' },
 };
 
 /**
@@ -39,14 +41,13 @@ export function getAllMorphemes() {
 
   PREFIXES.forEach((p, idx) => {
     const raw = p.prefix || '';
-    const mainVariant = raw.split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
     list.push({
       id: `p_${idx}`,
       type: 'prefix',
       typeNameTr: 'Ön Ek (Prefix)',
       typeNameEn: 'Prefix',
       displayTerm: p.prefix,
-      slug: mainVariant,
+      slug: getMorphemeSlug(p, raw),
       variants: filterVariants(p.variants, raw),
       meaningTr: p.meaningTr,
       meaningEn: p.meaningEn,
@@ -60,7 +61,6 @@ export function getAllMorphemes() {
   ROOTS.forEach((r, idx) => {
     const raw = r.root || '';
     const rawParts = raw.split('/').map(s => s.replace(/[-_]/g, '').trim().toLowerCase()).filter(Boolean);
-    const mainVariant = raw.split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
     const variants = filterVariants(r.variants, raw);
     if (rawParts.length === 2) {
       const combined = `${rawParts[0]}${rawParts[1]}`;
@@ -74,11 +74,11 @@ export function getAllMorphemes() {
       typeNameTr: 'Kök / Birleştirme Formu (Root)',
       typeNameEn: 'Combining Form / Root',
       displayTerm: r.root,
-      slug: mainVariant,
+      slug: getMorphemeSlug(r, raw),
       variants,
       meaningTr: r.meaningTr,
       meaningEn: r.meaningEn,
-      category: r.category,
+      category: r.system,
       example: r.example,
       breakdown: r.breakdown,
       description: r.description,
@@ -87,18 +87,17 @@ export function getAllMorphemes() {
 
   SUFFIXES.forEach((s, idx) => {
     const raw = s.suffix || '';
-    const mainVariant = raw.split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
     list.push({
       id: `s_${idx}`,
       type: 'suffix',
       typeNameTr: 'Son Ek (Suffix)',
       typeNameEn: 'Suffix',
       displayTerm: s.suffix,
-      slug: mainVariant,
+      slug: getMorphemeSlug(s, raw),
       variants: filterVariants(s.variants, raw),
       meaningTr: s.meaningTr,
       meaningEn: s.meaningEn,
-      category: s.category,
+      category: s.type,
       example: s.example,
       breakdown: s.breakdown,
       description: s.description,
@@ -113,11 +112,26 @@ export function getAllMorphemes() {
  */
 export function findMorphemeBySlug(slug) {
   if (!slug) return null;
-  const clean = decodeURIComponent(slug).toLowerCase().replace(/[-_]/g, '').trim();
+  let raw = slug;
+  try { raw = decodeURIComponent(slug); } catch (e) { /* bozuk adres: olduğu gibi kullan */ }
+  raw = raw.toLowerCase().trim();
   const all = getAllMorphemes();
 
+  // 0. Açık adres eşleşmesi (ör. "ad-son-eki", "bio")
+  let found = all.find(m => m.slug === raw);
+  if (found) return found;
+
+  // 0b. Eski adresler (silinen / yazımı değişen morfemler)
+  const alias = MORPHEME_SLUG_ALIASES[raw];
+  if (alias) {
+    found = all.find(m => m.slug === alias);
+    if (found) return found;
+  }
+
+  const clean = raw.replace(/[-_]/g, '').trim();
+
   // 1. Direct slug match
-  let found = all.find(m => m.slug === clean);
+  found = all.find(m => m.slug === clean);
   if (found) return found;
 
   // 2. Variant match (ignore single-character variants)

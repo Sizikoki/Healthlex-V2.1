@@ -1,14 +1,14 @@
 /**
  * =====================================================================
  *  HealthLexMed — Kapsamlı Tıbbi Morfem Veritabanı (morphemesData.js)
- *  Tıbbi Ön Ekler (Prefixes - 116 adet),
- *  Kelime Kökleri / Birleştirme Formları (Combining Forms / Roots - 318 adet),
+ *  Tıbbi Ön Ekler (Prefixes - 95 adet),
+ *  Kelime Kökleri / Birleştirme Formları (Combining Forms / Roots - 315 adet),
  *  Son Ekler (Suffixes - 137 adet).
  * =====================================================================
  */
 
 // =====================================================================
-// 1. ÖN EKLER (PREFIXES - 116 Adet)
+// 1. ÖN EKLER (PREFIXES - 95 Adet)
 // =====================================================================
 export const PREFIXES = [
   // 1. Sayısal ve Nicel Ön Ekler (Numbers & Quantities)
@@ -367,12 +367,12 @@ export const PREFIXES = [
   {
     prefix: "hypo-",
     variants: ["hypo-"],
-    meaningTr: "Altında, aşağısında (konum)",
-    meaningEn: "under, below, beneath",
+    meaningTr: "Altında; normalin altında, eksik",
+    meaningEn: "under, below; deficient, below normal",
     category: "position_direction",
-    example: "Hypodermic / Hypogastric",
-    breakdown: "hypo- + derm + -ic / hypo- + gastr",
-    description: "Derinin altına uygulanan / Midenin alt bölgesine ait olan."
+    example: "Hypodermic / Hypotension",
+    breakdown: "hypo- + derm + -ic / hypo- + tension",
+    description: "Derinin altına uygulanan / Kan basıncının normalin altında olması."
   },
   {
     prefix: "infra-",
@@ -540,9 +540,9 @@ export const PREFIXES = [
     meaningTr: "Üstünde, yukarısında",
     meaningEn: "above, upper",
     category: "position_direction",
-    example: "Superficial",
-    breakdown: "super- + facies (face/surface) + -al",
-    description: "Yüzeysel, vücut yüzeyine yakın olan (örn. yüzeysel venler)."
+    example: "Superficial / Superior",
+    breakdown: "super- + facies (yüz/yüzey) + -al / super- + -ior",
+    description: "Yüzeysel, vücut yüzeyine yakın olan / Vücudun üst kısmında yer alan."
   },
   {
     prefix: "supra-",
@@ -553,16 +553,6 @@ export const PREFIXES = [
     example: "Supraclavicular",
     breakdown: "supra- + clavicul (collarbone)",
     description: "Köprücük kemiğinin üstünde yer alan bölge / Böbreküstü bezi."
-  },
-  {
-    prefix: "süper-",
-    variants: ["süper-"],
-    meaningTr: "Üstünde, yukarısında, aşırı (Türkçe yazılış)",
-    meaningEn: "above, excessive",
-    category: "position_direction",
-    example: "Süperolateral",
-    breakdown: "süper- (üst) + lateral (yan)",
-    description: "Üst yan tarafta bulunan yapı veya bölge."
   },
   {
     prefix: "trans-",
@@ -637,16 +627,6 @@ export const PREFIXES = [
     description: "Toksinlerin (zehrin) vücuttan atılması / Amino grubunun koparılması."
   },
   {
-    prefix: "dez-",
-    variants: ["dez-"],
-    meaningTr: "Bozulma, yok etme, tersine çevirme",
-    meaningEn: "undoing, reversal",
-    category: "negation_absence",
-    example: "Dezenfeksiyon",
-    breakdown: "dez- + enfeksiyon",
-    description: "Cansız maddeler üzerindeki mikropları arındırma işlemi."
-  },
-  {
     prefix: "dis-",
     variants: ["dis-"],
     meaningTr: "Yok, olmayan, uzaklaştırma",
@@ -707,16 +687,6 @@ export const PREFIXES = [
     example: "Hypertension",
     breakdown: "hyper- + tension (pressure) / hyper- + therm",
     description: "Kan basıncının yüksek olması / Vücut ısısının aşırı yükselmesi."
-  },
-  {
-    prefix: "hypo-",
-    variants: ["hypo-"],
-    meaningTr: "Yetersiz, eksik, normalin altında",
-    meaningEn: "deficient, below normal",
-    category: "size_degree",
-    example: "Hypotension",
-    breakdown: "hypo- + tension / hypo- + ventil",
-    description: "Kan basıncının düşük olması / Solunum yetersizliği, az hava girme."
   },
   {
     prefix: "iso-",
@@ -840,156 +810,6 @@ export const PREFIXES = [
   },
 
   // 5. Renk Belirten Ön Ekler (Colors)
-  {
-    prefix: "chlor/o-",
-    variants: ["chloro-", "chlor-"],
-    meaningTr: "Yeşil",
-    meaningEn: "green",
-    category: "colors",
-    example: "Chloroma",
-    breakdown: "chlor/o + -oma",
-    description: "Yeşilimsi renk gösteren kemik iliği kaynaklı tümör hücresi birikimi."
-  },
-  {
-    prefix: "cirrh/o-",
-    variants: ["cirrho-", "cirrh-"],
-    meaningTr: "Sarı, portakal sarısı, kuruluk",
-    meaningEn: "tawny yellow, orange-yellow",
-    category: "colors",
-    example: "Cirrhosis",
-    breakdown: "cirrh/o + -osis (abnormal condition)",
-    description: "Karaciğer hücre harabiyeti sonucu oluşan sararma ve doku sertleşmesi."
-  },
-  {
-    prefix: "cyan/o-",
-    variants: ["cyano-", "cyan-"],
-    meaningTr: "Mavi, koyu mavi",
-    meaningEn: "blue",
-    category: "colors",
-    example: "Cyanosis",
-    breakdown: "cyan/o + -osis",
-    description: "Kandaki oksijen yetersizliğine bağlı olarak ciltte oluşan morarma/mavilik."
-  },
-  {
-    prefix: "eritr-",
-    variants: ["eritr-"],
-    meaningTr: "Kırmızı (Türkçe yazılış)",
-    meaningEn: "red",
-    category: "colors",
-    example: "Eritrosit",
-    breakdown: "eritr- + -os- + -it",
-    description: "Kırmızı kan hücresi (alyuvar)."
-  },
-  {
-    prefix: "erythr/o-",
-    variants: ["erythro-", "erythr-"],
-    meaningTr: "Kırmızı",
-    meaningEn: "red",
-    category: "colors",
-    example: "Erythrocyte / Erythema",
-    breakdown: "erythr/o + -cyte / erythe- + -ma",
-    description: "Kırmızı kan hücresi (alyuvar) / Ciltte oluşan kırmızı döküntü."
-  },
-  {
-    prefix: "glauc/o-",
-    variants: ["glauco-", "glauc-"],
-    meaningTr: "Gri, yeşilimsi gri",
-    meaningEn: "gray, bluish-gray",
-    category: "colors",
-    example: "Glaucoma",
-    breakdown: "glauc/o + -oma (tumor/mass)",
-    description: "Göz tansiyonu, halk arasında karasu veya yeşil karasu hastalığı."
-  },
-  {
-    prefix: "glok-",
-    variants: ["glok-"],
-    meaningTr: "Gri/Yeşilimsi (Türkçe yazılış)",
-    meaningEn: "grayish-green",
-    category: "colors",
-    example: "Glokom",
-    breakdown: "glok- + -om",
-    description: "Göz tansiyonu hastalığının Türkçe tıp dilindeki yazılışı."
-  },
-  {
-    prefix: "klor-",
-    variants: ["klor-"],
-    meaningTr: "Yeşil (Türkçe yazılış)",
-    meaningEn: "green",
-    category: "colors",
-    example: "Kloroma",
-    breakdown: "klor- + -oma",
-    description: "Yeşil tümör yapısının Türkçe tıbbi karşılığı."
-  },
-  {
-    prefix: "ksanth-",
-    variants: ["ksanth-"],
-    meaningTr: "Sarı (Türkçe yazılış)",
-    meaningEn: "yellow",
-    category: "colors",
-    example: "Ksantom",
-    breakdown: "ksanth- + -oma",
-    description: "Deride sarı plaklar şeklinde beliren iyi huylu tümör yapısı."
-  },
-  {
-    prefix: "leuk/o-",
-    variants: ["leuko-", "leuk-"],
-    meaningTr: "Beyaz",
-    meaningEn: "white",
-    category: "colors",
-    example: "Leukocyte",
-    breakdown: "leuk/o + -cyte (cell) / leuk/o + -penia",
-    description: "Beyaz kan hücresi (akyuvar) / Akyuvar sayısında azalma."
-  },
-  {
-    prefix: "löko-",
-    variants: ["löko-"],
-    meaningTr: "Beyaz (Türkçe yazılış)",
-    meaningEn: "white",
-    category: "colors",
-    example: "Lökomyelit",
-    breakdown: "löko- + myel (spinal cord) + -it",
-    description: "Omurilik ak maddesinin (beyaz cevherinin) iltihabı."
-  },
-  {
-    prefix: "melan/o-",
-    variants: ["melano-", "melan-"],
-    meaningTr: "Siyah, koyu renkli",
-    meaningEn: "black, dark",
-    category: "colors",
-    example: "Melanoma",
-    breakdown: "melan/o + -oma / melan- + -in",
-    description: "Koyu renkli hücrelerden kaynaklanan kötü huylu cilt kanseri / Siyah pigment."
-  },
-  {
-    prefix: "siro-",
-    variants: ["siro-"],
-    meaningTr: "Sarı/Turuncu (Türkçe yazılış)",
-    meaningEn: "yellow/orange",
-    category: "colors",
-    example: "Siroz",
-    breakdown: "siro- + -z",
-    description: "Karaciğer sirozu hastalığının Türkçe yazılışı."
-  },
-  {
-    prefix: "siyan-",
-    variants: ["siyan-"],
-    meaningTr: "Mavi (Türkçe yazılış)",
-    meaningEn: "blue",
-    category: "colors",
-    example: "Siyanoz",
-    breakdown: "siyan- + -oz",
-    description: "Oksijensizlik morarmasının Türkçe tıp dilindeki yazımı."
-  },
-  {
-    prefix: "xanth/o-",
-    variants: ["xantho-", "xanth-"],
-    meaningTr: "Sarı",
-    meaningEn: "yellow",
-    category: "colors",
-    example: "Xanthoma",
-    breakdown: "xanth/o + -oma",
-    description: "Deride oluşan sarı renkli yağ birikintisi, sarı ur."
-  },
 
   // 6. Diğer ve Özel Ön Ekler (Miscellaneous & Specialty)
   {
@@ -1123,16 +943,6 @@ export const PREFIXES = [
     description: "Yetersiz ve kötü beslenme / Kanseröz, kötü huylu tümör yapısı."
   },
   {
-    prefix: "oksi-",
-    variants: ["oksi-"],
-    meaningTr: "Oksijenli, keskin (Türkçe yazım)",
-    meaningEn: "oxygen, sharp",
-    category: "specialty",
-    example: "Oksijen",
-    breakdown: "oksi- + -jen",
-    description: "Tıbbi gaz / Oksijenlenme süreci."
-  },
-  {
     prefix: "oxy-",
     variants: ["oxy-"],
     meaningTr: "Oksijenli, asitli, sivri",
@@ -1161,31 +971,11 @@ export const PREFIXES = [
     example: "Tachycardia / Tachypnea",
     breakdown: "tachy- + cardia / tachy- + pnea",
     description: "Kalp atış hızının dakikada 100'ün üzerine çıkması / Hızlı solunum."
-  },
-  {
-    prefix: "vas(o)-",
-    variants: ["vaso-", "vas-"],
-    meaningTr: "Damar (İlaç biliminde ön ek)",
-    meaningEn: "vessel",
-    category: "specialty",
-    example: "Vasodilatation",
-    breakdown: "vas/o + dilatatio / vas/o + spasm",
-    description: "Damarların genişlemesi / Damarların ani ve geçici kasılması (spazm)."
-  },
-  {
-    prefix: "vazo-",
-    variants: ["vazo-"],
-    meaningTr: "Damar (Türkçe yazılış)",
-    meaningEn: "vessel",
-    category: "specialty",
-    example: "Vazodilatasyon",
-    breakdown: "vazo- + dilatasyon",
-    description: "Damarların genişlemesi işleminin Türkçe tıp dilindeki yazımı."
   }
 ];
 
 // =====================================================================
-// 2. KELİME KÖKLERİ (COMBINING FORMS & ROOTS - 318 Adet)
+// 2. KELİME KÖKLERİ (COMBINING FORMS & ROOTS - 315 Adet)
 // =====================================================================
 export const ROOTS = [
   // 1. Genel, Hücresel ve Sistem Dışı Kökler (General & Cellular)
@@ -1195,9 +985,8 @@ export const ROOTS = [
   { root: "agglutin/o", cleanRoot: "agglutin", system: "general", meaningEn: "clumping, gluing", meaningTr: "Kümeleşme, yapışma, pıhtılaşma", example: "Agglutination", breakdown: "agglutin/o (kümeleşme) + -ation (süreç) = Antikor etkisiyle hücrelerin kümeleşmesi" },
   { root: "albin/o", cleanRoot: "albin", system: "general", meaningEn: "white", meaningTr: "Beyaz, ak", example: "Albinism", breakdown: "albin/o (beyaz) + -ism (durum) = Renk pigmentlerinin doğuştan eksikliği" },
   { root: "amyl/o", cleanRoot: "amyl", system: "general", meaningEn: "starch", meaningTr: "Nişasta", example: "Amylase", breakdown: "amyl/o (nişasta) + -ase (enzim) = Nişastayı parçalayan sindirim enzimi" },
-  { root: "aut/o", cleanRoot: "aut", system: "general", meaningEn: "self, own", meaningTr: "Kendi, kendiliğinden", example: "Autonomic", breakdown: "aut/o (kendi) + nom/o (yasa) + -ic = İrade dışı, kendiliğinden çalışan sistem" },
   { root: "bas/o", cleanRoot: "bas", system: "general", meaningEn: "base (alkaline)", meaningTr: "Taban, baz, alkali", example: "Basophil", breakdown: "bas/o (baz) + -phil (eğilim) = Alkali boyalara eğilimi olan akyuvar hücresi" },
-  { root: "bi/o", cleanRoot: "bi", system: "general", meaningEn: "life, living", meaningTr: "Yaşam, canlı", example: "Biopsy", breakdown: "bi/o (canlı) + -opsia (görme) = Canlıdan muayene amacıyla parça alma işlemi" },
+  { root: "bi/o", slug: "bio", cleanRoot: "bi", system: "general", meaningEn: "life, living", meaningTr: "Yaşam, canlı", example: "Biopsy", breakdown: "bi/o (canlı) + -opsia (görme) = Canlıdan muayene amacıyla parça alma işlemi" },
   { root: "blast/o", cleanRoot: "blast", system: "general", meaningEn: "embryonic cell, immature", meaningTr: "Genç hücre, embriyonik hücre, tomurcuk", example: "Blastocyte", breakdown: "blast/o (genç hücre) + -cyte (hücre) = Erken gelişim aşamasındaki hücre" },
   { root: "carcin/o", cleanRoot: "carcin", system: "general", meaningEn: "cancer", meaningTr: "Kanser", example: "Carcinogen", breakdown: "carcin/o (kanser) + -gen (üreten) = Kanser oluşumunu tetikleyen ajan" },
   { root: "chem/o", cleanRoot: "chem", system: "general", meaningEn: "chemical, drug", meaningTr: "Kimyasal, kimyasal madde", example: "Chemotherapy", breakdown: "chem/o (kimyasal) + -therapy (tedavi) = Kimyasal ilaçlarla kanser tedavisi" },
@@ -1213,6 +1002,8 @@ export const ROOTS = [
   { root: "fibr/o", cleanRoot: "fibr", system: "general", meaningEn: "fiber, fibrous tissue", meaningTr: "Lif, bağ dokusu lifi", example: "Fibroma", breakdown: "fibr/o (lif) + -oma (tümör) = İyi huylu lifli bağ dokusu tümörü" },
   { root: "fibrin/o", cleanRoot: "fibrin", system: "general", meaningEn: "fibrin, clot fiber", meaningTr: "Fibrin, pıhtı lifi, pıhtılaşma proteini", example: "Fibrinogen", breakdown: "fibrin/o (pıhtı lifi) + -gen (üreten) = Kan pıhtılaşmasını sağlayan öncü protein" },
   { root: "fung/i", cleanRoot: "fung", system: "general", meaningEn: "fungus, mold", meaningTr: "Mantar, küf", example: "Fungicide", breakdown: "fung/i (mantar) + -cide (öldüren) = Mantar ve küfleri yok eden öldürücü kimyasal" },
+  { root: "paed/o", cleanRoot: "paed", system: "general", meaningEn: "child", meaningTr: "Çocuk", example: "Paediatrics", breakdown: "paed/o (çocuk) + -iatrics (tıp dalı) = Çocuk sağlığı ve hastalıkları tıp dalı" },
+  { root: "cirrh/o", cleanRoot: "cirrh", system: "general", meaningEn: "tawny yellow, orange-yellow", meaningTr: "Sarı, portakal sarısı", example: "Cirrhosis", breakdown: "cirrh/o (sarı) + -osis (durum) = Karaciğerin sertleşip sarı-turuncu renk aldığı hastalık" },
   { root: "glauc/o", cleanRoot: "glauc", system: "general", meaningEn: "gray, bluish-gray", meaningTr: "Gri, yeşilimsi gri", example: "Glaucoma", breakdown: "glauc/o (yeşilimsi gri) + -oma (şişlik) = Karasu hastalığı, göz içi basınç artışı" },
   { root: "helmint/o", cleanRoot: "helmint", system: "general", meaningEn: "worms, intestinal worms", meaningTr: "Solucan, bağırsak kurdu, parazit", example: "Helminthiasis", breakdown: "helmint/o (solucan) + -iasis (durum) = Bağırsak kurdu/solucanı enfeksiyonu" },
   { root: "hist/o", cleanRoot: "hist", system: "general", meaningEn: "tissue", meaningTr: "Doku", example: "Histology", breakdown: "hist/o (doku) + -logy (bilim) = Dokuların mikroskobik yapısını inceleyen bilim" },
@@ -1225,7 +1016,6 @@ export const ROOTS = [
   { root: "morph/o", cleanRoot: "morph", system: "general", meaningEn: "form, shape, structure", meaningTr: "Şekil, biçim, yapı", example: "Morphology", breakdown: "morph/o (şekil) + -logy (bilim) = Canlıların biçim ve yapılarını inceleyen bilim" },
   { root: "muc/o", cleanRoot: "muc", system: "general", meaningEn: "mucus", meaningTr: "Mukus, sümüksü sıvı", example: "Mucolytic", breakdown: "muc/o (mukus) + -lytic (çözücü) = Mukus salgısını yumuşatan ajan" },
   { root: "myx/o", cleanRoot: "myx", system: "general", meaningEn: "mucus", meaningTr: "Mukus, sümük", example: "Myxoid", breakdown: "myx/o (mukus) + -oid (benzer) = Sümüksü, mukusa benzeyen doku" },
-  { root: "ne/o", cleanRoot: "ne", system: "general", meaningEn: "new", meaningTr: "Yeni", example: "Neonate", breakdown: "ne/o (yeni) + nat/o (doğum) = Yeni doğmuş bebek (ilk 28 günlük)" },
   { root: "nucle/o", cleanRoot: "nucle", system: "general", meaningEn: "nucleus", meaningTr: "Çekirdek", example: "Mononuclear", breakdown: "mono- (tek) + nucle/o (çekirdek) + -ar = Tek çekirdekli hücre" },
   { root: "path/o", cleanRoot: "path", system: "general", meaningEn: "disease", meaningTr: "Hastalık", example: "Pathology", breakdown: "path/o (hastalık) + -logy (bilim) = Hastalık bilimi, doku bozuklukları" },
   { root: "pharmac/o", cleanRoot: "pharmac", system: "general", meaningEn: "drug, medicine", meaningTr: "İlaç", example: "Pharmacology", breakdown: "pharmac/o (ilaç) + -logy (bilim) = İlaç bilimi" },
@@ -1261,7 +1051,6 @@ export const ROOTS = [
   { root: "medi/o", cleanRoot: "medi", system: "position", meaningEn: "middle", meaningTr: "Orta, orta kısım", example: "Medial", breakdown: "medi/o (orta) + -al = Vücut orta hattına daha yakın bulunan" },
   { root: "poster/o", cleanRoot: "poster", system: "position", meaningEn: "back of body, behind", meaningTr: "Arka, arkasında, arka taraf", example: "Posterior", breakdown: "poster/o (arka) + -ior = Vücudun arkasında kalan bölge" },
   { root: "proxim/o", cleanRoot: "proxim", system: "position", meaningEn: "near, nearest", meaningTr: "Yakın, merkeze yakın", example: "Proximal", breakdown: "proxim/o (yakın) + -al = Gövdeye en yakın yapı" },
-  { root: "super/o", cleanRoot: "super", system: "position", meaningEn: "upper, above", meaningTr: "Üst, yukarısında, üstünde", example: "Superior", breakdown: "super/o (üst) + -ior = Vücudun üst kısımlarında yer alan" },
   { root: "top/o", cleanRoot: "top", system: "position", meaningEn: "place, position", meaningTr: "Yer, konum, lokal", example: "Topical", breakdown: "top/o (yer) + -ic + -al = Sadece lokal bir yüzeye uygulanan" },
   { root: "ventr/o", cleanRoot: "ventr", system: "position", meaningEn: "belly, belly side", meaningTr: "Karın, karın tarafı, ön", example: "Ventral", breakdown: "ventr/o (karın) + -al = Vücudun karın/ön kısmıyla ilgili" },
 
@@ -1272,8 +1061,8 @@ export const ROOTS = [
   { root: "derm/o", cleanRoot: "derm", system: "integumentary", meaningEn: "skin", meaningTr: "Deri, cilt", example: "Hypodermic", breakdown: "hypo- (alt) + derm/o (deri) + -ic = Derinin altına uygulanan" },
   { root: "dermat/o", cleanRoot: "dermat", system: "integumentary", meaningEn: "skin", meaningTr: "Deri, cilt", example: "Dermatitis", breakdown: "dermat/o (deri) + -itis (iltihap) = Deri iltihaplanması, egzama" },
   { root: "hidr/o", cleanRoot: "hidr", system: "integumentary", meaningEn: "sweat", meaningTr: "Ter, ter bezleri", example: "Hidradenitis", breakdown: "hidr/o (ter) + aden/o (bez) + -itis = Ter bezlerinin iltihabı" },
-  { root: "ichthy/o", cleanRoot: "ichthy", system: "integumentary", meaningEn: "dry, scaly", meaningTr: "Kuru, pullu (balık pulu gibi)", example: "Ichthyosis", breakdown: "ichthy/o (kuru/pullu) + -osis = Cildin pul pul dökülmesi hastalığı" },
-  { root: "kerat/o", cleanRoot: "kerat", system: "integumentary", meaningEn: "cornea, horny tissue", meaningTr: "Kornea, boynuzsu/sert doku", example: "Keratocyte", breakdown: "kerat/o (sert doku) + -cyte = Korneada veya sert tabakada yer alan hücre" },
+  { root: "ichthy/o", cleanRoot: "ichthy", system: "integumentary", meaningEn: "fish; dry, scaly", meaningTr: "Balık; balık pulu gibi kuru, pullu", example: "Ichthyosis", breakdown: "ichthy/o (balık) + -osis (durum) = Derinin balık pulu gibi kuruyup pul pul döküldüğü hastalık" },
+  { root: "kerat/o", cleanRoot: "kerat", system: "integumentary", meaningEn: "cornea, horny tissue", meaningTr: "Kornea; boynuzsu, sert doku", example: "Keratosis / Keratoplasty", breakdown: "kerat/o (sert doku) + -osis = Deride sert, kalınlaşmış tabaka oluşumu / kerat/o (kornea) + -plasty = Kornea nakli, kornea onarımı" },
   { root: "lip/o", cleanRoot: "lip", system: "integumentary", meaningEn: "fat", meaningTr: "Yağ, yağlı doku", example: "Lipoma", breakdown: "lip/o (yağ) + -oma (tümör) = İyi huylu yağ dokusu kütlesi, yağ bezesi" },
   { root: "onych/o", cleanRoot: "onych", system: "integumentary", meaningEn: "nail", meaningTr: "Tırnak", example: "Onychomycosis", breakdown: "onych/o (tırnak) + myc/o (mantar) + -osis = Tırnak mantarı hastalığı" },
   { root: "pil/o", cleanRoot: "pil", system: "integumentary", meaningEn: "hair", meaningTr: "Saç, kıl, kıl kökü", example: "Pilonidal", breakdown: "pil/o (kıl) + nid/o (yuva) + -al = Kıl dönmesi yuvası/kisti" },
@@ -1283,7 +1072,7 @@ export const ROOTS = [
   { root: "ungu/o", cleanRoot: "ungu", system: "integumentary", meaningEn: "nail", meaningTr: "Tırnak", example: "Ungual", breakdown: "ungu/o (tırnak) + -al = Tırnak yapısıyla ilgili olan" },
 
   // 4. Sindirim Sistemi Kökleri (Digestive System)
-  { root: "an/o", cleanRoot: "an", system: "digestive", meaningEn: "anus", meaningTr: "Anüs, makat", example: "Anal", breakdown: "an/o (anüs) + -al = Anüs bölgesiyle ilgili olan" },
+  { root: "an/o", slug: "ano", cleanRoot: "an", system: "digestive", meaningEn: "anus", meaningTr: "Anüs, makat", example: "Anal", breakdown: "an/o (anüs) + -al = Anüs bölgesiyle ilgili olan" },
   { root: "append/o", cleanRoot: "append", system: "digestive", meaningEn: "appendix", meaningTr: "Apandis", example: "Appendectomy", breakdown: "append/o (apandis) + -ectomy (çıkarma) = Apandisin kesilip alınması" },
   { root: "bucc/o", cleanRoot: "bucc", system: "digestive", meaningEn: "cheek", meaningTr: "Yanak", example: "Buccal", breakdown: "bucc/o (yanak) + -al = Yanak bölgesi veya yanak içiyle ilgili" },
   { root: "cec/o", cleanRoot: "cec", system: "digestive", meaningEn: "cecum", meaningTr: "Kör bağırsak (çekum)", example: "Cecitis", breakdown: "cec/o (kör bağırsak) + -itis = Kör bağırsağın iltihaplanması" },
@@ -1297,7 +1086,7 @@ export const ROOTS = [
   { root: "dent/o", cleanRoot: "dent", system: "digestive", meaningEn: "teeth", meaningTr: "Diş", example: "Dentistry", breakdown: "dent/o (diş) + -ist + -ry = Diş ve ağız sağlığı uzmanlığı dalı" },
   { root: "duoden/o", cleanRoot: "duoden", system: "digestive", meaningEn: "duodenum", meaningTr: "Onikiparmak bağırsağı", example: "Duodenitis", breakdown: "duoden/o (onikiparmak bağırsağı) + -itis = Onikiparmak bağırsağının iltihabı" },
   { root: "enter/o", cleanRoot: "enter", system: "digestive", meaningEn: "intestine (small)", meaningTr: "Bağırsak (genellikle ince bağırsak)", example: "Enteritis", breakdown: "enter/o (ince bağırsak) + -itis = İnce bağırsak iltihabı" },
-  { root: "esophag/o", cleanRoot: "esophag", system: "digestive", meaningEn: "esophagus", meaningTr: "Yemek borusu (özofagus)", example: "Esophagitis", breakdown: "esophag/o (yemek borusu) + -itis = Yemek borusu iltihabı" },
+  { root: "oesophag/o", cleanRoot: "oesophag", system: "digestive", meaningEn: "oesophagus", meaningTr: "Yemek borusu (özofagus)", example: "Oesophagitis", breakdown: "oesophag/o (yemek borusu) + -itis = Yemek borusu iltihabı" },
   { root: "gastr/o", cleanRoot: "gastr", system: "digestive", meaningEn: "stomach", meaningTr: "Mide", example: "Gastritis", breakdown: "gastr/o (mide) + -itis = Mide iç duvarı iltihabı" },
   { root: "gingiv/o", cleanRoot: "gingiv", system: "digestive", meaningEn: "gum", meaningTr: "Diş eti", example: "Gingivitis", breakdown: "gingiv/o (diş eti) + -itis = Diş eti iltihaplanması" },
   { root: "gloss/o", cleanRoot: "gloss", system: "digestive", meaningEn: "tongue", meaningTr: "Dil", example: "Glossitis", breakdown: "gloss/o (dil) + -itis = Dil iltihabı, dilde şişme ve kızarıklık" },
@@ -1341,7 +1130,7 @@ export const ROOTS = [
   { root: "tonsill/o", cleanRoot: "tonsill", system: "respiratory", meaningEn: "tonsils", meaningTr: "Bademcikler", example: "Tonsillitis", breakdown: "tonsill/o (bademcik) + -itis = Bademciklerin iltihaplanıp şişmesi" },
   { root: "trache/o", cleanRoot: "trache", system: "respiratory", meaningEn: "trachea, windpipe", meaningTr: "Soluk borusu (trakea)", example: "Tracheotomy", breakdown: "trache/o (soluk borusu) + -tomy = Soluk borusuna cerrahi kesi yapılması" },
 
-  // 6. Dolaşım ve Kan/Lenf Sistemleri Kökleri (Cardiovascular & Hematology)
+  // 6. Dolaşım ve Kan/Lenf Sistemleri Kökleri (Cardiovascular & Haematology)
   { root: "aneurysm/o", cleanRoot: "aneurysm", system: "cardiovascular", meaningEn: "widening, widened blood vessel", meaningTr: "Anevrizma, damar genişlemesi", example: "Aneurysmorrhaphy", breakdown: "aneurysm/o (damar genişlemesi) + -rrhaphy = Genişlemiş damarın dikişle kapatılması" },
   { root: "angi/o", cleanRoot: "angi", system: "cardiovascular", meaningEn: "vessel", meaningTr: "Damar (kan veya lenf damarı)", example: "Angioplasty", breakdown: "angi/o (damar) + -plasty = Tıkalı damarların balonla/cerrahiyle açılması" },
   { root: "aort/o", cleanRoot: "aort", system: "cardiovascular", meaningEn: "aorta", meaningTr: "Aort (en büyük atardamar)", example: "Aortostenosis", breakdown: "aort/o (aort) + -stenosis = Aort damar ağzında daralma" },
@@ -1356,19 +1145,19 @@ export const ROOTS = [
   { root: "ech/o", cleanRoot: "ech", system: "cardiovascular", meaningEn: "echo, sound waves", meaningTr: "Ses dalgası, yankı", example: "Echocardiogram", breakdown: "ech/o (ses dalgası) + cardi/o (kalp) + -gram = Kalbin ultrason kaydı" },
   { root: "embol/o", cleanRoot: "embol", system: "cardiovascular", meaningEn: "plug, embolus", meaningTr: "Emboli, pıhtı veya tıkaç", example: "Embolectomy", breakdown: "embol/o (tıkaç) + -ectomy = Damarı tıkayan pıhtının cerrahiyle alınması" },
   { root: "erythr/o", cleanRoot: "erythr", system: "cardiovascular", meaningEn: "red", meaningTr: "Kırmızı", example: "Erythrocyte", breakdown: "erythr/o (kırmızı) + -cyte = Kırmızı kan hücresi, alyuvar" },
-  { root: "hem/o", cleanRoot: "hem", system: "cardiovascular", meaningEn: "blood", meaningTr: "Kan", example: "Hemoglobin", breakdown: "hem/o (kan) + globin = Kana kırmızı rengini veren oksijen proteini" },
-  { root: "hemangi/o", cleanRoot: "hemangi", system: "cardiovascular", meaningEn: "blood vessel", meaningTr: "Kan damarları", example: "Hemangioma", breakdown: "hemangi/o (kan damarları) + -oma = Kan damarlarından oluşan iyi huylu urlar" },
-  { root: "hemat/o", cleanRoot: "hemat", system: "cardiovascular", meaningEn: "blood", meaningTr: "Kan", example: "Hematology", breakdown: "hemat/o (kan) + -logy = Kan ve kan yapıcı organları inceleyen bilim" },
+  { root: "haem/o", cleanRoot: "haem", system: "cardiovascular", meaningEn: "blood", meaningTr: "Kan", example: "Haemoglobin", breakdown: "haem/o (kan) + globin = Kana kırmızı rengini veren oksijen proteini" },
+  { root: "haemangi/o", cleanRoot: "haemangi", system: "cardiovascular", meaningEn: "blood vessel", meaningTr: "Kan damarları", example: "Haemangioma", breakdown: "haemangi/o (kan damarları) + -oma = Kan damarlarından oluşan iyi huylu urlar" },
+  { root: "haemat/o", cleanRoot: "haemat", system: "cardiovascular", meaningEn: "blood", meaningTr: "Kan", example: "Haematology", breakdown: "haemat/o (kan) + -logy = Kan ve kan yapıcı organları inceleyen bilim" },
   { root: "immun/o", cleanRoot: "immun", system: "cardiovascular", meaningEn: "immune, safe", meaningTr: "Bağışıklık, koruma", example: "Immunology", breakdown: "immun/o (bağışıklık) + -logy = Bağışıklık sistemini inceleyen bilim" },
   { root: "isch/o", cleanRoot: "isch", system: "cardiovascular", meaningEn: "hold back, block", meaningTr: "Kansızlık, kan akışının engellenmesi", example: "Ischemia", breakdown: "isch/o (engelleme) + -emia = Bir organın pıhtı yüzünden kansız kalması" },
-  { root: "lymph/o", cleanRoot: "lymph", system: "cardiovascular", meaningEn: "lymph", meaningTr: "Lenf sıvısı", example: "Lymphedema", breakdown: "lymph/o (lenf) + -edema = Lenf tıkanmasına bağlı kol/bacak şişmesi" },
+  { root: "lymph/o", cleanRoot: "lymph", system: "cardiovascular", meaningEn: "lymph", meaningTr: "Lenf sıvısı", example: "Lymphoedema", breakdown: "lymph/o (lenf) + -oedema = Lenf tıkanmasına bağlı kol/bacak şişmesi" },
   { root: "lymphaden/o", cleanRoot: "lymphaden", system: "cardiovascular", meaningEn: "lymph gland/node", meaningTr: "Lenf düğümü (bezi)", example: "Lymphadenopathy", breakdown: "lymphaden/o (lenf düğümü) + -pathy = Lenf bezlerinin büyümesi" },
   { root: "lymphangi/o", cleanRoot: "lymphangi", system: "cardiovascular", meaningEn: "lymph vessel", meaningTr: "Lenf damarları", example: "Lymphangioma", breakdown: "lymphangi/o (lenf damarı) + -oma = Lenf damarlarının iyi huylu ur yapısı" },
   { root: "phleb/o", cleanRoot: "phleb", system: "cardiovascular", meaningEn: "vein", meaningTr: "Toplardamar (ven)", example: "Phlebitis", breakdown: "phleb/o (toplardamar) + -itis = Toplardamar duvarının iltihaplanması" },
   { root: "splen/o", cleanRoot: "splen", system: "cardiovascular", meaningEn: "spleen", meaningTr: "Dalak", example: "Splenomegaly", breakdown: "splen/o (dalak) + -megaly = Dalağın anormal ölçüde büyümesi" },
   { root: "tensi/o", cleanRoot: "tensi", system: "cardiovascular", meaningEn: "pressure, tension", meaningTr: "Basınç, tansiyon", example: "Hypertension", breakdown: "hyper- (yüksek) + tensi/o (basınç) + -ion = Yüksek kan basıncı/tansiyon" },
   { root: "thromb/o", cleanRoot: "thromb", system: "cardiovascular", meaningEn: "blood clot, thrombus", meaningTr: "Pıhtı, kan pıhtısı", example: "Thrombolysis", breakdown: "thromb/o (pıhtı) + -lysis = Pıhtıların ilaçlarla eritilmesi" },
-  { root: "vas/o", cleanRoot: "vas", system: "cardiovascular", meaningEn: "vessel, duct", meaningTr: "Damar, kanal, sperm kanalı", example: "Vasodilation", breakdown: "vas/o (damar) + dilat/o + -ion = Kan damarlarının genişlemesi" },
+  { root: "vas/o", cleanRoot: "vas", system: "cardiovascular", meaningEn: "vessel, duct", meaningTr: "Damar, kanal (ör. vas deferens: sperm kanalı)", example: "Vasodilation", breakdown: "vas/o (damar) + dilat/o + -ion = Kan damarlarının genişlemesi" },
   { root: "vascul/o", cleanRoot: "vascul", system: "cardiovascular", meaningEn: "vessel", meaningTr: "Damar, damarsal yapı", example: "Cardiovascular", breakdown: "cardi/o (kalp) + vascul/o (damar) + -ar = Kalp ve damar sistemiyle ilgili" },
   { root: "ven/o", cleanRoot: "ven", system: "cardiovascular", meaningEn: "vein", meaningTr: "Toplardamar (ven)", example: "Venography", breakdown: "ven/o (toplardamar) + -graphy = Toplardamar sisteminin grafisi" },
   { root: "ventricul/o", cleanRoot: "ventricul", system: "cardiovascular", meaningEn: "ventricle", meaningTr: "Ventrikül, karıncık boşluğu", example: "Ventricular", breakdown: "ventricul/o (karıncık) + -ar = Kalp veya beyin karıncıklarıyla ilgili" },
@@ -1408,12 +1197,12 @@ export const ROOTS = [
   { root: "myos/o", cleanRoot: "myos", system: "musculoskeletal", meaningEn: "muscle", meaningTr: "Kas, kas lifleri", example: "Myositis", breakdown: "myos/o (kas) + -itis = Kas liflerinin kronik iltihaplanması" },
   { root: "occipit/o", cleanRoot: "occipit", system: "musculoskeletal", meaningEn: "occiput, back of head", meaningTr: "Oksipital bölge, başın arka kısmı/kemiği", example: "Occipital", breakdown: "occipit/o (başın arkası) + -al = Başın arka tarafıyla ilgili" },
   { root: "olecran/o", cleanRoot: "olecran", system: "musculoskeletal", meaningEn: "olecranon, elbow", meaningTr: "Dirsek çıkıntısı (olekranon)", example: "Olecranal", breakdown: "olecran/o (dirsek ucu) + -al = Dirsek kemiğinin arkadaki büyük çıkıntısıyla ilgili" },
-  { root: "orth/o", cleanRoot: "orth", system: "musculoskeletal", meaningEn: "straight, correct", meaningTr: "Düzgün, dik, doğru, düzeltilmiş", example: "Orthopedics", breakdown: "orth/o (düzgün) + ped/o + -ics = Kas-iskelet sistemi deformitelerini düzelten dal" },
+  { root: "orth/o", cleanRoot: "orth", system: "musculoskeletal", meaningEn: "straight, correct", meaningTr: "Düzgün, dik, doğru, düzeltilmiş", example: "Orthopaedics", breakdown: "orth/o (düzgün) + paed/o + -ics = Kas-iskelet sistemi deformitelerini düzelten dal" },
   { root: "osse/o", cleanRoot: "osse", system: "musculoskeletal", meaningEn: "bone, bony", meaningTr: "Kemik, kemiksi", example: "Osseous", breakdown: "osse/o (kemik) + -ous = Kemik dokusu içeren, kemiksi yapı" },
   { root: "oste/o", cleanRoot: "oste", system: "musculoskeletal", meaningEn: "bone", meaningTr: "Kemik", example: "Osteosarcoma", breakdown: "oste/o (kemik) + -sarcoma = Kemik dokusundan köken alan kemik kanseri" },
   { root: "pariet/o", cleanRoot: "pariet", system: "musculoskeletal", meaningEn: "wall, parietal bone", meaningTr: "Duvar, kafa yan kemiği (parietal kemik)", example: "Parietal", breakdown: "pariet/o (duvar) + -al = Kafatasının üst-yan kemiğiyle ilgili" },
   { root: "patell/o", cleanRoot: "patell", system: "musculoskeletal", meaningEn: "patella, kneecap", meaningTr: "Diz kapağı kemiği (patella)", example: "Patellectomy", breakdown: "patell/o (diz kapağı) + -ectomy = Diz kapağının çıkarılması" },
-  { root: "ped/o", cleanRoot: "ped", system: "musculoskeletal", meaningEn: "child; foot", meaningTr: "Çocuk; Ayak", example: "Pediatrics", breakdown: "ped/o (çocuk) + -iatry = Çocuk sağlığı ve hastalıkları tıp dalı" },
+  { root: "ped/o", cleanRoot: "ped", system: "musculoskeletal", meaningEn: "foot", meaningTr: "Ayak", example: "Pedal", breakdown: "ped/o (ayak) + -al (ilgili) = Ayakla ilgili, ayağa ait" },
   { root: "pelv/i", cleanRoot: "pelv", system: "musculoskeletal", meaningEn: "pelvis", meaningTr: "Pelvis, leğen kemiği haznesi", example: "Pelvimeter", breakdown: "pelv/i (leğen kemiği) + -meter = Doğum öncesi çatı çapını ölçen alet" },
   { root: "phalang/o", cleanRoot: "phalang", system: "musculoskeletal", meaningEn: "phalanges", meaningTr: "El ve ayak parmak kemikleri (falanks)", example: "Phalangectomy", breakdown: "phalang/o (parmak kemiği) + -ectomy = Parmak kemiği ekleminin çıkarılması" },
   { root: "pub/o", cleanRoot: "pub", system: "musculoskeletal", meaningEn: "pubis", meaningTr: "Ön kalça kemiği (pubis)", example: "Pubofemoral", breakdown: "pub/o (pubis) + femor/o (uyluk) + -al = Pubis kemiği ile uyluk kemiği arası bağlar" },
@@ -1443,18 +1232,18 @@ export const ROOTS = [
   { root: "galact/o", cleanRoot: "galact", system: "genitourinary", meaningEn: "milk", meaningTr: "Anne sütü", example: "Galactorrhea", breakdown: "galact/o (süt) + -rrhea (akıntı) = Memelerden istemsiz süt gelmesi" },
   { root: "glomerul/o", cleanRoot: "glomerul", system: "genitourinary", meaningEn: "glomerulus", meaningTr: "Glomerül (böbrek süzme yumakları)", example: "Glomerulonephritis", breakdown: "glomerul/o + nephr/o (böbrek) + -itis = Böbrek süzme ünitelerinin iltihabı" },
   { root: "gonad/o", cleanRoot: "gonad", system: "genitourinary", meaningEn: "gonads, sex glands", meaningTr: "Üreme bezleri, yumurtalık ve testisler", example: "Gonadotropin", breakdown: "gonad/o (üreme bezi) + tropin = Üreme bezlerini çalıştıran hormonlar" },
-  { root: "gynec/o", cleanRoot: "gynec", system: "genitourinary", meaningEn: "female, woman", meaningTr: "Kadın, kadın hastalıkları", example: "Gynecology", breakdown: "gynec/o (kadın) + -logy = Kadın üreme sağlığı ve hastalıkları bilim dalı" },
+  { root: "gynaec/o", cleanRoot: "gynaec", system: "genitourinary", meaningEn: "female, woman", meaningTr: "Kadın, kadın hastalıkları", example: "Gynaecology", breakdown: "gynaec/o (kadın) + -logy = Kadın üreme sağlığı ve hastalıkları bilim dalı" },
   { root: "hyster/o", cleanRoot: "hyster", system: "genitourinary", meaningEn: "uterus, womb", meaningTr: "Rahim, döl yatağı (uterus)", example: "Hysterectomy", breakdown: "hyster/o (rahim) + -ectomy = Rahmin ameliyatla tamamen çıkarılması" },
   { root: "lact/o", cleanRoot: "lact", system: "genitourinary", meaningEn: "milk", meaningTr: "Süt, laktik asit", example: "Lactation", breakdown: "lact/o (süt) + -ation = Doğum sonrası memelerin süt salgılama süreci" },
   { root: "mamm/o", cleanRoot: "mamm", system: "genitourinary", meaningEn: "breast", meaningTr: "Meme dokusu", example: "Mammography", breakdown: "mamm/o (meme) + -graphy = Meme kanseri tarama röntgeni" },
   { root: "mast/o", cleanRoot: "mast", system: "genitourinary", meaningEn: "breast", meaningTr: "Meme dokusu", example: "Mastitis", breakdown: "mast/o (meme) + -itis = Emziren annelerde meme dokusu iltihabı" },
   { root: "metr/o", cleanRoot: "metr", system: "genitourinary", meaningEn: "uterus, womb", meaningTr: "Rahim, uterus duvarı", example: "Myometrium", breakdown: "my/o (kas) + metr/o (rahim) + -ium = Rahmin kalın kas duvarı tabakası" },
   { root: "nephr/o", cleanRoot: "nephr", system: "genitourinary", meaningEn: "kidney", meaningTr: "Böbrek", example: "Nephrologist", breakdown: "nephr/o (böbrek) + -logist = Böbrek hastalıkları uzman hekimi" },
-  { root: "oestr/o", cleanRoot: "oestr", system: "genitourinary", meaningEn: "estrogen", meaningTr: "Östrojen hormonu, dişi", example: "Estrogenic", breakdown: "oestr/o (östrojen) + -genic = Östrojen hormonu salgılanmasını uyarıcı" },
+  { root: "oestr/o", cleanRoot: "oestr", system: "genitourinary", meaningEn: "oestrus, oestrogen", meaningTr: "Östrus (kızgınlık dönemi), östrojen hormonu", example: "Oestrogen", breakdown: "oestr/o (kızgınlık dönemi) + -gen (üreten) = Kızgınlık dönemini (östrus) başlatan dişilik hormonu, östrojen" },
   { root: "oophor/o", cleanRoot: "oophor", system: "genitourinary", meaningEn: "ovary", meaningTr: "Yumurtalık (over)", example: "Oophoritis", breakdown: "oophor/o (yumurtalık) + -itis = Kadın yumurtalıklarının iltihabı" },
   { root: "orchid/o", cleanRoot: "orchid", system: "genitourinary", meaningEn: "testis", meaningTr: "Erbezi, testis", example: "Orchidopexy", breakdown: "orchid/o (testis) + -pexy = İnmemiş testisin torbaya indirilip dikilmesi" },
   { root: "ren/o", cleanRoot: "ren", system: "genitourinary", meaningEn: "kidney", meaningTr: "Böbrek", example: "Renal Failure", breakdown: "ren/o (böbrek) + -al = Böbrek yetmezliği, böbrekle ilgili" },
-  { root: "salping/o", cleanRoot: "salping", system: "genitourinary", meaningEn: "tube (fallopian)", meaningTr: "Tüp (rahim tüpleri/fallop tüpleri)", example: "Salpingectomy", breakdown: "salping/o (tüp) + -ectomy = Dış gebelikte tüpün ameliyatla alınması" },
+  { root: "salping/o", cleanRoot: "salping", system: "genitourinary", meaningEn: "tube (fallopian / eustachian)", meaningTr: "Tüp; fallop tüpü veya östaki borusu", example: "Salpingectomy / Salpingopharyngeal", breakdown: "salping/o (tüp) + -ectomy = Fallop tüpünün ameliyatla alınması / salping/o (östaki) + pharyng/o (yutak) + -eal = Östaki borusu ile yutak arası bölge" },
   { root: "ur/o", cleanRoot: "ur", system: "genitourinary", meaningEn: "urine, urinary tract", meaningTr: "İdrar, idrar yolları", example: "Urology", breakdown: "ur/o (idrar) + -logy = İdrar yolları ve erkek üreme sistemi tıp dalı" },
   { root: "ureter/o", cleanRoot: "ureter", system: "genitourinary", meaningEn: "ureter", meaningTr: "Böbreği mesaneye bağlayan idrar borusu (üreter)", example: "Ureterolith", breakdown: "ureter/o (üreter) + lith (taş) + -iasis = Üreter kanalında taş bulunması" },
   { root: "urethr/o", cleanRoot: "urethr", system: "genitourinary", meaningEn: "urethra", meaningTr: "İdrarı dışarı atan kanal (üretra)", example: "Urethritis", breakdown: "urethr/o (üretra) + -itis = İdrar dış kanalının iltihabı, yanma" },
@@ -1508,7 +1297,6 @@ export const ROOTS = [
   { root: "goni/o", cleanRoot: "goni", system: "special_senses", meaningEn: "angle", meaningTr: "Açı (göz ön odası açısı)", example: "Gonioscopy", breakdown: "goni/o (açı) + -scopy = Glokom teşhisi için göz drenaj açısının incelenmesi" },
   { root: "ir/o", cleanRoot: "ir", system: "special_senses", meaningEn: "iris (colored part of eye)", meaningTr: "İris (gözün renkli tabakası)", example: "Iritis", breakdown: "ir/o (iris) + -itis = İris tabakasının iltihaplanması" },
   { root: "irid/o", cleanRoot: "irid", system: "special_senses", meaningEn: "iris", meaningTr: "İris", example: "Iridectomy", breakdown: "irid/o (iris) + -ectomy = İris dokusunun bir kısmının çıkarılması" },
-  { root: "kerat/o", cleanRoot: "kerat", system: "special_senses", meaningEn: "cornea, horny tissue", meaningTr: "Kornea, saydam tabaka; sert doku", example: "Keratoplasty", breakdown: "kerat/o (kornea) + -plasty = Kornea nakli, kornea onarım ameliyatı" },
   { root: "labyrinth/o", cleanRoot: "labyrinth", system: "special_senses", meaningEn: "labyrinth (inner ear)", meaningTr: "Labirent, iç kulak labirenti", example: "Labyrinthitis", breakdown: "labyrinth/o (iç kulak) + -itis = İç kulak labirentlerinin iltihabı" },
   { root: "lacrim/o", cleanRoot: "lacrim", system: "special_senses", meaningEn: "tear", meaningTr: "Gözyaşı, gözyaşı salgısı/kanalı", example: "Lacrimation", breakdown: "lacrim/o (gözyaşı) + -ation = Gözyaşı salgılanması süreci" },
   { root: "mastoid/o", cleanRoot: "mastoid", system: "special_senses", meaningEn: "mastoid process", meaningTr: "Mastoid kemik çıkıntısı", example: "Mastoidectomy", breakdown: "mastoid/o (mastoid) + -ectomy = Kulak arkası mastoid kemik hücrelerinin çıkarılması" },
@@ -1520,7 +1308,6 @@ export const ROOTS = [
   { root: "phac/o", cleanRoot: "phac", system: "special_senses", meaningEn: "lens of eye", meaningTr: "Mercek, göz merceği (lens)", example: "Phacomalacia", breakdown: "phac/o (göz merceği) + -malacia = Göz merceğinin anormal yumuşaması" },
   { root: "pupill/o", cleanRoot: "pupill", system: "special_senses", meaningEn: "pupil", meaningTr: "Göz bebeği (pupilla)", example: "Pupillometry", breakdown: "pupill/o (göz bebeği) + -metry = Göz bebeği çapının ölçülmesi" },
   { root: "retin/o", cleanRoot: "retin", system: "special_senses", meaningEn: "retina", meaningTr: "Ağ tabaka (retina)", example: "Retinopathy", breakdown: "retin/o (retina) + -pathy = Retinada meydana gelen hastalık" },
-  { root: "salping/o", cleanRoot: "salping", system: "special_senses", meaningEn: "tube (eustachian / fallopian)", meaningTr: "Tüp, östaki borusu veya fallop tüpü", example: "Salpingopharyngeal", breakdown: "salping/o (östaki) + pharyng/o (yutak) + -eal = Östaki borusu ile yutak arası bölge" },
   { root: "scot/o", cleanRoot: "scot", system: "special_senses", meaningEn: "darkness", meaningTr: "Karanlık, görme alanı körlüğü", example: "Scotoma", breakdown: "scot/o (karanlık) + -oma = Görme alanında beliren ada şeklindeki kör nokta" },
   { root: "staped/o", cleanRoot: "staped", system: "special_senses", meaningEn: "stapes (stirrup bone)", meaningTr: "Üzengi kemiği (stapes)", example: "Stapedectomy", breakdown: "staped/o (üzengi kemiği) + -ectomy = İşitme kaybını önlemek için üzengi kemiğinin çıkarılması" },
   { root: "tympan/o", cleanRoot: "tympan", system: "special_senses", meaningEn: "tympanic membrane, middle ear", meaningTr: "Kulak zarı, orta kulak boşluğu", example: "Tympanoplasty", breakdown: "tympan/o (kulak zarı) + -plasty = Hasarlı kulak zarının cerrahi onarımı" },
@@ -1528,7 +1315,7 @@ export const ROOTS = [
 ];
 
 // =====================================================================
-// 3. SON EKLER (SUFFIXES - 125 Adet)
+// 3. SON EKLER (SUFFIXES - 137 Adet)
 // =====================================================================
 export const SUFFIXES = [
   // 1. Cerrahi Son Ekler (Surgical Suffixes)
@@ -1536,7 +1323,7 @@ export const SUFFIXES = [
     suffix: "-centesis",
     variants: ["-centesis"],
     meaningEn: "Surgical puncture to aspirate or remove fluid",
-    meaningTr: "Cerrahi delme, boşluktan iğneyle sıvı çekme (sentez)",
+    meaningTr: "Cerrahi delme, boşluktan iğneyle sıvı çekme (Türkçe terimlerde -sentez: parasentez)",
     type: "surgical",
     example: "Arthrocentesis",
     breakdown: "arthr/o (eklem) + -centesis (delip sıvı alma) = Eklem boşluğundan sıvı alınması"
@@ -1751,13 +1538,13 @@ export const SUFFIXES = [
     breakdown: "bronchi (bronş) + -ectasis = Bronş ağacının anormal ve kalıcı genişlemesi"
   },
   {
-    suffix: "-edema",
-    variants: ["-edema", "-ödem"],
+    suffix: "-oedema",
+    variants: ["-oedema"],
     meaningEn: "Swelling, excess fluid",
     meaningTr: "Ödem, dokularda sıvı birikmesine bağlı şişlik",
     type: "diagnostic",
-    example: "Lymphedema",
-    breakdown: "lymph (lenf) + -edema = Lenf kanallarındaki tıkanıklığa bağlı şişme"
+    example: "Lymphoedema",
+    breakdown: "lymph (lenf) + -oedema = Lenf kanallarındaki tıkanıklığa bağlı şişme"
   },
   {
     suffix: "-emesis",
@@ -1765,8 +1552,8 @@ export const SUFFIXES = [
     meaningEn: "Vomiting",
     meaningTr: "Kusma",
     type: "diagnostic",
-    example: "Hematemesis",
-    breakdown: "hemat/o (kan) + -emesis = Kanlı kusma"
+    example: "Haematemesis",
+    breakdown: "haemat/o (kan) + -emesis = Kanlı kusma"
   },
   {
     suffix: "-emia",
@@ -1851,7 +1638,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-itis",
-    variants: ["-itis", "-it"],
+    variants: ["-itis"],
     meaningEn: "Inflammation",
     meaningTr: "İltihap, yangı",
     type: "diagnostic",
@@ -1950,7 +1737,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-osis",
-    variants: ["-osis", "-oz"],
+    variants: ["-osis"],
     meaningEn: "Abnormal condition; increase (of blood cells)",
     meaningTr: "Anormal durum, olgusu, hastalık; hücre artışı",
     type: "diagnostic",
@@ -2008,7 +1795,7 @@ export const SUFFIXES = [
     meaningEn: "Attraction for, affinity",
     meaningTr: "Sevgi, eğilim, çekim, yatkınlık",
     type: "diagnostic",
-    example: "Hemophilia",
+    example: "Haemophilia",
     breakdown: "hemo (kan) + -philia = Kanın pıhtılaşamamasına yol açan kanama hastalığı"
   },
   {
@@ -2089,8 +1876,8 @@ export const SUFFIXES = [
     meaningEn: "Bursting forth, rapid and excessive flow",
     meaningTr: "Aniden fışkırma, aşırı akış, kanama",
     type: "diagnostic",
-    example: "Hemorrhage",
-    breakdown: "hem/o (kan) + -rrhage = Damardan dışarıya doğru kan akışı"
+    example: "Haemorrhage",
+    breakdown: "haem/o (kan) + -rrhage = Damardan dışarıya doğru kan akışı"
   },
   {
     suffix: "-rrhea",
@@ -2179,8 +1966,8 @@ export const SUFFIXES = [
     meaningEn: "Stopping, controlling, standing still",
     meaningTr: "Durdurma, duraklama, akışı kontrol altına alma; denge",
     type: "diagnostic",
-    example: "Hemostasis",
-    breakdown: "hem/o (kan) + -stasis = Kanamanın vücut tarafından durdurulması"
+    example: "Haemostasis",
+    breakdown: "haem/o (kan) + -stasis = Kanamanın vücut tarafından durdurulması"
   },
   {
     suffix: "-static",
@@ -2229,7 +2016,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-uria",
-    variants: ["-uria", "-üri"],
+    variants: ["-uria"],
     meaningEn: "Urine, urination condition",
     meaningTr: "İdrar, idrarla atılan, idrar durumu",
     type: "diagnostic",
@@ -2258,6 +2045,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ad",
+    slug: "ad-son-eki",
     variants: ["-ad", "-ad"],
     meaningEn: "Toward, in the direction of",
     meaningTr: "Yönünde, ...-e doğru (yön belirtir)",
@@ -2276,6 +2064,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-an",
+    slug: "an-son-eki",
     variants: ["-an"],
     meaningEn: "Pertaining to, relating to",
     meaningTr: "İle ilgili, -e ait",
@@ -2294,7 +2083,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ary",
-    variants: ["-ary", "-er"],
+    variants: ["-ary"],
     meaningEn: "Pertaining to, relating to",
     meaningTr: "İle ilgili, -e ait",
     type: "adjective",
@@ -2307,7 +2096,7 @@ export const SUFFIXES = [
     meaningEn: "Pertaining to, relating to",
     meaningTr: "İle ilgili, -e ait",
     type: "adjective",
-    example: "Esophageal",
+    example: "Oesophageal",
     breakdown: "esophag (yemek borusu) + -eal = Yemek borusuna ait"
   },
   {
@@ -2330,7 +2119,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ic / -icus",
-    variants: ["-ic", "-icus", "-ica", "-icum", "-ik"],
+    variants: ["-ic", "-icus", "-ica", "-icum"],
     meaningEn: "Pertaining to, relating to",
     meaningTr: "İle ilgili, -e ait",
     type: "adjective",
@@ -2339,7 +2128,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ical",
-    variants: ["-ical", "-ik"],
+    variants: ["-ical"],
     meaningEn: "Pertaining to (combination of -ic and -al)",
     meaningTr: "İle ilgili, -e ait, bilimsel sıfatlaştırıcı",
     type: "adjective",
@@ -2348,6 +2137,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ile",
+    slug: "ile-son-eki",
     variants: ["-ile", "-il"],
     meaningEn: "Pertaining to, relating to",
     meaningTr: "İle ilgili, -e ait, yatkın",
@@ -2402,7 +2192,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ous",
-    variants: ["-ous", "-öz"],
+    variants: ["-ous"],
     meaningEn: "Pertaining to, composed of, producing",
     meaningTr: "İle ilgili, ...-den oluşan, barındıran",
     type: "adjective",
@@ -2431,7 +2221,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-arche",
-    variants: ["-arche", "-arş"],
+    variants: ["-arche"],
     meaningEn: "Beginning",
     meaningTr: "Başlangıç, ilk ortaya çıkış",
     type: "noun",
@@ -2449,6 +2239,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-blast",
+    slug: "blast-son-eki",
     variants: ["-blast", "-blast"],
     meaningEn: "Embryonic or immature cell",
     meaningTr: "Öncü hücre, olgunlaşmamış genç hücre",
@@ -2516,7 +2307,7 @@ export const SUFFIXES = [
     meaningEn: "One who suffers from, person affected",
     meaningTr: "Hastalığa yakalanmış kişi, muzdarip kimse",
     type: "noun",
-    example: "Hemophiliac",
+    example: "Haemophiliac",
     breakdown: "hemo + phil + -iac = Hemofili kan hastalığı olan birey"
   },
   {
@@ -2525,21 +2316,21 @@ export const SUFFIXES = [
     meaningEn: "Practitioner, specialist",
     meaningTr: "Uygulayıcı, pratisyen, tıp uzmanı",
     type: "noun",
-    example: "Pediatrician",
-    breakdown: "ped/o (çocuk) + -iatrician = Çocuk sağlığı ve hastalıkları uzmanı"
+    example: "Paediatrician",
+    breakdown: "paed/o (çocuk) + -iatrician = Çocuk sağlığı ve hastalıkları uzmanı"
   },
   {
     suffix: "-iatrics",
-    variants: ["-iatrics", "-iyatri"],
+    variants: ["-iatrics"],
     meaningEn: "Medical specialty, branch of medicine",
     meaningTr: "Uzmanlık alanı, tıp dalı, tedavi bilimi",
     type: "noun",
-    example: "Pediatrics",
-    breakdown: "ped/o (çocuk) + -iatrics = Çocuk hastalıkları tıp dalı"
+    example: "Paediatrics",
+    breakdown: "paed/o (çocuk) + -iatrics = Çocuk hastalıkları tıp dalı"
   },
   {
     suffix: "-iatry",
-    variants: ["-iatry", "-iyatri"],
+    variants: ["-iatry"],
     meaningEn: "Medicine, medical treatment",
     meaningTr: "Tıp dalı, tıbbi tedavi mesleği",
     type: "noun",
@@ -2557,7 +2348,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-icle",
-    variants: ["-icle", "-ikül"],
+    variants: ["-icle"],
     meaningEn: "Small, minute (diminutive)",
     meaningTr: "Küçük, -cik, -cuk (küçültme eki)",
     type: "noun",
@@ -2602,7 +2393,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ite / -ity",
-    variants: ["-ite", "-ity", "-ite"],
+    variants: ["-ite", "-ity"],
     meaningEn: "Condition, state",
     meaningTr: "Durum, nitelik",
     type: "noun",
@@ -2624,8 +2415,8 @@ export const SUFFIXES = [
     meaningEn: "Study or science of",
     meaningTr: "... bilim dalı, inceleme alanı",
     type: "noun",
-    example: "Gynecology",
-    breakdown: "gynec/o (kadın) + -logy = Kadın hastalıklarını inceleyen tıp bilimi"
+    example: "Gynaecology",
+    breakdown: "gynaec/o (kadın) + -logy = Kadın hastalıklarını inceleyen tıp bilimi"
   },
   {
     suffix: "-lysin",
@@ -2633,8 +2424,8 @@ export const SUFFIXES = [
     meaningEn: "Substance that destroys or dissolves",
     meaningTr: "Eritici madde, dokuyu yıkan ajan",
     type: "noun",
-    example: "Hemolysin",
-    breakdown: "hem/o (kan) + -lysin = Alyuvarları parçalayıp eriten madde"
+    example: "Haemolysin",
+    breakdown: "haem/o (kan) + -lysin = Alyuvarları parçalayıp eriten madde"
   },
   {
     suffix: "-ole",
@@ -2674,7 +2465,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ose",
-    variants: ["-ose", "-oz"],
+    variants: ["-ose"],
     meaningEn: "Sugar",
     meaningTr: "Karbonhidrat, şeker türü",
     type: "noun",
@@ -2683,6 +2474,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-para",
+    slug: "para-son-eki",
     variants: ["-para"],
     meaningEn: "To bear (offspring)",
     meaningTr: "Çocuk doğurma, doğum yapmış olma durumu",
@@ -2737,7 +2529,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ula / -ulum / -ulus",
-    variants: ["-ula", "-ulum", "-ulus", "-ül"],
+    variants: ["-ula", "-ulum", "-ulus"],
     meaningEn: "Small, minute (diminutive)",
     meaningTr: "Küçük, -cik, -cuk",
     type: "noun",
@@ -2746,7 +2538,7 @@ export const SUFFIXES = [
   },
   {
     suffix: "-ule",
-    variants: ["-ule", "-ül"],
+    variants: ["-ule"],
     meaningEn: "Small, minute (diminutive)",
     meaningTr: "Küçük, -cik, -cuk",
     type: "noun",
@@ -2812,5 +2604,27 @@ SUFFIXES.forEach((s) => {
     SUFFIX_LOOKUP[clean] = meta;
   });
 });
+
+// =====================================================================
+// 5. ADRES (SLUG) YARDIMCILARI
+// =====================================================================
+
+// Bir morfemin sayfa adresi: kayıtta "slug" alanı varsa o, yoksa ilk biçimden türetilir.
+export function getMorphemeSlug(entry, raw) {
+  if (entry && entry.slug) return entry.slug;
+  return String(raw || '').split(/[/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
+}
+
+// Silinen veya yazımı değişen morfemlerin eski adresleri → yeni adres
+export const MORPHEME_SLUG_ALIASES = {
+  // Türkçe yazımlı kopyalar
+  'süper': 'super', 'löko': 'leuk', 'eritr': 'erythr', 'glok': 'glauc', 'klor': 'chlor',
+  'ksanth': 'xanth', 'siro': 'cirrh', 'siyan': 'cyan', 'oksi': 'ox', 'vazo': 'vas', 'dez': 'dis',
+  // Birleştirilen kayıtlar
+  'vas(o)': 'vas', 'ne': 'neo', 'aut': 'auto',
+  // Uluslararası (İngiliz) yazıma geçenler
+  'esophag': 'oesophag', 'hem': 'haem', 'hemangi': 'haemangi', 'hemat': 'haemat',
+  'gynec': 'gynaec', 'edema': 'oedema',
+};
 
 export const TOTAL_MORPHEMES = PREFIXES.length + ROOTS.length + SUFFIXES.length;

@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useLanguage } from '@/context/LanguageContext';
-import { PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
+import { PREFIXES, ROOTS, SUFFIXES, getMorphemeSlug } from '@/data/morphemesData';
 import { auth, db } from '@/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
 import {
@@ -206,6 +206,7 @@ export const MorphemeExplorer = () => {
         id: `p_${idx}`,
         globalIndex: list.length,
         type: 'prefix',
+        slug: getMorphemeSlug(p, raw),
         displayTerm: p.prefix,
         variants: p.variants || raw.split(/[/;]/).map(v => v.trim()),
         meaningTr: p.meaningTr,
@@ -223,6 +224,7 @@ export const MorphemeExplorer = () => {
         id: `r_${idx}`,
         globalIndex: list.length,
         type: 'root',
+        slug: getMorphemeSlug(r, raw),
         displayTerm: r.root,
         cleanRoot: r.cleanRoot,
         variants: [r.cleanRoot, raw.replace('/', '')].filter(Boolean),
@@ -241,6 +243,7 @@ export const MorphemeExplorer = () => {
         id: `s_${idx}`,
         globalIndex: list.length,
         type: 'suffix',
+        slug: getMorphemeSlug(s, raw),
         displayTerm: s.suffix,
         variants: s.variants || raw.split(/[/;]/).map(v => v.trim()),
         meaningTr: s.meaningTr,
@@ -569,7 +572,7 @@ export const MorphemeExplorer = () => {
         {paginatedMorphemes.length > 0 ? (
           <section aria-label={isTr ? 'Morfem Kartları' : 'Morpheme Cards'} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {paginatedMorphemes.map((item) => {
-              const slug = (item.displayTerm || '').split(/[\/;]/)[0].replace(/[-_]/g, '').trim().toLowerCase();
+              const slug = item.slug;
               const locked = !isPro && !isMorphemeUnlocked(item.globalIndex, isPro, userLoggedIn);
               const isLearned = !!morphemeProgress[slug]?.learned;
 
