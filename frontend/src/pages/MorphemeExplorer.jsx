@@ -205,6 +205,7 @@ export const MorphemeExplorer = () => {
       list.push({
         id: `p_${idx}`,
         globalIndex: list.length,
+        typeIndex: idx,
         type: 'prefix',
         slug: getMorphemeSlug(p, raw),
         displayTerm: p.prefix,
@@ -223,6 +224,7 @@ export const MorphemeExplorer = () => {
       list.push({
         id: `r_${idx}`,
         globalIndex: list.length,
+        typeIndex: idx,
         type: 'root',
         slug: getMorphemeSlug(r, raw),
         displayTerm: r.root,
@@ -242,6 +244,7 @@ export const MorphemeExplorer = () => {
       list.push({
         id: `s_${idx}`,
         globalIndex: list.length,
+        typeIndex: idx,
         type: 'suffix',
         slug: getMorphemeSlug(s, raw),
         displayTerm: s.suffix,
@@ -481,14 +484,30 @@ export const MorphemeExplorer = () => {
             </button>
           </div>
 
+          <div className="pt-1">
+            <Link
+              to={`/flashcards/morphemes?type=${activeTab === 'all' ? 'prefix' : activeTab}`}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#0f1b33] hover:bg-[#1b2d52] text-white font-semibold text-sm shadow-sm transition-colors"
+            >
+              <Layers className="w-4 h-4" aria-hidden="true" />
+              {isTr
+                ? `Kartlarla çalış${activeTab === 'prefix' ? ': Ön Ekler' : activeTab === 'root' ? ': Kökler' : activeTab === 'suffix' ? ': Son Ekler' : ''}`
+                : `Study with flashcards${activeTab === 'prefix' ? ': Prefixes' : activeTab === 'root' ? ': Roots' : activeTab === 'suffix' ? ': Suffixes' : ''}`}
+            </Link>
+          </div>
+
           {!isPro && (
             <div className="max-w-2xl mx-auto p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200 shadow-sm">
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>
                   {isTr
-                    ? `Misafir Modu: İlk ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`
-                    : `Guest Mode: First ${MAX_GUEST_MORPHEMES} morphemes unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`}
+                    ? (userLoggedIn
+                      ? `Ücretsiz hesap: ön ek, kök ve son eklerden toplam ${MAX_FREE_USER_MORPHEMES} morfem açık. Pro ile 540+ morfemin tamamı açılır.`
+                      : `Misafir Modu: Ön ek, kök ve son eklerden 8'er tane, toplam ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`)
+                    : (userLoggedIn
+                      ? `Free account: ${MAX_FREE_USER_MORPHEMES} morphemes unlocked across prefixes, roots and suffixes. Upgrade to Pro for all 540+.`
+                      : `Guest Mode: 8 each of prefixes, roots and suffixes (${MAX_GUEST_MORPHEMES} in total) unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`)}
                 </span>
               </div>
               <Link to="/pricing" className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline">
@@ -573,7 +592,7 @@ export const MorphemeExplorer = () => {
           <section aria-label={isTr ? 'Morfem Kartları' : 'Morpheme Cards'} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {paginatedMorphemes.map((item) => {
               const slug = item.slug;
-              const locked = !isPro && !isMorphemeUnlocked(item.globalIndex, isPro, userLoggedIn);
+              const locked = !isPro && !isMorphemeUnlocked(item.type, item.typeIndex, isPro, userLoggedIn);
               const isLearned = !!morphemeProgress[slug]?.learned;
 
               const handleCardClick = (e) => {
@@ -581,8 +600,12 @@ export const MorphemeExplorer = () => {
                   e.preventDefault();
                   toast.info(
                     isTr
-                      ? `İlk ${MAX_GUEST_MORPHEMES} morfem misafirlere açıktır. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`
-                      : `The first ${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`
+                      ? (userLoggedIn
+                        ? `Bu morfem Pro'da açılır. Ücretsiz hesapta ${MAX_FREE_USER_MORPHEMES} morfem açık, Pro ile 540+ morfemin tamamı açılır.`
+                        : `Misafirlere ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`)
+                      : (userLoggedIn
+                        ? `This morpheme unlocks with Pro. ${MAX_FREE_USER_MORPHEMES} morphemes are open on a free account; Pro unlocks all 540+.`
+                        : `${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`)
                   );
                   navigate('/pricing');
                 }

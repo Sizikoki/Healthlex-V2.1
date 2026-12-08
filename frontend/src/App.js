@@ -10,6 +10,7 @@ import { Login, Register } from '@/pages/Auth';
 import { Study } from '@/pages/Study';
 import { Games } from '@/pages/Games';
 import { Flashcards } from '@/pages/Flashcards';
+import { MorphemeFlashcards } from '@/pages/MorphemeFlashcards';
 import { MatchGame } from '@/pages/MatchGame';
 import { Quiz } from '@/pages/Quiz';
 import { MorphemeGame } from '@/pages/MorphemeGame';
@@ -157,6 +158,7 @@ const AppLayout = () => {
         <Route path="/terms/:slug" element={<TermDetail />} />
         <Route path="/games" element={<Games />} />
         <Route path="/flashcards" element={<Flashcards />} />
+        <Route path="/flashcards/morphemes" element={<MorphemeFlashcards />} />
         <Route path="/match" element={<MatchGame />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/morpheme" element={<MorphemeGame />} />

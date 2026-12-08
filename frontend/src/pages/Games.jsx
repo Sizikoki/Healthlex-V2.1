@@ -19,7 +19,8 @@ import {
 } from '@/utils/morphemeAdapter';
 import MorphemeGameFable from '@/components/games/MorphemeGameFable';
 import QuizGameFable from '@/components/games/QuizGameFable';
-import { checkIsPro, checkHasPaidPlan, getPreviewRole } from '@/utils/planAccess';
+import { checkIsPro, checkHasPaidPlan, getPreviewRole, isMorphemeUnlocked } from '@/utils/planAccess';
+import { MORPHEME_DECKS, getMorphemeDeck } from '@/pages/MorphemeFlashcards';
 import { getGameTrialState, consumeGameTrial, getTrialRemainingText } from '@/utils/gameTrials';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { getVisibleVizeQuizzes } from '@/utils/vizeAccess';
@@ -331,6 +332,15 @@ export const Games = () => {
     }
   ];
 
+  const morphemeDeckSummaries = useMemo(() => {
+    const borders = { prefix: 'border-blue-500/30', root: 'border-violet-500/30', suffix: 'border-emerald-500/30' };
+    return MORPHEME_DECKS.map((d) => {
+      const deck = getMorphemeDeck(d.type);
+      const open = deck.filter((m) => isMorphemeUnlocked(m.type, m.typeIndex, isPro, userIsLoggedIn)).length;
+      return { ...d, border: borders[d.type], open, total: deck.length };
+    });
+  }, [isPro, userIsLoggedIn]);
+
   const getCategoryParam = () => {
     return selectedCategory === 'all' ? '' : `?category=${selectedCategory}`;
   };
@@ -619,6 +629,46 @@ export const Games = () => {
                 );
               })}
             </div>
+
+            {/* Morfem Kartları: Ön Ek / Kök / Son Ek desteleri */}
+            <section aria-labelledby="morfem-kartlari-baslik" className="mb-12 max-w-4xl mx-auto">
+              <div className="text-center mb-5">
+                <h2 id="morfem-kartlari-baslik" className="text-2xl sm:text-3xl font-bold mb-2">
+                  {isTr ? 'Morfem Kartları' : 'Morpheme Cards'}
+                </h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  {isTr
+                    ? 'Ön ekleri, kökleri ve son ekleri kartlarla çalış: önde morfem, arkada anlamı ve örnek terim.'
+                    : 'Study prefixes, roots and suffixes with flashcards: the morpheme on the front, its meaning and an example term on the back.'}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {morphemeDeckSummaries.map((d) => (
+                  <Link
+                    key={d.type}
+                    to={`/flashcards/morphemes?type=${d.type}`}
+                    onClick={(e) => {
+                      if (!userIsLoggedIn && !getFlashcardGuestDailyInfo().canPlay) {
+                        e.preventDefault();
+                        setModalMode('flashcards');
+                        setIsLimitModalOpen(true);
+                      }
+                    }}
+                    className={`group flex items-center justify-between gap-3 rounded-2xl border bg-card px-5 py-4 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all ${d.border}`}
+                  >
+                    <div className="text-left">
+                      <div className={`font-extrabold text-lg ${d.accent}`}>{isTr ? d.tr : d.en}</div>
+                      <div className="text-xs text-muted-foreground mt-0.5">
+                        {d.open === d.total
+                          ? (isTr ? `${d.total} kart` : `${d.total} cards`)
+                          : (isTr ? `${d.open}/${d.total} kart açık` : `${d.open}/${d.total} cards open`)}
+                      </div>
+                    </div>
+                    <ArrowRight className={`w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform ${d.accent}`} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </section>
 
           </>
         )}

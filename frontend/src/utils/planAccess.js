@@ -88,15 +88,26 @@ export const checkIsPro = (userData) => {
 };
 
 /**
- * Morfemin kullanıcı için açık olup olmadığını kontrol eder:
- * - Pro/Ömür Boyu: tüm morfemler (TOTAL_MORPHEMES) açık
- * - Kayıtlı ücretsiz kullanıcı (isLoggedIn true): ilk 50 morfem açık
- * - Misafir (giriş yapmamış): ilk 24 morfem açık
+ * Ücretsiz/misafir morfem kotası, gruplara (Ön Ek / Kök / Son Ek) eşit dağıtılır.
+ * Toplamlar MAX_GUEST_MORPHEMES (24) ve MAX_FREE_USER_MORPHEMES (50) ile aynıdır.
  */
-export const isMorphemeUnlocked = (index, isPro, isLoggedIn = false) => {
+export const MORPHEME_TYPE_QUOTAS = {
+  guest: { prefix: 8, root: 8, suffix: 8 },
+  free: { prefix: 17, root: 17, suffix: 16 },
+};
+
+/**
+ * Morfemin kullanıcı için açık olup olmadığını kontrol eder.
+ * type: 'prefix' | 'root' | 'suffix'; typeIndex: morfemin kendi grubundaki sırası (0'dan başlar)
+ * - Pro/Ömür Boyu: tüm morfemler açık
+ * - Kayıtlı ücretsiz kullanıcı: her gruptan ilk 17 / 17 / 16 (toplam 50)
+ * - Misafir: her gruptan ilk 8 (toplam 24)
+ * Morfem listesi (/morphemes) ve morfem kartları (/flashcards/morphemes) aynı kuralı kullanır.
+ */
+export const isMorphemeUnlocked = (type, typeIndex, isPro, isLoggedIn = false) => {
   if (isPro) return true;
-  if (isLoggedIn) return index < MAX_FREE_USER_MORPHEMES;
-  return index < MAX_GUEST_MORPHEMES;
+  const quota = (isLoggedIn ? MORPHEME_TYPE_QUOTAS.free : MORPHEME_TYPE_QUOTAS.guest)[type] || 0;
+  return typeIndex < quota;
 };
 
 /**
