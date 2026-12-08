@@ -113,16 +113,16 @@ const FREE_DASHBOARD_CATEGORIES = [
 ];
 
 const FREE_DASHBOARD_MORPHEMES = [
-  // Açık MAX_FREE_USER_MORPHEMES morfem havuzundan seçilen 5 açık morfem (Ön Ekler)
-  { name: 'bi-', slug: 'bi', meaningTr: 'iki, çift', meaningEn: 'two, double', unblurred: true },
-  { name: 'hemi-', slug: 'hemi', meaningTr: 'yarı, yarım', meaningEn: 'half, one-sided', unblurred: true },
-  { name: 'mono-', slug: 'mono', meaningTr: 'tek, bir', meaningEn: 'single, one', unblurred: true },
-  { name: 'multi-', slug: 'multi', meaningTr: 'çok, birden fazla', meaningEn: 'many, multiple', unblurred: true },
-  { name: 'poly-', slug: 'poly', meaningTr: 'çok, aşırı miktarda', meaningEn: 'many, excessive', unblurred: true },
-  // Geriye kalan kilitli morfem havuzundan seçilen 3 kilitli morfem (Kökler & Son Ekler)
-  { name: 'oste/o-', slug: 'osteo', meaningTr: 'kemik', meaningEn: 'bone', unblurred: false },
-  { name: 'cardi/o-', slug: 'cardio', meaningTr: 'kalp', meaningEn: 'heart', unblurred: false },
-  { name: '-itis', slug: 'itis', meaningTr: 'iltihap, yangı', meaningEn: 'inflammation', unblurred: false }
+  // Ücretsiz hesapta açık olanlardan 5 örnek (planAccess.js > FREE_MORPHEME_ORDER)
+  { name: 'cardi/o', slug: 'cardi', meaningTr: 'kalp', meaningEn: 'heart', unblurred: true },
+  { name: 'oste/o', slug: 'oste', meaningTr: 'kemik', meaningEn: 'bone', unblurred: true },
+  { name: '-itis', slug: 'itis', meaningTr: 'iltihap, yangı', meaningEn: 'inflammation', unblurred: true },
+  { name: 'peri-', slug: 'peri', meaningTr: 'çevresinde, etrafında', meaningEn: 'around, surrounding', unblurred: true },
+  { name: 'hypo-', slug: 'hypo', meaningTr: 'altında, eksik', meaningEn: 'below, deficient', unblurred: true },
+  // Ücretsiz listede olmayan, Pro ile açılan 3 örnek
+  { name: 'retro-', slug: 'retro', meaningTr: 'geri, arkasında', meaningEn: 'backward, behind', unblurred: false },
+  { name: 'pulmon/o', slug: 'pulmon', meaningTr: 'akciğer', meaningEn: 'lung', unblurred: false },
+  { name: '-malacia', slug: 'malacia', meaningTr: 'yumuşama', meaningEn: 'softening', unblurred: false }
 ];
 
 const FREE_DASHBOARD_GAMES = [

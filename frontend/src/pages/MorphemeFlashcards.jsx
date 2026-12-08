@@ -158,7 +158,7 @@ export const MorphemeFlashcards = () => {
 
   const fullDeck = useMemo(() => getMorphemeDeck(deckType), [deckType]);
   const openDeck = useMemo(
-    () => fullDeck.filter((m) => isMorphemeUnlocked(m.type, m.typeIndex, isPro, isUserLoggedIn)),
+    () => fullDeck.filter((m) => isMorphemeUnlocked(m.type, m.slug, isPro, isUserLoggedIn)),
     [fullDeck, isPro, isUserLoggedIn]
   );
   const lockedCount = fullDeck.length - openDeck.length;

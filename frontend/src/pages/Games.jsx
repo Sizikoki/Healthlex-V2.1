@@ -336,7 +336,7 @@ export const Games = () => {
     const borders = { prefix: 'border-blue-500/30', root: 'border-violet-500/30', suffix: 'border-emerald-500/30' };
     return MORPHEME_DECKS.map((d) => {
       const deck = getMorphemeDeck(d.type);
-      const open = deck.filter((m) => isMorphemeUnlocked(m.type, m.typeIndex, isPro, userIsLoggedIn)).length;
+      const open = deck.filter((m) => isMorphemeUnlocked(m.type, m.slug, isPro, userIsLoggedIn)).length;
       return { ...d, border: borders[d.type], open, total: deck.length };
     });
   }, [isPro, userIsLoggedIn]);

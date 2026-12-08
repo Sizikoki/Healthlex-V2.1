@@ -88,7 +88,7 @@ export const checkIsPro = (userData) => {
 };
 
 /**
- * Ücretsiz/misafir morfem kotası, gruplara (Ön Ek / Kök / Son Ek) eşit dağıtılır.
+ * Ücretsiz/misafir morfem kotası, gruplara (Ön Ek / Kök / Son Ek) dağıtılır.
  * Toplamlar MAX_GUEST_MORPHEMES (24) ve MAX_FREE_USER_MORPHEMES (50) ile aynıdır.
  */
 export const MORPHEME_TYPE_QUOTAS = {
@@ -97,17 +97,38 @@ export const MORPHEME_TYPE_QUOTAS = {
 };
 
 /**
+ * Ücretsiz açılan morfemler (slug), en sık kullanılandan başlayarak sıralı.
+ * Misafire her listenin ilk 8'i, ücretsiz hesaba ilk 17 / 17 / 16'sı açılır.
+ * Kaynak: rehber, vize soruları ve videolarda en çok geçenler + temel terminoloji çekirdeği (8 Aralık 2026).
+ */
+export const FREE_MORPHEME_ORDER = {
+  prefix: [
+    'endo', 'peri', 'epi', 'hypo', 'hyper', 'sub', 'tachy', 'brady',
+    'a', 'an', 'micro', 'macro', 'inter', 'intra', 'poly', 'bi', 'hemi',
+  ],
+  root: [
+    'cardi', 'gastr', 'oste', 'arthr', 'neur', 'hepat', 'nephr', 'my',
+    'enter', 'dermat', 'cyt', 'haem', 'angi', 'pneumon', 'encephal', 'chondr', 'rhin',
+  ],
+  suffix: [
+    'itis', 'logy', 'algia', 'pathy', 'megaly', 'ectomy', 'scopy', 'oma',
+    'tomy', 'plasty', 'gram', 'graphy', 'osis', 'emia', 'scope', 'logist',
+  ],
+};
+
+/**
  * Morfemin kullanıcı için açık olup olmadığını kontrol eder.
- * type: 'prefix' | 'root' | 'suffix'; typeIndex: morfemin kendi grubundaki sırası (0'dan başlar)
+ * type: 'prefix' | 'root' | 'suffix'; slug: morfemin adresi (getMorphemeSlug)
  * - Pro/Ömür Boyu: tüm morfemler açık
- * - Kayıtlı ücretsiz kullanıcı: her gruptan ilk 17 / 17 / 16 (toplam 50)
- * - Misafir: her gruptan ilk 8 (toplam 24)
+ * - Kayıtlı ücretsiz kullanıcı: FREE_MORPHEME_ORDER listelerinin ilk 17 / 17 / 16'sı (toplam 50)
+ * - Misafir: her listenin ilk 8'i (toplam 24)
  * Morfem listesi (/morphemes) ve morfem kartları (/flashcards/morphemes) aynı kuralı kullanır.
  */
-export const isMorphemeUnlocked = (type, typeIndex, isPro, isLoggedIn = false) => {
+export const isMorphemeUnlocked = (type, slug, isPro, isLoggedIn = false) => {
   if (isPro) return true;
   const quota = (isLoggedIn ? MORPHEME_TYPE_QUOTAS.free : MORPHEME_TYPE_QUOTAS.guest)[type] || 0;
-  return typeIndex < quota;
+  const rank = (FREE_MORPHEME_ORDER[type] || []).indexOf(slug);
+  return rank >= 0 && rank < quota;
 };
 
 /**

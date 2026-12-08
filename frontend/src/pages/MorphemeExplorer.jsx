@@ -321,7 +321,7 @@ export const MorphemeExplorer = () => {
 
   // Tip ve Kategori Filtreleme
   const filteredMorphemes = useMemo(() => {
-    return searchedMorphemes.filter((item) => {
+    const filtered = searchedMorphemes.filter((item) => {
       // 1. Tip filtresi
       if (activeTab !== 'all' && item.type !== activeTab) {
         return false;
@@ -334,7 +334,17 @@ export const MorphemeExplorer = () => {
 
       return true;
     });
-  }, [searchedMorphemes, activeTab, selectedCategory]);
+
+    // Pro olmayan kullanıcıda (arama yokken) açık morfemler listenin başında gelir;
+    // açıklar ve kilitliler kendi içinde mevcut sırasını korur.
+    if (isPro || searchQuery.trim()) return filtered;
+    const open = [];
+    const locked = [];
+    filtered.forEach((item) => {
+      (isMorphemeUnlocked(item.type, item.slug, isPro, userLoggedIn) ? open : locked).push(item);
+    });
+    return [...open, ...locked];
+  }, [searchedMorphemes, activeTab, selectedCategory, isPro, userLoggedIn, searchQuery]);
 
   // Sayfalama (Pagination)
   const totalPages = Math.ceil(filteredMorphemes.length / itemsPerPage) || 1;
@@ -592,7 +602,7 @@ export const MorphemeExplorer = () => {
           <section aria-label={isTr ? 'Morfem Kartları' : 'Morpheme Cards'} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {paginatedMorphemes.map((item) => {
               const slug = item.slug;
-              const locked = !isPro && !isMorphemeUnlocked(item.type, item.typeIndex, isPro, userLoggedIn);
+              const locked = !isPro && !isMorphemeUnlocked(item.type, item.slug, isPro, userLoggedIn);
               const isLearned = !!morphemeProgress[slug]?.learned;
 
               const handleCardClick = (e) => {
