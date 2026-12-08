@@ -598,15 +598,15 @@ export const Profile = () => {
                           : 'Unlimited lifetime access to all medical terminology morphemes, game modes, and all future updates.')
                       : isTrialActive
                       ? (isTr
-                          ? '3 günlük ücretsiz deneme sürecindesin. 16 kategorinin tamamı, 550+ morfem ve 4 oyun moduna sınırsız erişebilirsin.'
-                          : 'You are on a 3-day free trial. Full access to all 16 categories, 550+ morphemes, and 4 game modes.')
+                          ? '3 günlük ücretsiz deneme sürecindesin. 16 kategorinin tamamı, 540+ morfem ve 4 oyun moduna sınırsız erişebilirsin.'
+                          : 'You are on a 3-day free trial. Full access to all 16 categories, 540+ morphemes, and 4 game modes.')
                       : isProPlan
                       ? (isTr
                           ? 'Tüm tıbbi terminoloji morfemlerine, oyun modlarına ve detaylı analizlere sınırsız erişim.'
                           : 'Unlimited access to all medical terminology morphemes, game modes, and in-depth analyses.')
                       : (isTr
-                          ? 'Ücretsiz hesaptasın: Flashcard sınırsız, Eşleştirme, Quiz ve Morfem Yapıcı’da haftada 5’er hak (Pazartesi yenilenir). 550+ morfemin tamamı ve sınırsız oyun için Pro’ya geç.'
-                          : 'You’re on a free account: unlimited Flashcards, plus 5 plays/week in Matching, Quiz, and Morpheme Builder (resets Monday). Upgrade to Pro for all 550+ morphemes and unlimited games.')}
+                          ? 'Ücretsiz hesaptasın: Flashcard sınırsız, Eşleştirme, Quiz ve Morfem Yapıcı’da haftada 5’er hak (Pazartesi yenilenir). 540+ morfemin tamamı ve sınırsız oyun için Pro’ya geç.'
+                          : 'You’re on a free account: unlimited Flashcards, plus 5 plays/week in Matching, Quiz, and Morpheme Builder (resets Monday). Upgrade to Pro for all 540+ morphemes and unlimited games.')}
                   </p>
                   {trialState.isActive && (
                     <div className="mt-3 text-xs font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg inline-flex items-center gap-2">

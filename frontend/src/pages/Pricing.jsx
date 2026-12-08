@@ -54,7 +54,7 @@ const TRANSLATIONS = {
         noteMo: 'Sadece yıllık · ₺167/ay',
         cta: '3 Gün Ücretsiz Dene',
         feats: [
-          ['✓', '16 kategori · 550+ morfem'],
+          ['✓', '16 kategori · 540+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
           ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
@@ -70,7 +70,7 @@ const TRANSLATIONS = {
         note: 'Tek ödeme · Deneme süresi yoktur (Doğrudan satın alma)',
         cta: 'Ömür Boyu Satın Al',
         feats: [
-          ['✓', '16 kategori · 550+ morfem'],
+          ['✓', '16 kategori · 540+ morfem'],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
           ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
@@ -81,7 +81,7 @@ const TRANSLATIONS = {
     ],
     rows: [
       ['Çalışma / Sözlük terimleri', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)'],
-      ['Morfem kütüphanesi', '50', '550+ (Tümü)', '550+ (Tümü)'],
+      ['Morfem kütüphanesi', '50', '540+ (Tümü)', '540+ (Tümü)'],
       ['Flashcard · Eşleştirme', 'Flashcard sınırsız · Eşleştirme haftada 5', 'Sınırsız', 'Sınırsız'],
       ['Quiz · Morfem Yapıcı', "Haftada 5'er hak", '✓', '✓'],
       ['İlerleme takibi', 'Açık', 'Açık', 'Açık'],
@@ -133,7 +133,7 @@ const TRANSLATIONS = {
         noteMo: 'Yearly only · ₺167/mo',
         cta: 'Start 3-Day Free Trial',
         feats: [
-          ['✓', '16 categories · 550+ morphemes'],
+          ['✓', '16 categories · 540+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
           ['✓', 'Favorites + spaced repetition on every term'],
@@ -149,7 +149,7 @@ const TRANSLATIONS = {
         note: 'One payment · No trial period (Direct purchase)',
         cta: 'Buy Lifetime Plan',
         feats: [
-          ['✓', '16 categories · 550+ morphemes'],
+          ['✓', '16 categories · 540+ morphemes'],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
           ['✓', 'Favorites + spaced repetition on every term'],
@@ -160,7 +160,7 @@ const TRANSLATIONS = {
     ],
     rows: [
       ['Study / Glossary terms', '16 Categories (all open)', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked'],
-      ['Morpheme library', '50', '550+ (All)', '550+ (All)'],
+      ['Morpheme library', '50', '540+ (All)', '540+ (All)'],
       ['Flashcard · Matching', 'Unlimited Flashcards · Match 5/week', 'Unlimited', 'Unlimited'],
       ['Quiz · Morpheme Builder', '5 plays/week each', '✓', '✓'],
       ['Progress tracking', 'On', 'Unlocked', 'Unlocked'],

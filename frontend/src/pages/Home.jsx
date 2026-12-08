@@ -204,7 +204,7 @@ export const Home = () => {
                 <div className="l">{content.features.terms}</div>
               </div>
               <div className="stat">
-                <div className="n">550+</div>
+                <div className="n">540+</div>
                 <div className="l">{content.features.morphemes}</div>
               </div>
               <div className="stat">

@@ -487,8 +487,8 @@ export const MorphemeExplorer = () => {
                 <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>
                   {isTr
-                    ? `Misafir Modu: İlk ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
-                    : `Guest Mode: First ${MAX_GUEST_MORPHEMES} morphemes unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`}
+                    ? `Misafir Modu: İlk ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`
+                    : `Guest Mode: First ${MAX_GUEST_MORPHEMES} morphemes unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`}
                 </span>
               </div>
               <Link to="/pricing" className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline">
@@ -581,8 +581,8 @@ export const MorphemeExplorer = () => {
                   e.preventDefault();
                   toast.info(
                     isTr
-                      ? `İlk ${MAX_GUEST_MORPHEMES} morfem misafirlere açıktır. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 550+ morfemin tamamı açılır.`
-                      : `The first ${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 550+.`
+                      ? `İlk ${MAX_GUEST_MORPHEMES} morfem misafirlere açıktır. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`
+                      : `The first ${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`
                   );
                   navigate('/pricing');
                 }

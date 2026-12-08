@@ -126,8 +126,8 @@ export const Welcome = () => {
   const greetingSubtitle = useMemo(() => {
     if (isPro || effectiveUser?.isLifetime) {
       return isTr
-        ? 'Pro üyeliğin aktif edildi. Kütüphanenin tamamını, tüm 550+ morfemi ve 4 oyun modunun hepsini sınırsızca kullanabilirsin. Aşağıda tüm ayrıcalıklarını görebilirsin.'
-        : 'Your Pro membership is active. Enjoy full unrestricted access to all terms, 550+ morphemes, and 4 game modes. Review your privileges below.';
+        ? 'Pro üyeliğin aktif edildi. Kütüphanenin tamamını, tüm 540+ morfemi ve 4 oyun modunun hepsini sınırsızca kullanabilirsin. Aşağıda tüm ayrıcalıklarını görebilirsin.'
+        : 'Your Pro membership is active. Enjoy full unrestricted access to all terms, 540+ morphemes, and 4 game modes. Review your privileges below.';
     }
     if (isRegistered) {
       return isTr
@@ -155,12 +155,12 @@ export const Welcome = () => {
         },
         {
           label: isTr ? 'MORFEM' : 'MORPHEMES',
-          v: '550+',
+          v: '540+',
           unit: isTr ? 'morfem (tamamı)' : 'morphemes (full)',
           mobileUnit: isTr ? 'tümü açık' : 'all open',
           note: isTr
             ? 'Ön ek, kök ve son ek kütüphanesinin tamamı sınırsız açık.'
-            : 'All 550+ prefixes, roots, and suffixes completely unlocked.'
+            : 'All 540+ prefixes, roots, and suffixes completely unlocked.'
         },
         {
           label: isTr ? 'OYUNLAR' : 'GAMES',
@@ -188,8 +188,8 @@ export const Welcome = () => {
       {
         label: isTr ? 'MORFEM' : 'MORPHEMES',
         v: String(freeMorphemes),
-        unit: isTr ? '/ 550+ morfem' : '/ 550+ morphemes',
-        mobileUnit: isTr ? '/ 550+ açık' : '/ 550+ open',
+        unit: isTr ? '/ 540+ morfem' : '/ 540+ morphemes',
+        mobileUnit: isTr ? '/ 540+ açık' : '/ 540+ open',
         note: isTr
           ? `İlk ${freeMorphemes} morfem açık; gerisinde ad görünür, anlam ve detay bulanık.`
           : `First ${freeMorphemes} morphemes open; remaining show name with blurred meaning.`
@@ -219,7 +219,7 @@ export const Welcome = () => {
         return [
           { name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Tüm kategoriler açık', pro: 'Sınırsız' },
           { name: 'Terim detay sayfaları', desc: 'Link veya arama ile erişim', type: 'open', limit: `${termsCountStr} terim, tam içerik`, sub: 'Link veya aramayla; tanım, köken, örnek açık', pro: 'Tüm terimler' },
-          { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'open', limit: '550+ morfem açık', sub: 'Tüm kütüphane sınırsız açık', pro: '550+ morfem' },
+          { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'open', limit: '540+ morfem açık', sub: 'Tüm kütüphane sınırsız açık', pro: '540+ morfem' },
           { name: 'Flashcard', desc: 'Kartlarla tekrar', type: 'open', limit: 'Sınırsız', sub: 'Tüm kategorilerde sınırsız kart', pro: 'Sınırsız' },
           { name: 'Eşleştirme', desc: 'Terim ↔ Türkçe karşılık', type: 'open', limit: 'Sınırsız', sub: 'Tüm kategorilerde açık', pro: 'Sınırsız' },
           { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'open', limit: 'Sınırsız', sub: 'Tüm zorluk derecelerinde açık', pro: 'Sınırsız' },
@@ -232,7 +232,7 @@ export const Welcome = () => {
       return [
         { name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Kilit yok', pro: 'Sınırsız' },
         { name: 'Terim detay sayfaları', desc: 'Link veya arama ile erişim', type: 'open', limit: `${termsCountStr} terim, tam içerik`, sub: 'Link veya aramayla; tanım, köken, örnek açık', pro: 'Tüm terimler' },
-        { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'part', limit: `İlk ${freeMorphemes} morfem açık`, sub: 'Gerisi kilitli: ad görünür, anlam bulanık', pro: '550+ morfem' },
+        { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'part', limit: `İlk ${freeMorphemes} morfem açık`, sub: 'Gerisi kilitli: ad görünür, anlam bulanık', pro: '540+ morfem' },
         { name: 'Flashcard', desc: 'Kartlarla tekrar', type: isRegistered ? 'open' : 'part', limit: isRegistered ? 'Sınırsız' : 'Günde 5 oyun', sub: isRegistered ? 'Ücretsiz hesapta sınırsız' : 'Her gece yenilenir', pro: 'Sınırsız' },
         { name: 'Eşleştirme', desc: 'Terim ↔ Türkçe karşılık', type: 'part', limit: isRegistered ? 'Haftada 5 hak · Pazartesi yenilenir' : 'Toplam 2 deneme hakkı', sub: isRegistered ? 'Ücretsiz hesapta açık' : 'Ücretsiz hesapta haftada 5 hak · Pazartesi yenilenir', pro: 'Sınırsız' },
         { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'part', limit: isRegistered ? 'Haftada 5 hak · Pazartesi yenilenir' : 'Toplam 2 deneme hakkı', sub: isRegistered ? 'Ücretsiz hesapta açık' : 'Ücretsiz hesapta haftada 5 hak · Pazartesi yenilenir', pro: 'Sınırsız' },
@@ -246,7 +246,7 @@ export const Welcome = () => {
       return [
         { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'All categories unlocked', pro: 'Unlimited' },
         { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins & examples open', pro: 'All terms' },
-        { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'open', limit: '550+ morphemes open', sub: 'Full library unlocked', pro: '550+ morphemes' },
+        { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'open', limit: '540+ morphemes open', sub: 'Full library unlocked', pro: '540+ morphemes' },
         { name: 'Flashcards', desc: 'Card review', type: 'open', limit: 'Unlimited', sub: 'Unlimited cards across all categories', pro: 'Unlimited' },
         { name: 'Matching Game', desc: 'Term ↔ Meaning', type: 'open', limit: 'Unlimited', sub: 'Unlocked across all categories', pro: 'Unlimited' },
         { name: 'Quiz', desc: 'Category-specific multiple choice', type: 'open', limit: 'Unlimited', sub: 'All difficulty levels', pro: 'Unlimited' },
@@ -258,7 +258,7 @@ export const Welcome = () => {
     return [
       { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'No lock', pro: 'Unlimited' },
       { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins and examples open', pro: 'All terms' },
-      { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'part', limit: `First ${freeMorphemes} morphemes open`, sub: 'Rest locked: name visible, meaning blurred', pro: '550+ morphemes' },
+      { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'part', limit: `First ${freeMorphemes} morphemes open`, sub: 'Rest locked: name visible, meaning blurred', pro: '540+ morphemes' },
       { name: 'Flashcards', desc: 'Card review', type: isRegistered ? 'open' : 'part', limit: isRegistered ? 'Unlimited' : '5 games per day', sub: isRegistered ? 'Unlimited with free account' : 'Refreshes every midnight', pro: 'Unlimited' },
       { name: 'Matching Game', desc: 'Term ↔ English meaning', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
       { name: 'Quiz', desc: 'Category-specific multiple choice', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
@@ -304,11 +304,11 @@ export const Welcome = () => {
       return {
         title: isTr ? 'Tüm içerikler hesabında aktif!' : 'All content is active on your account!',
         subtitle: isTr
-          ? '16 kategori, 550+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.'
-          : 'Enjoy unlimited access to all 16 categories, 550+ morphemes, and 4 game modes.',
+          ? '16 kategori, 540+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.'
+          : 'Enjoy unlimited access to all 16 categories, 540+ morphemes, and 4 game modes.',
         mobileSubtitle: isTr
-          ? '16 kategori, 550+ morfem ve 4 oyun modu sınırsız kullanımına hazır.'
-          : 'All 16 categories, 550+ morphemes, and 4 game modes are active.',
+          ? '16 kategori, 540+ morfem ve 4 oyun modu sınırsız kullanımına hazır.'
+          : 'All 16 categories, 540+ morphemes, and 4 game modes are active.',
         secondaryText: isTr ? 'Panelime Git' : 'Go to Dashboard',
         secondaryLink: '/dashboard',
         primaryText: isTr ? 'Çalışmaya Başla →' : 'Start Studying →',
@@ -463,7 +463,7 @@ export const Welcome = () => {
                   {isTr ? 'Morfem Kütüphanesi' : 'Morpheme Library'}
                 </div>
                 <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {isTr ? '550+ ön ek, kök ve son ek analizi ve türetim mantığı.' : '550+ prefixes, roots and suffixes with logic.'}
+                  {isTr ? '540+ ön ek, kök ve son ek analizi ve türetim mantığı.' : '540+ prefixes, roots and suffixes with logic.'}
                 </div>
               </div>
             </Link>

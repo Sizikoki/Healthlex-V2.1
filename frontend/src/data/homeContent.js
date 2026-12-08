@@ -88,7 +88,7 @@ export const HOME_CONTENT = {
       nextBtn: 'Sıradaki Terim →',
       finalMsg: (termCount) => (
         <>
-          <strong className="text-foreground">3 terimi ezberlemeden çözdün!</strong> İçeride {roundDownToTen(termCount)}+ terim ve 550+ morfem seni bekliyor.
+          <strong className="text-foreground">3 terimi ezberlemeden çözdün!</strong> İçeride {roundDownToTen(termCount)}+ terim ve 540+ morfem seni bekliyor.
         </>
       ),
       finalBtn: 'Tüm Terimlerin Kilidini Aç'
@@ -119,7 +119,7 @@ export const HOME_CONTENT = {
       step3Title: 'Birleştir',
       step3Ex: '= KALP KASI HASTALIĞI',
       step3Desc: 'Terim artık hafızanda. Bir daha listeye bakmana gerek yok.',
-      logicClose: () => `550+ morfemi öğrendiğinde, daha önce hiç görmediğin terimleri bile rahatlıkla okursun. Ezber sana liste kazandırır; mantık sana tıp dili kazandırır.`
+      logicClose: () => `540+ morfemi öğrendiğinde, daha önce hiç görmediğin terimleri bile rahatlıkla okursun. Ezber sana liste kazandırır; mantık sana tıp dili kazandırır.`
     },
     features: {
       eyebrow: 'İçeride Ne Var?',
@@ -207,7 +207,7 @@ export const HOME_CONTENT = {
       nextBtn: 'Next Term →',
       finalMsg: (termCount) => (
         <>
-          <strong className="text-foreground">You solved 3 terms without memorizing!</strong> Inside, {roundDownToTen(termCount)}+ terms and 550+ morphemes are waiting for you.
+          <strong className="text-foreground">You solved 3 terms without memorizing!</strong> Inside, {roundDownToTen(termCount)}+ terms and 540+ morphemes are waiting for you.
         </>
       ),
       finalBtn: 'Unlock All Terms'
@@ -238,7 +238,7 @@ export const HOME_CONTENT = {
       step3Title: 'Combine',
       step3Ex: '= HEART MUSCLE DISEASE',
       step3Desc: 'The term is now in your memory. No need to look at a list again.',
-      logicClose: () => `When you learn 550+ morphemes, you can easily read even terms you've never seen before. Memorization gives you a list; logic gives you medical language.`
+      logicClose: () => `When you learn 540+ morphemes, you can easily read even terms you've never seen before. Memorization gives you a list; logic gives you medical language.`
     },
     features: {
       eyebrow: "What's Inside?",

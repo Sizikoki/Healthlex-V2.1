@@ -20,7 +20,7 @@ export const TopInfoBar = ({ variant = 'primary' }) => {
   }, []);
 
   const items = isTr ? [
-    '550+ MORFEM',
+    '540+ MORFEM',
     `${roundDownToTen(count)}+ TERİM`,
     '16 KATEGORİ',
     '4 OYUN MODU',
@@ -29,7 +29,7 @@ export const TopInfoBar = ({ variant = 'primary' }) => {
     '3 GÜN ÜCRETSİZ DENE · DİLEDİĞİN AN İPTAL ET',
     'TEK TIKLA İPTAL'
   ] : [
-    '550+ MORPHEMES',
+    '540+ MORPHEMES',
     `${roundDownToTen(count)}+ TERMS`,
     '16 CATEGORIES',
     '4 GAME MODES',

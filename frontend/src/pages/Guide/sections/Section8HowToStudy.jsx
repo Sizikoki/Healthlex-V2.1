@@ -39,7 +39,7 @@ const HEALTHLEX_APPS = [
   {
     title: 'Morfem kütüphanesi',
     path: '/morphemes?from=rehber-s8',
-    desc: "550'den fazla ön ek, kök ve son ek, örnek çözümlemeleriyle.",
+    desc: "540'tan fazla ön ek, kök ve son ek, örnek çözümlemeleriyle.",
   },
   {
     title: 'Kelime kartları',

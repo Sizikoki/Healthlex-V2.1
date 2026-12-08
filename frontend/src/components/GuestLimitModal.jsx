@@ -33,7 +33,7 @@ export const GuestLimitModal = ({ isOpen, onClose, title, description, cardTitle
               {cardTitle || (userLoggedIn ? t('upgradePlanCardTitle', 'Planını Yükselt') : t('guestLimitCardTitle', 'Ücretsiz Üye Ol'))}
             </strong>
             {cardDesc || (userLoggedIn
-              ? t('upgradePlanCardDesc', "Pro'ya geçerek tüm oyunlara ve 550+ morfeme sınırsız erişebilirsin.")
+              ? t('upgradePlanCardDesc', "Pro'ya geçerek tüm oyunlara ve 540+ morfeme sınırsız erişebilirsin.")
               : t('guestLimitCardDesc', 'Ücretsiz hesap açarak sınırsız Flashcard çalışabilir, diğer oyunlarda haftada 5’er hak kazanabilir ve ilerlemeni kaydedebilirsin.'))}
           </div>
         </div>

@@ -415,8 +415,8 @@ export const MorphemeDetail = () => {
           </h3>
           <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
             {isTr
-              ? '550+ morfem ve 16 kategori ile anatomiyi 4 interaktif oyun modunda test et. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme ile bilgini kalıcı hale getir.'
-              : 'Master Latin medical terminology through 550+ morphemes, 16 categories and 4 game modes. Flashcards, Matching, Quiz, and Morpheme Breakdown.'}
+              ? '540+ morfem ve 16 kategori ile anatomiyi 4 interaktif oyun modunda test et. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme ile bilgini kalıcı hale getir.'
+              : 'Master Latin medical terminology through 540+ morphemes, 16 categories and 4 game modes. Flashcards, Matching, Quiz, and Morpheme Breakdown.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Button
