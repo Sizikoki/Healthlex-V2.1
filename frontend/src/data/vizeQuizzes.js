@@ -16,11 +16,12 @@ export const VIZE_QUIZZES = {
     baslik: 'Terimin Yapısı ve Çözümleme',
     altBaslik: 'Ön ek, kök, son ek, kaynaştırma ünlüsü ve sondan başa çözümleme',
     deste: 'Temel Kavramlar',
-    video: 'Konu Anlatımı 1',
+    // Video etiketi video yayınlanana kadar kapalı (10 Aralık 2026). Yayın günü: video: 'Konu Anlatımı 1',
+    video: null,
     // Yayın bayrağı: false iken test yalnızca doğrudan linkle açılır, noindex olur,
     // /vize listesinde, rehberde ve oyunlar sayfasında görünmez (önizleme: ?onizleme=1).
     // Yayın günü true yapılır.
-    yayinda: false,
+    yayinda: true, // 10 Aralık 2026: yayına alındı
     // 40 soru: 1–35 sadece sitede (kolaydan zora), 36–40 videoda çözülen sorular.
     // Kaynak: HealthLexMed içerik dosyası konu1_vize_soru_havuzu.md (2 Aralık 2026).
     sorular: [

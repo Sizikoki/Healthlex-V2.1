@@ -38,6 +38,17 @@ async function generateSitemap() {
   const uniqueUrls = new Map();
   staticPages.forEach(p => uniqueUrls.set(p.loc, p));
 
+  // Vize testleri: yalnızca yayinda:true olanlar (ve en az biri yayındaysa /vize listesi)
+  const { VIZE_QUIZZES } = await import('../src/data/vizeQuizzes.js');
+  const yayindakiVize = Object.entries(VIZE_QUIZZES).filter(([, q]) => q.yayinda);
+  if (yayindakiVize.length > 0) {
+    uniqueUrls.set(`${baseUrl}/vize`, { loc: `${baseUrl}/vize`, priority: '0.8', changefreq: 'weekly' });
+    yayindakiVize.forEach(([slug]) => {
+      const loc = `${baseUrl}/vize/${slug}`;
+      uniqueUrls.set(loc, { loc, priority: '0.8', changefreq: 'weekly' });
+    });
+  }
+
   // Helper for medical term slugs
   function getTermSlug(term) {
     if (!term) return '';
