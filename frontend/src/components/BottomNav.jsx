@@ -74,7 +74,8 @@ export const BottomNav = () => {
     p === '/morfemler' ||
     p === '/morpheme-explorer';
   const isFavoritesSubActive = p === '/favorilerim' || p === '/tekrar';
-  const isStudyActive = isTermsSubActive || isMorphemesSubActive || isFavoritesSubActive;
+  const isVizeSubActive = p === '/vize' || p.startsWith('/vize/');
+  const isStudyActive = isTermsSubActive || isMorphemesSubActive || isFavoritesSubActive || isVizeSubActive;
   const isGamesActive = p === '/games' || p.startsWith('/games/');
   const isGuideActive = p === '/rehber' || p.startsWith('/rehber/');
   const isLoginActive = p === '/login' || p === '/register';
@@ -189,6 +190,22 @@ export const BottomNav = () => {
           >
             <span>{t('navMorphemes', 'Morfemler')}</span>
             {isMorphemesSubActive && (
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#0f766e]" />
+            )}
+          </Link>
+          <Link
+            to="/vize"
+            role="menuitem"
+            aria-current={isVizeSubActive ? 'page' : undefined}
+            onClick={() => setStudyMenuOpen(false)}
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm transition-colors min-h-[44px] ${
+              isVizeSubActive
+                ? 'text-[#0f766e] bg-[#0f766e]/10 font-semibold'
+                : 'text-foreground hover:bg-muted font-medium'
+            }`}
+          >
+            <span>{t('navVize', 'Vize testleri')}</span>
+            {isVizeSubActive && (
               <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#0f766e]" />
             )}
           </Link>

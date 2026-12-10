@@ -49,6 +49,7 @@ export const Navbar = () => {
         { path: '/morphemes', label: t('morphemes', 'Morfemler') },
         { path: '/games', label: t('games') },
         { path: '/rehber', label: isTr ? 'Rehber' : 'Guide' },
+        { path: '/vize', label: isTr ? 'Vize Testleri' : 'Exam Quizzes' },
         { path: '/pricing', label: t('pricing', 'Tarifeler') },
         { path: '/progress', label: t('progress') },
       ]
@@ -58,6 +59,7 @@ export const Navbar = () => {
         { path: '/morphemes', label: t('morphemes', 'Morfemler') },
         { path: '/games', label: t('games') },
         { path: '/rehber', label: isTr ? 'Rehber' : 'Guide' },
+        { path: '/vize', label: isTr ? 'Vize Testleri' : 'Exam Quizzes' },
         { path: '/pricing', label: t('pricing', 'Tarifeler') },
       ];
 

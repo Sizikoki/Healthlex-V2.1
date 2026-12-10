@@ -9,6 +9,7 @@ const FOOTER_TRANSLATIONS = {
     col1Title: 'KURUMSAL',
     about: 'Hakkında',
     guide: 'Terminoloji Rehberi',
+    vize: 'Vize Testleri',
     faq: 'Sık Sorulan Sorular',
     contact: 'İletişim',
     col2Title: 'YASAL',
@@ -28,6 +29,7 @@ const FOOTER_TRANSLATIONS = {
     col1Title: 'COMPANY',
     about: 'About',
     guide: 'Terminology Guide',
+    vize: 'Exam Quizzes',
     faq: 'Frequently Asked Questions',
     contact: 'Contact',
     col2Title: 'LEGAL',
@@ -94,6 +96,12 @@ export const Footer = () => {
                 className="text-[#dbe4f5] hover:text-white font-semibold text-[15px] transition-colors"
               >
                 {t.guide}
+              </Link>
+              <Link
+                to="/vize"
+                className="text-[#dbe4f5] hover:text-white font-semibold text-[15px] transition-colors"
+              >
+                {t.vize}
               </Link>
               <Link
                 to="/faq"
@@ -227,6 +235,12 @@ export const Footer = () => {
               className="text-[#dbe4f5] hover:text-white font-semibold text-[15px] transition-colors"
             >
               {t.guide}
+            </Link>
+            <Link
+              to="/vize"
+              className="text-[#dbe4f5] hover:text-white font-semibold text-[15px] transition-colors"
+            >
+              {t.vize}
             </Link>
             <Link
               to="/faq"
