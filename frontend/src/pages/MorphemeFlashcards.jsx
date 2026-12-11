@@ -508,7 +508,9 @@ export const MorphemeFlashcards = () => {
 
         {/* Kart */}
         <div className="perspective-1000 mb-8">
+          {/* key: kart değişince yeni kart sıfırdan, çevrilmemiş açılır (dönüş animasyonunda sıradaki kartın cevabı görünmesin) */}
           <Card
+            key={currentCard?.slug ?? currentIndex}
             className="grid min-h-[360px] sm:min-h-[330px] cursor-pointer transition-all duration-500"
             onClick={() => setIsFlipped(!isFlipped)}
             style={{

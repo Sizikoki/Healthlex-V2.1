@@ -189,7 +189,7 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border" data-purpose="main-header">
+    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border" style={{ paddingTop: 'env(safe-area-inset-top)' }} data-purpose="main-header">
       <div className={`w-full max-w-[1720px] 2xl:max-w-[1840px] mx-auto ${!loggedIn || hasPlanBadge ? 'px-3 min-[430px]:px-4 sm:px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'}`}>
         <div className={`flex justify-between items-center h-20 ${!loggedIn || hasPlanBadge ? 'gap-1.5 desktop:gap-2' : 'gap-2'}`}>
           {/* Logo — giriş yapmış kullanıcıda /dashboard'a götürür */}

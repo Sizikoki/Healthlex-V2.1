@@ -442,7 +442,9 @@ export const Flashcards = () => {
 
         {/* Flashcard */}
         <div className="perspective-1000 mb-8">
+          {/* key: kart değişince yeni kart sıfırdan, çevrilmemiş açılır (dönüş animasyonunda sıradaki kartın cevabı görünmesin) */}
           <Card
+            key={currentTerm?.id ?? currentIndex}
             className={`grid min-h-[390px] sm:min-h-[350px] cursor-pointer transition-all duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180' : ''
               }`}
             onClick={handleFlip}
