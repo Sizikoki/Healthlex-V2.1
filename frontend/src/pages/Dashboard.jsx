@@ -637,7 +637,7 @@ const ProUserDashboard = ({
     {
       name: isTr ? 'Morfem Yapıcı' : 'Morpheme Builder',
       desc: isTr ? 'Terimi parçalarından kur' : 'Build term from morphemes',
-      link: '/games/morpheme-builder',
+      link: '/morpheme',
       bg: 'linear-gradient(135deg,#7c3aed,#c084fc)',
       d: 'M14 7a2 2 0 1 0-4 0H7v3a2 2 0 1 0 0 4v3h3a2 2 0 1 0 4 0h3v-3a2 2 0 1 0 0-4V7z'
     }

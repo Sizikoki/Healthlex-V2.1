@@ -4,12 +4,13 @@ import { Lock, Sparkles, UserPlus, LogIn, ArrowLeft, ArrowUpRight, Crown } from 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/LanguageContext';
-import { isLoggedIn } from '@/utils/storage';
+import { useAuthReady } from '@/hooks/useAuthReady';
 
 export const GuestLimitModal = ({ isOpen, onClose, title, description, cardTitle, cardDesc }) => {
   const navigate = useNavigate();
   const { t } = useLanguage();
-  const userLoggedIn = isLoggedIn();
+  const { uid } = useAuthReady();
+  const userLoggedIn = Boolean(uid);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

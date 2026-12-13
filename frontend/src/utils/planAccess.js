@@ -1,3 +1,5 @@
+import { auth } from '@/firebase/config';
+
 export const MAX_GUEST_MORPHEMES = 24;
 export const MAX_FREE_USER_MORPHEMES = 50;
 
@@ -166,11 +168,12 @@ export const getPreviewRole = () => {
 
     if (!isLocalhost) return null;
 
-    return (
-      new URLSearchParams(window.location.search).get('previewRole') ||
-      localStorage.getItem('healthlex_preview_role') ||
-      null
-    );
+    const urlPreviewRole = new URLSearchParams(window.location.search).get('previewRole');
+    if (urlPreviewRole) return urlPreviewRole;
+
+    if (auth?.currentUser && !auth.currentUser.isAnonymous) return null;
+
+    return localStorage.getItem('healthlex_preview_role') || null;
   } catch (e) {
     return null;
   }

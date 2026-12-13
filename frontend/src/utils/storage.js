@@ -27,7 +27,17 @@ const getUserStorageKey = (baseKey) => {
 // ── Flashcard Guest Daily Limit (Günde 5 Oyun Sınırı) ────────────────────────
 export const MAX_GUEST_DAILY_FLASHCARDS = 5;
 
+const hasAuthenticatedSession = () => Boolean(auth?.currentUser && !auth.currentUser.isAnonymous);
+
 export const getFlashcardGuestDailyInfo = () => {
+  if (hasAuthenticatedSession()) {
+    return {
+      date: normalizeLocalDateStr(new Date()),
+      count: 0,
+      remaining: Infinity,
+      canPlay: true
+    };
+  }
   const today = normalizeLocalDateStr(new Date());
   try {
     const raw = localStorage.getItem('medterm_flashcard_guest_daily');
@@ -55,6 +65,14 @@ export const getFlashcardGuestDailyInfo = () => {
 };
 
 export const incrementFlashcardGuestPlay = () => {
+  if (hasAuthenticatedSession()) {
+    return {
+      date: normalizeLocalDateStr(new Date()),
+      count: 0,
+      remaining: Infinity,
+      canPlay: true
+    };
+  }
   const today = normalizeLocalDateStr(new Date());
   const info = getFlashcardGuestDailyInfo();
   const nextCount = info.count + 1;
@@ -78,6 +96,14 @@ export const incrementFlashcardGuestPlay = () => {
 export const MAX_GUEST_DAILY_RESTARTS = 10;
 
 export const getFlashcardGuestRestartInfo = () => {
+  if (hasAuthenticatedSession()) {
+    return {
+      date: normalizeLocalDateStr(new Date()),
+      count: 0,
+      remaining: Infinity,
+      canRestart: true
+    };
+  }
   const today = normalizeLocalDateStr(new Date());
   try {
     const raw = localStorage.getItem('medterm_flashcard_guest_restart_daily');
@@ -105,6 +131,14 @@ export const getFlashcardGuestRestartInfo = () => {
 };
 
 export const incrementFlashcardGuestRestart = () => {
+  if (hasAuthenticatedSession()) {
+    return {
+      date: normalizeLocalDateStr(new Date()),
+      count: 0,
+      remaining: Infinity,
+      canRestart: true
+    };
+  }
   const today = normalizeLocalDateStr(new Date());
   const info = getFlashcardGuestRestartInfo();
   const nextCount = info.count + 1;
@@ -421,6 +455,7 @@ export const logout = () => {
   
   localStorage.removeItem(STORAGE_KEYS.USER);
   localStorage.removeItem('healthlex_user_trial_start');
+  localStorage.removeItem('healthlex_preview_role');
   if (uid) {
     localStorage.removeItem(`healthlex_trial_start_${uid}`);
   }
