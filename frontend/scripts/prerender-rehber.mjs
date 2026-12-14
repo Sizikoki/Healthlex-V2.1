@@ -162,7 +162,8 @@ const prerenderContent = `
 
       <section id="s4">
         <h2>Bölüm 4: Harflerin ve harf gruplarının okunuşu</h2>
-        <p>Bir Latince terimi okumak ile Türkçeye yerleşmiş haliyle yazmak iki ayrı şeydir. Derste terimi uluslararası yazımıyla (<em>oesophagus</em>) görürsün; Türkçe bir metin yazarken ise Türk tıp dilindeki yazımını (<em>özofagus</em>) kullanırsın.</p>
+        <p>Bu kurallar Türkiye'deki ders kitaplarının okuma geleneğini yansıtır; bazı terimlerde yerleşik okunuş farklı olabilir.</p>
+        <p>Bir Latince terimi okumak ile Türkçeye yerleşmiş haliyle yazmak iki ayrı şeydir. Derste terimi uluslararası yazımıyla (<em>articulatio</em>) görürsün; Türkçe bir metin yazarken ise Türk tıp dilindeki yazımını (<em>artikülasyon</em>) kullanırsın.</p>
         <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; margin: 16px 0;">
           <thead>
             <tr style="background: #f1f5f9;">
@@ -173,15 +174,23 @@ const prerenderContent = `
             </tr>
           </thead>
           <tbody>
-            <tr><td>c</td><td>a, o, u önünde k; e, i, y, ae, oe önünde s</td><td>scapula, cerebrum</td><td>skapula, serebrum</td></tr>
-            <tr><td>g</td><td>a, o, u önünde g; e, i önünde j veya sert g</td><td>gaster, digitus</td><td>gaster, dijitus</td></tr>
-            <tr><td>y</td><td>Her zaman i</td><td>thymus, myocardium</td><td>timus, miyokardiyum</td></tr>
+            <tr><td>c</td><td>a, o, u ve ünsüzlerden önce k; e, i, y, ae, oe önünde s</td><td>clavicula, scapula, crista, cerebrum</td><td>klavikula, skapula, krista, serebrum</td></tr>
+            <tr><td>g</td><td>a, o, u önünde g; e, i, y önünde j. Not: Bazı Latince anatomi terimlerinde sert g de duyulur.</td><td>gaster, myalgia, gynaecologia</td><td>gaster, miyalji, jinekoloji</td></tr>
+            <tr><td>y</td><td>i. Not: i ya da y'den sonra ünlü gelince Türkçe söyleyişte y sesi duyulur.</td><td>thymus, cilium, myocardium</td><td>timus, silyum, miyokardiyum</td></tr>
             <tr><td>x</td><td>ks</td><td>thorax, xiphoid</td><td>toraks, ksifoid</td></tr>
             <tr><td>ch</td><td>k</td><td>cholera</td><td>kolera</td></tr>
             <tr><td>ph</td><td>f</td><td>pharynx</td><td>farinks</td></tr>
             <tr><td>th</td><td>t</td><td>thorax</td><td>toraks</td></tr>
-            <tr><td>ae, oe</td><td>e / ö</td><td>caecum, oedema</td><td>sekum, ödem</td></tr>
-            <tr><td>eu, au</td><td>ö / av</td><td>neuron, auris</td><td>nöron, avris</td></tr>
+            <tr><td>rh, rrh</td><td>r</td><td>rhinitis, myorrhexis</td><td>rinit, miyoreksis</td></tr>
+            <tr><td>sch</td><td>Çoğunlukla ş, ama terime göre değişir</td><td>schizophrenia, ischium</td><td>şizofreni, iskium</td></tr>
+            <tr><td>t</td><td>i + ünlü önünde genellikle s; önünde s varsa t kalır</td><td>articulatio, ostium</td><td>artikulasyo, ostium</td></tr>
+            <tr><td>s</td><td>İki ünlü arasındaki tek s, z okunur; çift ss, s kalır</td><td>oesophagus, fossa</td><td>özofagus, fossa</td></tr>
+            <tr><td>j</td><td>Ünlüden önce y</td><td>jejunum, junctura</td><td>yeyunum, yunktura</td></tr>
+            <tr><td>qu</td><td>ku</td><td>quadriceps</td><td>kuadriseps</td></tr>
+            <tr><td>ae</td><td>e</td><td>caecum, anaemia</td><td>sekum, anemi</td></tr>
+            <tr><td>oe</td><td>ö</td><td>oedema, oesophagus</td><td>ödem, özofagus</td></tr>
+            <tr><td>eu</td><td>Çoğunlukla ö, bazı terimlerde ev</td><td>neuron, pleura</td><td>nöron, plevra</td></tr>
+            <tr><td>au</td><td>Tek bir kural yok, terime göre: au kalır, av okunur ya da Türkçeleşmiş kelimede o olur</td><td>cauda, trauma, autopsia</td><td>kauda, travma, otopsi</td></tr>
           </tbody>
         </table>
         ${renderPrerenderQuiz(4)}

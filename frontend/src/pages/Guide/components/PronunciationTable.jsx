@@ -5,37 +5,37 @@ const PRONUNCIATION_RULES = [
     letter: 'c',
     rule: (
       <>
-        a, o, u, au ve sessiz harflerden önce <b>k</b>; e, i, y, ae, oe önünde <b>s</b>
+        a, o, u ve ünsüzlerden önce <b>k</b>; e, i, y, ae, oe önünde <b>s</b>
       </>
     ),
-    examples: ['scapula', 'crista', 'cerebrum'],
-    pronunciations: ['skapula', 'krista', 'serebrum'],
+    examples: ['clavicula', 'scapula', 'crista', 'cerebrum'],
+    pronunciations: ['klavikula', 'skapula', 'krista', 'serebrum'],
   },
   {
     letter: 'g',
     rule: (
       <>
-        a, o, u önünde <b>g</b>. e, i, y önünde Türkçeleşmiş kelimelerde <b>j</b>; Latince anatomi terimlerinde sert <b>g</b> okunuşu da yaygındır. İkisini de duyabilirsin.
+        a, o, u önünde <b>g</b>; e, i, y önünde <b>j</b>. Not: Bazı Latince anatomi terimlerinde sert <b>g</b> de duyulur.
       </>
     ),
-    examples: ['gaster', 'gynaecologia', 'digitus'],
-    pronunciations: ['gaster', 'jinekoloji', 'dijitus / digitus'],
+    examples: ['gaster', 'myalgia', 'gynaecologia'],
+    pronunciations: ['gaster', 'miyalji', 'jinekoloji'],
   },
   {
     letter: 'y',
     rule: (
       <>
-        Her zaman <b>i</b>. Ünlüden önce Türkçede doğal olarak y sesi eklenir.
+        <b>i</b>. Not: i ya da y&apos;den sonra ünlü gelince Türkçe söyleyişte y sesi duyulur.
       </>
     ),
-    examples: ['thymus', 'myocardium'],
-    pronunciations: ['timus', 'miyokardiyum'],
+    examples: ['thymus', 'cilium', 'myocardium'],
+    pronunciations: ['timus', 'silyum', 'miyokardiyum'],
   },
   {
     letter: 'x',
     rule: (
       <>
-        Her yerde <b>ks</b>
+        <b>ks</b>
       </>
     ),
     examples: ['thorax', 'xiphoid'],
@@ -85,21 +85,31 @@ const PRONUNCIATION_RULES = [
     letter: 'sch',
     rule: (
       <>
-        <b>ş</b>
+        Çoğunlukla <b>ş</b>, ama terime göre değişir
       </>
     ),
-    examples: ['schizophrenia'],
-    pronunciations: ['şizofreni'],
+    examples: ['schizophrenia', 'ischium'],
+    pronunciations: ['şizofreni', 'iskium'],
   },
   {
     letter: 't',
     rule: (
       <>
-        ia, io, iu önünde <b>s</b>
+        i + ünlü önünde genellikle <b>s</b>; önünde s varsa <b>t</b> kalır
       </>
     ),
-    examples: ['articulatio'],
-    pronunciations: ['artikulasyo'],
+    examples: ['articulatio', 'ostium'],
+    pronunciations: ['artikulasyo', 'ostium'],
+  },
+  {
+    letter: 's',
+    rule: (
+      <>
+        İki ünlü arasındaki tek s, <b>z</b> okunur; çift ss, <b>s</b> kalır
+      </>
+    ),
+    examples: ['oesophagus', 'fossa'],
+    pronunciations: ['özofagus', 'fossa'],
   },
   {
     letter: 'j',
@@ -108,8 +118,18 @@ const PRONUNCIATION_RULES = [
         Ünlüden önce <b>y</b>
       </>
     ),
-    examples: ['junctura'],
-    pronunciations: ['yunktura'],
+    examples: ['jejunum', 'junctura'],
+    pronunciations: ['yeyunum', 'yunktura'],
+  },
+  {
+    letter: 'qu',
+    rule: (
+      <>
+        <b>ku</b>
+      </>
+    ),
+    examples: ['quadriceps'],
+    pronunciations: ['kuadriseps'],
   },
   {
     letter: 'ae',
@@ -129,27 +149,27 @@ const PRONUNCIATION_RULES = [
       </>
     ),
     examples: ['oedema', 'oesophagus'],
-    pronunciations: ['ödem', 'ösofagus'],
+    pronunciations: ['ödem', 'özofagus'],
   },
   {
     letter: 'eu',
     rule: (
       <>
-        <b>ö</b>
+        Çoğunlukla <b>ö</b>, bazı terimlerde <b>ev</b>
       </>
     ),
-    examples: ['neuron'],
-    pronunciations: ['nöron'],
+    examples: ['neuron', 'pleura'],
+    pronunciations: ['nöron', 'plevra'],
   },
   {
     letter: 'au',
     rule: (
       <>
-        Latince terimde <b>av</b>; Türkçeye yerleşmiş kelimelerde <b>o</b>
+        Tek bir kural yok, terime göre: <b>au</b> kalır, <b>av</b> okunur ya da Türkçeleşmiş kelimede <b>o</b> olur
       </>
     ),
-    examples: ['auris', 'autopsia'],
-    pronunciations: ['avris', 'otopsi'],
+    examples: ['cauda', 'trauma', 'autopsia'],
+    pronunciations: ['kauda', 'travma', 'otopsi'],
   },
 ];
 
