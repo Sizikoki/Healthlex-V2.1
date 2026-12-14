@@ -33,38 +33,37 @@ export const Flashcards = () => {
   const isLimited = effectiveAuthReady && !isUserLoggedIn;
 
   // Auth çözülmeden ve giriş yapmış kullanıcıda users/{uid} ilk onSnapshot cevabı gelmeden planReady=false kalır.
-  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [resolvedAuthKey, setResolvedAuthKey] = useState(null);
+  const planReady = Boolean(previewRole) || (authReady && resolvedAuthKey === (uid || '__guest__'));
 
   useEffect(() => {
     if (previewRole) {
-      setPlanReady(true);
       return;
     }
 
     if (!authReady) {
-      setPlanReady(false);
+      setResolvedAuthKey(null);
       return;
     }
 
     if (!uid) {
-      setPlanReady(true);
+      setResolvedAuthKey('__guest__');
       return;
     }
 
-    setPlanReady(false);
     let unsubDoc = null;
 
     try {
       const userDocRef = doc(db, 'users', uid);
       unsubDoc = onSnapshot(userDocRef, () => {
-        setPlanReady(true);
+        setResolvedAuthKey(uid);
       }, (err) => {
         console.warn('[Flashcards] Could not check live user plan status:', err);
-        setPlanReady(true);
+        setResolvedAuthKey(uid);
       });
     } catch (e) {
       console.warn('[Flashcards] Error setting up user listener:', e);
-      setPlanReady(true);
+      setResolvedAuthKey(uid);
     }
 
     return () => {

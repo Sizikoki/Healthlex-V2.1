@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BookOpen, Shuffle, Brain, ArrowRight, Puzzle, UserPlus, Lock, Info, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -61,7 +61,8 @@ export const Games = () => {
   const currentUid = previewRole ? null : uid;
   const userIsLoggedIn = Boolean(previewRole || uid);
 
-  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [resolvedAuthKey, setResolvedAuthKey] = useState(null);
+  const planReady = Boolean(previewRole) || (authReady && resolvedAuthKey === (uid || '__guest__'));
   const [isPro, setIsPro] = useState(() => previewRole === 'pro');
   const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
   const [trialTick, setTrialTick] = useState(0);
@@ -74,24 +75,24 @@ export const Games = () => {
     if (previewRole) {
       setIsPro(previewRole === 'pro');
       setHasPlan(previewRole === 'pro');
-      setPlanReady(true);
+      setResolvedAuthKey(uid || '__guest__');
       return;
     }
 
     if (!authReady) {
-      setPlanReady(false);
+      setResolvedAuthKey(null);
       return;
     }
 
     if (!uid) {
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey(uid || '__guest__');
       setTrialTick((n) => n + 1);
       return;
     }
 
-    setPlanReady(false);
+    setResolvedAuthKey(null);
     let unsubDoc = null;
 
     try {
@@ -105,19 +106,19 @@ export const Games = () => {
           setIsPro(false);
           setHasPlan(false);
         }
-        setPlanReady(true);
+        setResolvedAuthKey(uid || '__guest__');
         setTrialTick((n) => n + 1);
       }, (err) => {
         console.warn('[Games] Could not check pro/plan status:', err);
         setIsPro(false);
         setHasPlan(false);
-        setPlanReady(true);
+        setResolvedAuthKey(uid || '__guest__');
       });
     } catch (e) {
       console.warn('[Games] Error checking pro/plan status:', e);
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey(uid || '__guest__');
     }
 
     return () => {
@@ -166,16 +167,21 @@ export const Games = () => {
   const vizeQuizSayisi = useMemo(() => getVisibleVizeQuizzes().length, []);
 
   const [activeGame, setActiveGame] = useState(null);
+  const activeGameRef = useRef(null);
+  activeGameRef.current = activeGame;
   const [isLimitModalOpen, setIsLimitModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState('general'); // 'match' | 'flashcards' | 'general'
   const [liveTerms, setLiveTerms] = useState(() => getAllTerms());
   const [, setIsLoadingTerms] = useState(false);
+  const termsFetchKey = userIsLoggedIn ? `${currentUid || 'preview'}|${selectedCategory}` : 'guest';
+  const [resolvedTermsKey, setResolvedTermsKey] = useState(null);
+  const termsReady = Boolean(activeGame) || !userIsLoggedIn || resolvedTermsKey === termsFetchKey;
   const navigate = useNavigate();
 
   // Canlı Firestore / API verilerini çekme ve yerel fallback mekanizması
   // Misafirde Firestore'a istek atılmaz, yerel senkronize paket kullanılır.
   useEffect(() => {
-    if (!userIsLoggedIn) return;
+    if (!userIsLoggedIn || activeGameRef.current || resolvedTermsKey === termsFetchKey) return;
     let isMounted = true;
 
     const fetchLiveTerms = async () => {
@@ -202,7 +208,7 @@ export const Games = () => {
           rawTerms.push(doc.data());
         });
 
-        if (rawTerms.length > 0 && isMounted) {
+        if (rawTerms.length > 0 && isMounted && !activeGameRef.current) {
           const normalized = rawTerms.map((termItem) => ({
             id: termItem.id,
             term: termItem.term,
@@ -231,7 +237,10 @@ export const Games = () => {
       } catch (error) {
         console.warn('Live terms fetch error/timeout, using local fallback:', error);
       } finally {
-        if (isMounted) setIsLoadingTerms(false);
+        if (isMounted) {
+          setIsLoadingTerms(false);
+          setResolvedTermsKey(termsFetchKey);
+        }
       }
     };
 
@@ -240,7 +249,7 @@ export const Games = () => {
     return () => {
       isMounted = false;
     };
-  }, [selectedCategory, userIsLoggedIn]);
+  }, [selectedCategory, userIsLoggedIn, termsFetchKey, resolvedTermsKey, activeGame]);
 
   const categoryTerms = useMemo(() => {
     const baseList = liveTerms.length > 0 ? liveTerms : getAllTerms();
@@ -380,7 +389,7 @@ export const Games = () => {
   }, []);
 
   const handleGamePlayClick = (e, gameId, gamePath) => {
-    if (!effectiveAuthReady || !planReady) {
+    if (!effectiveAuthReady || !planReady || !termsReady) {
       e.preventDefault();
       return;
     }
@@ -409,7 +418,7 @@ export const Games = () => {
     }
   };
 
-  if (!effectiveAuthReady || !planReady) {
+  if (!effectiveAuthReady || !planReady || !termsReady) {
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
         <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />

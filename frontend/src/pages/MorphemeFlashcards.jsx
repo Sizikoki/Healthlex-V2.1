@@ -114,42 +114,41 @@ export const MorphemeFlashcards = () => {
   const isLimited = effectiveAuthReady && !isUserLoggedIn;
 
   const [isPro, setIsPro] = useState(previewRole === 'pro' || previewRole === 'lifetime' || previewRole === 'trial');
-  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [resolvedAuthKey, setResolvedAuthKey] = useState(null);
+  const planReady = Boolean(previewRole) || (authReady && resolvedAuthKey === (uid || '__guest__'));
 
   // Plan durumu: giriş yapmış kullanıcıda users/{uid} belgesi canlı okunur
   useEffect(() => {
     if (previewRole) {
-      setPlanReady(true);
       return undefined;
     }
     if (!authReady) {
-      setPlanReady(false);
+      setResolvedAuthKey(null);
       return undefined;
     }
     if (!uid) {
       setIsPro(false);
-      setPlanReady(true);
+      setResolvedAuthKey('__guest__');
       return undefined;
     }
 
-    setPlanReady(false);
     let unsubDoc = null;
     try {
       unsubDoc = onSnapshot(
         doc(db, 'users', uid),
         (snap) => {
           setIsPro(snap.exists() ? checkIsPro(snap.data()) : false);
-          setPlanReady(true);
+          setResolvedAuthKey(uid);
         },
         (err) => {
           console.warn('[MorphemeFlashcards] Could not check plan status:', err);
           setIsPro(false);
-          setPlanReady(true);
+          setResolvedAuthKey(uid);
         }
       );
     } catch (e) {
       console.warn('[MorphemeFlashcards] Error setting up user listener:', e);
-      setPlanReady(true);
+      setResolvedAuthKey(uid);
     }
     return () => {
       if (unsubDoc) unsubDoc();

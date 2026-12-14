@@ -23,7 +23,8 @@ export const Quiz = () => {
   const currentUid = previewRole ? null : uid;
   const userIsLoggedIn = Boolean(previewRole || uid);
 
-  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [resolvedAuthKey, setResolvedAuthKey] = useState(null);
+  const planReady = Boolean(previewRole) || (authReady && resolvedAuthKey === (uid || '__guest__'));
   const [isPro, setIsPro] = useState(() => previewRole === 'pro');
   const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
 
@@ -35,23 +36,21 @@ export const Quiz = () => {
     if (previewRole) {
       setIsPro(previewRole === 'pro');
       setHasPlan(previewRole === 'pro');
-      setPlanReady(true);
       return;
     }
 
     if (!authReady) {
-      setPlanReady(false);
+      setResolvedAuthKey(null);
       return;
     }
 
     if (!uid) {
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey('__guest__');
       return;
     }
 
-    setPlanReady(false);
     let unsubDoc = null;
 
     try {
@@ -66,20 +65,20 @@ export const Quiz = () => {
             setIsPro(false);
             setHasPlan(false);
           }
-          setPlanReady(true);
+          setResolvedAuthKey(uid);
         },
         (err) => {
           console.warn('Error checking pro status in Quiz:', err);
           setIsPro(false);
           setHasPlan(false);
-          setPlanReady(true);
+          setResolvedAuthKey(uid);
         }
       );
     } catch (e) {
       console.warn('Error checking pro status in Quiz:', e);
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey(uid);
     }
 
     return () => {

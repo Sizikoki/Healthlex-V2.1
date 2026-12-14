@@ -32,7 +32,8 @@ export const MatchGame = () => {
   const userIsLoggedIn = Boolean(previewRole || uid);
 
   // Auth çözülmeden ve giriş yapmış kullanıcıda users/{uid} ilk onSnapshot cevabı gelmeden planReady=false kalır.
-  const [planReady, setPlanReady] = useState(() => Boolean(previewRole));
+  const [resolvedAuthKey, setResolvedAuthKey] = useState(null);
+  const planReady = Boolean(previewRole) || (authReady && resolvedAuthKey === (uid || '__guest__'));
   const [isPro, setIsPro] = useState(() => previewRole === 'pro');
   const [hasPlan, setHasPlan] = useState(() => previewRole === 'pro');
   const [hasActiveRound, setHasActiveRound] = useState(false);
@@ -56,23 +57,21 @@ export const MatchGame = () => {
     if (previewRole) {
       setIsPro(previewRole === 'pro');
       setHasPlan(previewRole === 'pro');
-      setPlanReady(true);
       return;
     }
 
     if (!authReady) {
-      setPlanReady(false);
+      setResolvedAuthKey(null);
       return;
     }
 
     if (!uid) {
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey('__guest__');
       return;
     }
 
-    setPlanReady(false);
     let unsubDoc = null;
 
     try {
@@ -86,18 +85,18 @@ export const MatchGame = () => {
           setIsPro(false);
           setHasPlan(false);
         }
-        setPlanReady(true);
+        setResolvedAuthKey(uid);
       }, (err) => {
         console.warn('[MatchGame] Error checking plan:', err);
         setIsPro(false);
         setHasPlan(false);
-        setPlanReady(true);
+        setResolvedAuthKey(uid);
       });
     } catch (e) {
       console.warn('[MatchGame] Error setting up user listener:', e);
       setIsPro(false);
       setHasPlan(false);
-      setPlanReady(true);
+      setResolvedAuthKey(uid);
     }
 
     return () => {
