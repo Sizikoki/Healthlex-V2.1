@@ -79,7 +79,7 @@ const PRONUNCIATION_RULES = [
       </>
     ),
     examples: ['rhinitis', 'myorrhexis'],
-    pronunciations: ['rinit', 'miyoreksis'],
+    pronunciations: ['rinitis', 'miyoreksis'],
   },
   {
     letter: 'sch',

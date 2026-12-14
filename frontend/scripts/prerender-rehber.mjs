@@ -181,7 +181,7 @@ const prerenderContent = `
             <tr><td>ch</td><td>k</td><td>cholera</td><td>kolera</td></tr>
             <tr><td>ph</td><td>f</td><td>pharynx</td><td>farinks</td></tr>
             <tr><td>th</td><td>t</td><td>thorax</td><td>toraks</td></tr>
-            <tr><td>rh, rrh</td><td>r</td><td>rhinitis, myorrhexis</td><td>rinit, miyoreksis</td></tr>
+            <tr><td>rh, rrh</td><td>r</td><td>rhinitis, myorrhexis</td><td>rinitis, miyoreksis</td></tr>
             <tr><td>sch</td><td>Çoğunlukla ş, ama terime göre değişir</td><td>schizophrenia, ischium</td><td>şizofreni, iskium</td></tr>
             <tr><td>t</td><td>i + ünlü önünde genellikle s; önünde s varsa t kalır</td><td>articulatio, ostium</td><td>artikulasyo, ostium</td></tr>
             <tr><td>s</td><td>İki ünlü arasındaki tek s, z okunur; çift ss, s kalır</td><td>oesophagus, fossa</td><td>özofagus, fossa</td></tr>
