@@ -166,12 +166,12 @@ export const Profile = () => {
   // Handlers
   // ----------------------------------------------------
   const handleLogout = async () => {
+    logout();
     try {
       await signOut(auth);
     } catch (error) {
       console.error('Logout error:', error);
     }
-    logout();
     toast.success(t('loggedOut', 'Çıkış yapıldı'));
     navigate('/login');
   };

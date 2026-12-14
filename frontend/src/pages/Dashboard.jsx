@@ -1363,8 +1363,8 @@ export const Dashboard = () => {
 
   // Logout
   const handleLogout = async () => {
-    try { await signOut(auth); } catch (err) { console.error('Logout error:', err); }
     logout();
+    try { await signOut(auth); } catch (err) { console.error('Logout error:', err); }
     window.location.href = '/login';
   };
 

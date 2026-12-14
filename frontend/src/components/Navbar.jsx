@@ -30,12 +30,12 @@ export const Navbar = () => {
     location.pathname === path || (path === '/favorilerim' && location.pathname === '/tekrar');
 
   const handleLogout = async () => {
+    logout();
     try {
       await signOut(auth);
     } catch (error) {
       console.error('Logout error:', error);
     }
-    logout();
     window.location.href = '/login';
   };
 

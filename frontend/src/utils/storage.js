@@ -1,5 +1,5 @@
 // Browser localStorage utilities for user progress tracking
-// All user-specific data is namespaced by user email to ensure data isolation
+// All user-specific data is namespaced by user uid to ensure data isolation
 import { auth, db } from '@/firebase/config';
 import { doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, writeBatch } from 'firebase/firestore';
 
@@ -14,14 +14,37 @@ const STORAGE_KEYS = {
   STUDY_STREAK: 'medterm_streak'
 };
 
+const migratedUserStorageKeys = new Set();
+
+const migrateEmailKeyToUidOnce = (baseKey, uid, email) => {
+  const uidKey = `${baseKey}_${uid}`;
+  if (!email || migratedUserStorageKeys.has(uidKey)) return;
+  migratedUserStorageKeys.add(uidKey);
+
+  try {
+    if (localStorage.getItem(uidKey) === null) {
+      const emailKey = `${baseKey}_${email}`;
+      const legacyValue = localStorage.getItem(emailKey);
+      if (legacyValue !== null) {
+        localStorage.setItem(uidKey, legacyValue);
+        localStorage.removeItem(emailKey);
+      }
+    }
+  } catch (e) {
+    console.warn('[storage] Error migrating email storage key to uid:', uidKey, e);
+  }
+};
+
 // Helper function to generate user-specific storage keys
 const getUserStorageKey = (baseKey) => {
   const user = getUser();
-  const email = user?.email || auth?.currentUser?.email;
-  if (!email) {
+  const uid = user?.uid || auth?.currentUser?.uid;
+  if (!uid) {
     return `${baseKey}_guest`;
   }
-  return `${baseKey}_${email}`;
+  const email = user?.email || auth?.currentUser?.email;
+  migrateEmailKeyToUidOnce(baseKey, uid, email);
+  return `${baseKey}_${uid}`;
 };
 
 // ── Flashcard Guest Daily Limit (Günde 5 Oyun Sınırı) ────────────────────────
@@ -316,9 +339,9 @@ export const getUserTrialState = (currentUser) => {
   }
 
   // Local storage fallback (sadece gerçekten trial bayrağı olan kullanıcılar için)
-  const storageKey = user.uid ? `healthlex_trial_start_${user.uid}` : 'healthlex_user_trial_start';
+  const storageKey = user.uid ? `healthlex_trial_start_${user.uid}` : null;
   if (!endMs) {
-    const storedStart = localStorage.getItem(storageKey);
+    const storedStart = storageKey ? localStorage.getItem(storageKey) : null;
     if (storedStart) {
       const parsed = parseInt(storedStart, 10);
       if (!isNaN(parsed)) endMs = parsed + (3 * 24 * 60 * 60 * 1000);
@@ -329,7 +352,9 @@ export const getUserTrialState = (currentUser) => {
   if (!endMs) {
     const now = Date.now();
     endMs = now + (3 * 24 * 60 * 60 * 1000);
-    localStorage.setItem(storageKey, now.toString());
+    if (storageKey) {
+      localStorage.setItem(storageKey, now.toString());
+    }
   }
 
   const now = Date.now();
@@ -448,8 +473,8 @@ export const logout = () => {
   const uid = user?.uid || auth?.currentUser?.uid;
 
   // Clear local progress cache for the logged out user
-  const progressKey = getUserStorageKey(STORAGE_KEYS.PROGRESS);
-  if (progressKey) {
+  const progressKey = uid ? getUserStorageKey(STORAGE_KEYS.PROGRESS) : null;
+  if (uid && progressKey && !progressKey.endsWith('_guest')) {
     localStorage.removeItem(progressKey);
   }
   
