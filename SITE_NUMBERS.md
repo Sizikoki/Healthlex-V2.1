@@ -360,6 +360,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 ### d) Plan Limitlerinde Şu An Yanlış / Eski Olanlar
 1. **`frontend/src/pages/Dashboard.jsx`**: `const remainingPlays = flashcardInfo?.playsRemaining ?? 5;` ve `const totalPlays = flashcardInfo?.maxPlays ?? 5;` — **KOD İÇİ TEKRAR** (`MAX_GUEST_DAILY_FLASHCARDS` sabiti yerine `5` sayısı kod içine tekrar yazılmıştır).
 2. **`frontend/src/i18n/translations.js` [L233, L621] ve `frontend/src/pages/Progress.jsx` [L90]**: "Son 10 flashcard oturumu" ifadesi günlük kota değil, oturum geçmişi limitidir; kota ile karıştırılmamalıdır.
+3. **`frontend/src/pages/Flashcards.jsx`**: `SHORT_SESSION_TARGET = 5` ve `"5 kart çalıştın."` başlığı (ilk 5 kartlık çalışma sonu paneli `hlx_first_session_done` ve GA4 `study_session_completed` `item_count: 5`) günlük misafir kotası değil, ilk oturum kilometre taşı sayısıdır.
 
 ---
 

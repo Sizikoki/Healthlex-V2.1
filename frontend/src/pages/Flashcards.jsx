@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, RotateCw, ChevronRight, Check, X, Sparkles, Shield } from 'lucide-react';
+import { ArrowLeft, RotateCw, ChevronRight, Check, X, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -16,6 +16,29 @@ import { getPreviewRole } from '@/utils/planAccess';
 import { useReview } from '@/hooks/useReview';
 import { useAuthReady } from '@/hooks/useAuthReady';
 import { updateCanonicalUrl } from '@/utils/seo';
+import { trackEvent } from '@/services/analytics';
+
+const FLASH_HINT_KEY = 'hlx_flash_hint_seen';
+const FIRST_SESSION_KEY = 'hlx_first_session_done';
+const SHORT_SESSION_TARGET = 5;
+
+const safeGetFlag = (key) => {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(key) === '1';
+  } catch {
+    return true;
+  }
+};
+
+const safeSetFlag = (key) => {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(key, '1');
+    }
+  } catch {
+    // ignore storage errors
+  }
+};
 
 export const Flashcards = () => {
   const { currentLanguage, t } = useLanguage();
@@ -80,6 +103,14 @@ export const Flashcards = () => {
   const [learnedCount, setLearnedCount] = useState(0);
   const [skippedCount, setSkippedCount] = useState(0);
   const [completedSummary, setCompletedSummary] = useState(null);
+
+  // (a) İlk kullanım ipucu (hlx_flash_hint_seen)
+  const [showFirstHint, setShowFirstHint] = useState(() => !safeGetFlag(FLASH_HINT_KEY));
+  // (b) Bu oturumda çevrilip sonrakine geçilen kart sayısı ve 5 kartlık çalışma sonu paneli
+  const [studiedInSession, setStudiedInSession] = useState(0);
+  const [showFiveCardPanel, setShowFiveCardPanel] = useState(false);
+  const currentCardFlippedRef = useRef(false);
+  const sessionCompletedTrackedRef = useRef(false);
 
   const [loading, setLoading] = useState(true);
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -205,6 +236,13 @@ export const Flashcards = () => {
       prevParts[0] === (categoryId || 'all') &&
       prevParts[2] === authKey;
 
+    if (!isLanguageChangeOnly) {
+      setStudiedInSession(0);
+      setShowFiveCardPanel(false);
+      currentCardFlippedRef.current = false;
+      sessionCompletedTrackedRef.current = false;
+    }
+
     loadTerms(false, isLanguageChangeOnly);
     updateStreak();
   }, [effectiveAuthReady, planReady, previewRole, uid, categoryId, currentLanguage, loadTerms]);
@@ -212,8 +250,20 @@ export const Flashcards = () => {
   const currentTerm = terms[currentIndex];
   const progress = terms.length > 0 ? ((currentIndex) / terms.length) * 100 : 0;
 
+  const dismissFirstHint = useCallback(() => {
+    setShowFirstHint((prev) => {
+      if (prev) safeSetFlag(FLASH_HINT_KEY);
+      return false;
+    });
+  }, []);
+
   const handleFlip = () => {
-    setIsFlipped(!isFlipped);
+    const nextFlipped = !isFlipped;
+    if (nextFlipped) {
+      currentCardFlippedRef.current = true;
+      dismissFirstHint();
+    }
+    setIsFlipped(nextFlipped);
   };
 
   const handleKnow = () => {
@@ -234,7 +284,33 @@ export const Flashcards = () => {
   };
 
   const goToNext = (wasLearned) => {
+    const wasFlipped = currentCardFlippedRef.current || isFlipped;
+    currentCardFlippedRef.current = false;
     setIsFlipped(false);
+
+    let nextStudied = studiedInSession;
+    if (wasFlipped) {
+      nextStudied = studiedInSession + 1;
+      setStudiedInSession(nextStudied);
+
+      if (nextStudied === SHORT_SESSION_TARGET && !sessionCompletedTrackedRef.current) {
+        sessionCompletedTrackedRef.current = true;
+        trackEvent('study_session_completed', {
+          path: 'cards',
+          category: categoryId && categoryId !== 'all' ? categoryId : 'all',
+          item_count: SHORT_SESSION_TARGET,
+        });
+
+        // Yalnız ilk seferde ve misafir sınır uyarısı açık değilken bitiş panelini göster
+        if (!safeGetFlag(FIRST_SESSION_KEY)) {
+          safeSetFlag(FIRST_SESSION_KEY);
+          if (!(isLimited && showGuestModal) && currentIndex < terms.length - 1) {
+            setShowFiveCardPanel(true);
+          }
+        }
+      }
+    }
+
     const finalLearned = wasLearned ? learnedCount + 1 : learnedCount;
     if (currentIndex < terms.length - 1) {
       setCurrentIndex(currentIndex + 1);
@@ -251,6 +327,10 @@ export const Flashcards = () => {
     setIsFlipped(false);
     setLearnedCount(0);
     setSkippedCount(0);
+    setStudiedInSession(0);
+    setShowFiveCardPanel(false);
+    currentCardFlippedRef.current = false;
+    sessionCompletedTrackedRef.current = false;
     setShowGuestModal(false);
     loadTerms(true, false); // isRestart=true, isLanguageChange=false
   };
@@ -439,138 +519,210 @@ export const Flashcards = () => {
           </div>
         </div>
 
-        {/* Flashcard */}
-        <div className="perspective-1000 mb-8">
-          {/* key: kart değişince yeni kart sıfırdan, çevrilmemiş açılır (dönüş animasyonunda sıradaki kartın cevabı görünmesin) */}
-          <Card
-            key={currentTerm?.id ?? currentIndex}
-            className={`grid min-h-[390px] sm:min-h-[350px] cursor-pointer transition-all duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180' : ''
-              }`}
-            onClick={handleFlip}
-            style={{
-              transformStyle: 'preserve-3d',
-              transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0)',
-            }}
-          >
-            {/* Front */}
-            <div
-              className="col-start-1 row-start-1 backface-hidden flex flex-col items-center justify-center p-5 sm:p-8 bg-gradient-to-br from-primary/5 to-secondary/5 overflow-hidden"
-              style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-            >
-              <div
-                lang={currentLanguage === 'en' ? 'en' : 'tr'}
-                className="text-xs sm:text-sm font-medium text-muted-foreground uppercase tracking-widest mb-3 sm:mb-4"
+        {/* (b) 5 Kartlık Çalışma Sonu Paneli (yalnız ilk seferde ve misafir sınır uyarısı yokken) */}
+        {showFiveCardPanel && !(isLimited && showGuestModal) ? (
+          <Card className="p-6 sm:p-8 text-center shadow-lg border border-border mb-8 max-w-lg mx-auto">
+            <h2 className="text-2xl font-bold text-[#0f1b33] dark:text-foreground mb-2 font-['Lora',Georgia,serif]">
+              5 kart çalıştın.
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+              Devam edebilir ya da zorlandığın terimleri favorilerine ekleyip sonra tekrar çalışabilirsin.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                type="button"
+                onClick={() => setShowFiveCardPanel(false)}
+                className="w-full min-h-[48px] bg-[#0f766e] hover:bg-[#0b5f5c] text-white font-bold text-base"
               >
-                {t('term', 'Terim')}
-              </div>
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-4 sm:mb-6 break-words px-2 max-w-full hyphens-auto font-serif">
-                {formatMedicalTerm(currentTerm.term)}
-              </div>
-              <div className="text-xs sm:text-sm text-muted-foreground">
-                {t('clickToFlip', 'Kartı çevirmek için tıkla')}
-              </div>
-            </div>
-
-            {/* Back */}
-            <div
-              className="col-start-1 row-start-1 backface-hidden flex flex-col items-center justify-center py-6 px-4 sm:p-6 bg-gradient-to-br from-secondary/5 to-accent/5"
-              style={{
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-                transform: 'rotateY(180deg)'
-              }}
-            >
-              <div
-                lang={currentLanguage === 'en' ? 'en' : 'tr'}
-                className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1.5"
-              >
-                {currentLanguage === 'en' ? t('englishDefinitionLabel', 'Definition / English Meaning') : t('turkishDefinitionLabel', 'Türkçe Tanım')}
-              </div>
-              {currentLanguage === 'en' && (currentTerm.english || currentTerm.turkish) && currentTerm.englishDefinition && (
-                <div className="text-base sm:text-lg font-bold text-primary text-center mb-1 break-words">
-                  {currentTerm.english || currentTerm.turkish}
-                </div>
+                Kartlara devam et
+              </Button>
+              {isUserLoggedIn ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="w-full min-h-[48px] font-semibold text-base"
+                >
+                  <Link to="/dashboard">Panelime dön</Link>
+                </Button>
+              ) : (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="w-full min-h-[48px] font-semibold text-base"
+                >
+                  <Link
+                    to="/register"
+                    onClick={() => {
+                      try {
+                        sessionStorage.removeItem('healthlex_selected_plan');
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                  >
+                    Ücretsiz hesap aç
+                  </Link>
+                </Button>
               )}
-              <div className={`text-center text-foreground max-w-md px-1 sm:px-2 leading-relaxed mb-3 break-words ${
-                currentLanguage === 'en' && currentTerm.englishDefinition ? 'text-xs sm:text-sm font-medium' : 'text-lg sm:text-xl font-bold'
-              }`}>
-                {currentLanguage === 'en'
-                  ? (currentTerm.englishDefinition || currentTerm.english || currentTerm.turkish || currentTerm.turkishDefinition || currentTerm.definition)
-                  : (currentTerm.turkishDefinition || currentTerm.definition)}
+            </div>
+          </Card>
+        ) : (
+          <>
+            {/* (a) İlk kullanım ipucu */}
+            {showFirstHint && (
+              <div
+                role="note"
+                className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-[#0f766e]/25 bg-[#0f766e]/10 px-3 py-1.5 text-xs sm:text-sm text-[#0f1b33] dark:text-foreground"
+              >
+                <span className="truncate font-medium">
+                  <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#0f766e] align-middle" aria-hidden="true" />
+                  Anlamını tahmin et, sonra kartı çevirip kontrol et.
+                </span>
+                <button
+                  type="button"
+                  onClick={dismissFirstHint}
+                  aria-label="İpucunu kapat"
+                  className="shrink-0 rounded p-0.5 text-[#0f766e] hover:bg-[#0f766e]/15 transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
+            )}
 
-              {/* Morfem Analizi */}
-              {currentTerm && parseRootsToMorphemes(currentTerm?.roots).length > 0 && (
-                <div className="mt-1 pt-2 sm:mt-2 sm:pt-3 border-t border-border/50 max-w-md w-full text-center">
+            {/* Flashcard */}
+            <div className="perspective-1000 mb-8">
+              {/* key: kart değişince yeni kart sıfırdan, çevrilmemiş açılır (dönüş animasyonunda sıradaki kartın cevabı görünmesin) */}
+              <Card
+                key={currentTerm?.id ?? currentIndex}
+                className={`grid min-h-[390px] sm:min-h-[350px] cursor-pointer transition-all duration-500 transform-style-3d ${isFlipped ? 'rotate-y-180' : ''
+                  }`}
+                onClick={handleFlip}
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0)',
+                }}
+              >
+                {/* Front */}
+                <div
+                  className="col-start-1 row-start-1 backface-hidden flex flex-col items-center justify-center p-5 sm:p-8 bg-gradient-to-br from-primary/5 to-secondary/5 overflow-hidden"
+                  style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                >
                   <div
                     lang={currentLanguage === 'en' ? 'en' : 'tr'}
-                    className="mb-1.5 text-[10px] sm:text-[11px] font-bold text-foreground/90 tracking-wide uppercase"
+                    className="text-xs sm:text-sm font-medium text-muted-foreground uppercase tracking-widest mb-3 sm:mb-4"
                   >
-                    {t('morphemeStructure', 'Morfem Yapısı')}
+                    {t('term', 'Terim')}
                   </div>
-                  <div className="flex flex-wrap items-center justify-center gap-1.5">
-                    {parseRootsToMorphemes(currentTerm?.roots).map((part, idx) => {
-                      const meaningText = part.meaning || '';
-
-
-                      return (
-                        <React.Fragment key={idx}>
-                          {idx > 0 && (
-                            <span className="text-[10px] text-muted-foreground/70 font-bold select-none">+</span>
-                          )}
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-border/70 bg-muted/60 text-[11px] sm:text-xs font-mono font-medium shadow-xs break-words">
-                            <span className="font-semibold text-foreground">{part.root}</span>
-                            {meaningText && (
-                              <span className="text-[10px] sm:text-[10.5px] font-sans font-normal text-muted-foreground">
-                                ({meaningText})
-                              </span>
-                            )}
-                          </span>
-                        </React.Fragment>
-                      );
-                    })}
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-4 sm:mb-6 break-words px-2 max-w-full hyphens-auto font-serif">
+                    {formatMedicalTerm(currentTerm.term)}
+                  </div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">
+                    {t('clickToFlip', 'Kartı çevirmek için tıkla')}
                   </div>
                 </div>
-              )}
+
+                {/* Back */}
+                <div
+                  className="col-start-1 row-start-1 backface-hidden flex flex-col items-center justify-center py-6 px-4 sm:p-6 bg-gradient-to-br from-secondary/5 to-accent/5"
+                  style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)'
+                  }}
+                >
+                  <div
+                    lang={currentLanguage === 'en' ? 'en' : 'tr'}
+                    className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1.5"
+                  >
+                    {currentLanguage === 'en' ? t('englishDefinitionLabel', 'Definition / English Meaning') : t('turkishDefinitionLabel', 'Türkçe Tanım')}
+                  </div>
+                  {currentLanguage === 'en' && (currentTerm.english || currentTerm.turkish) && currentTerm.englishDefinition && (
+                    <div className="text-base sm:text-lg font-bold text-primary text-center mb-1 break-words">
+                      {currentTerm.english || currentTerm.turkish}
+                    </div>
+                  )}
+                  <div className={`text-center text-foreground max-w-md px-1 sm:px-2 leading-relaxed mb-3 break-words ${
+                    currentLanguage === 'en' && currentTerm.englishDefinition ? 'text-xs sm:text-sm font-medium' : 'text-lg sm:text-xl font-bold'
+                  }`}>
+                    {currentLanguage === 'en'
+                      ? (currentTerm.englishDefinition || currentTerm.english || currentTerm.turkish || currentTerm.turkishDefinition || currentTerm.definition)
+                      : (currentTerm.turkishDefinition || currentTerm.definition)}
+                  </div>
+
+                  {/* Morfem Analizi */}
+                  {currentTerm && parseRootsToMorphemes(currentTerm?.roots).length > 0 && (
+                    <div className="mt-1 pt-2 sm:mt-2 sm:pt-3 border-t border-border/50 max-w-md w-full text-center">
+                      <div
+                        lang={currentLanguage === 'en' ? 'en' : 'tr'}
+                        className="mb-1.5 text-[10px] sm:text-[11px] font-bold text-foreground/90 tracking-wide uppercase"
+                      >
+                        {t('morphemeStructure', 'Morfem Yapısı')}
+                      </div>
+                      <div className="flex flex-wrap items-center justify-center gap-1.5">
+                        {parseRootsToMorphemes(currentTerm?.roots).map((part, idx) => {
+                          const meaningText = part.meaning || '';
+
+
+                          return (
+                            <React.Fragment key={idx}>
+                              {idx > 0 && (
+                                <span className="text-[10px] text-muted-foreground/70 font-bold select-none">+</span>
+                              )}
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-border/70 bg-muted/60 text-[11px] sm:text-xs font-mono font-medium shadow-xs break-words">
+                                <span className="font-semibold text-foreground">{part.root}</span>
+                                {meaningText && (
+                                  <span className="text-[10px] sm:text-[10.5px] font-sans font-normal text-muted-foreground">
+                                    ({meaningText})
+                                  </span>
+                                )}
+                              </span>
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+              </Card>
             </div>
 
-          </Card>
-        </div>
+            {/* Actions */}
+            {isFlipped && (
+              <div className="grid grid-cols-2 gap-4">
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={handleDontKnow}
+                  className="h-16 text-lg"
+                >
+                  <X className="w-5 h-5 mr-2" />
+                  {t('dontKnow')}
+                </Button>
+                <Button
+                  size="lg"
+                  onClick={handleKnow}
+                  className="h-16 text-lg gradient-primary"
+                >
+                  <Check className="w-5 h-5 mr-2" />
+                  {t('know')}
+                </Button>
+              </div>
+            )}
 
-        {/* Actions */}
-        {isFlipped && (
-          <div className="grid grid-cols-2 gap-4">
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={handleDontKnow}
-              className="h-16 text-lg"
-            >
-              <X className="w-5 h-5 mr-2" />
-              {t('dontKnow')}
-            </Button>
-            <Button
-              size="lg"
-              onClick={handleKnow}
-              className="h-16 text-lg gradient-primary"
-            >
-              <Check className="w-5 h-5 mr-2" />
-              {t('know')}
-            </Button>
-          </div>
-        )}
-
-        {!isFlipped && (
-          <div className="text-center">
-            <Button
-              size="lg"
-              onClick={handleFlip}
-              className="h-16 px-8 text-lg gradient-primary"
-            >
-              {t('flipCard')}
-              <ChevronRight className="w-5 h-5 ml-2" />
-            </Button>
-          </div>
+            {!isFlipped && (
+              <div className="text-center">
+                <Button
+                  size="lg"
+                  onClick={handleFlip}
+                  className="h-16 px-8 text-lg gradient-primary"
+                >
+                  {t('flipCard')}
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
