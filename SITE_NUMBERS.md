@@ -14,7 +14,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 - [ ] `frontend/src/data/medicalTerms.js` bundle'ına yeni terimlerin eklendiğini doğrulayın.
 - [ ] Sabit metin geçen yerleri yeni kurala (`aşağı yuvarlanmış onluk + "+"`, örn. 947 → `940+`) göre güncelleyin:
   - `frontend/src/data/homeContent.js` (`micro2` ikna metinleri)
-  - `frontend/src/pages/Welcome.jsx`
+  - `frontend/src/pages/Welcome.jsx` (örnek kart: `HAREKET TERİMLERİ · 19 KART` — yalnız `movement_terms` alt kategorisi değişirse)
   - `frontend/src/pages/Dashboard.jsx`
   - `frontend/src/pages/TermDetail.jsx`
   - `frontend/public/index.html` (`meta description`, `og:description`, `twitter:description`)
@@ -33,7 +33,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
   - `frontend/src/components/HomePricingSection.jsx` & `frontend/src/pages/Pricing.jsx`
   - `frontend/src/pages/FAQ.jsx` & `frontend/scripts/prerender-faq.mjs`
   - `frontend/src/pages/Profile.jsx`
-  - `frontend/src/pages/Welcome.jsx`
   - `frontend/src/components/TrialDashboardView.jsx`
   - `frontend/src/pages/MorphemeDetail.jsx`
 
@@ -48,7 +47,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
   - `frontend/src/pages/Guide/components/RightSidebar.jsx` & `frontend/src/pages/Guide/sections/Section8HowToStudy.jsx`
   - `frontend/src/components/HomePricingSection.jsx` & `frontend/src/pages/Pricing.jsx`
   - `frontend/src/pages/FAQ.jsx` & `frontend/scripts/prerender-faq.mjs`
-  - `frontend/src/pages/Profile.jsx` & `frontend/src/pages/Welcome.jsx`
+  - `frontend/src/pages/Profile.jsx`
   - `frontend/src/pages/Dashboard.jsx` (istatistik ve kalan morfem hesapları, `/ 571` kod içi tekrarları)
   - `frontend/src/pages/MorphemeExplorer.jsx` (kilit metinleri)
 
@@ -61,7 +60,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
   - `frontend/src/components/TopInfoBar.jsx` (indirim oranları)
   - `frontend/src/pages/Auth.jsx` (plan seçim kutuları)
   - `frontend/src/pages/Dashboard.jsx` (yükseltme diyalogları ve plan tutarı)
-  - `frontend/src/pages/Welcome.jsx` (fiyat ve indirim özetleri)
   - `frontend/src/utils/storage.js` (`getFormattedPlanPrice` fonksiyonu)
 
 ### 5. Plan Limiti veya Süresi Değiştiğinde
@@ -74,7 +72,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
   - `frontend/src/i18n/translations.js` (`guestFlashcardDailyLimitDesc`, `userFlashcardDailyLimitDesc`, `userFlashcardRestartLimitDesc`)
   - `frontend/src/pages/Flashcards.jsx` & `frontend/src/pages/Games.jsx`
   - `frontend/src/pages/FAQ.jsx` & `frontend/scripts/prerender-faq.mjs`
-  - `frontend/src/pages/Dashboard.jsx` & `frontend/src/pages/Welcome.jsx`
+  - `frontend/src/pages/Dashboard.jsx` & `frontend/src/pages/Welcome.jsx` (ücretsiz hesap listesi: 50 morfem, 20 terimlik favori, haftada 5'er hak)
   - `frontend/src/pages/MorphemeExplorer.jsx`
   - `frontend/src/components/HomePricingSection.jsx` & `frontend/src/pages/Pricing.jsx`
   - `frontend/public/index.html` (JSON-LD offers açıklama)
@@ -114,7 +112,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/data/homeContent.js` | `step2Desc: (termCount) => \`Each part has a meaning and repeats across \${termCount}+ terms.\`` | dinamik (kurala aykırı çıktı) | Metot adımı şablonu (Ekrana "947+" basar) |
 | `frontend/src/components/TopInfoBar.jsx` | `\`\${count}+ TERİM\`` | dinamik (kurala aykırı çıktı) | Kayan bant: Ekrana "947+ TERİM" basar |
 | `frontend/src/components/TopInfoBar.jsx` | `\`\${count}+ TERMS\`` | dinamik (kurala aykırı çıktı) | Kayan bant: Ekrana "947+ TERMS" basar |
-| `frontend/src/pages/Welcome.jsx` | `{isTr ? '16 kategori, 940+ detaylı tıbbi terim ve klinik köken.' : '16 categories, 940+ medical terms with origins.'}` | sabit metin | Karşılama sayfası Pro ayrıcalıkları kartı (Kurala uygun: 940+) |
+| `frontend/src/pages/Welcome.jsx` | `HAREKET TERİMLERİ · 19 KART` | sabit metin | Karşılama sayfası örnek kart başlığı; `movement_terms` alt kategorisindeki terim sayısı (19). Bu kategoriye terim eklenir/silinirse güncelle |
 | `frontend/public/index.html` | `<meta name="description" content="Tıp ve sağlık öğrencileri için interaktif tıbbi terminoloji ve anatomi platformu. 940+ terim, 550+ morfem, 16 kategori ve 4 oyun moduyla Latince tıp terimlerini kök mantığıyla kalıcı öğrenin." />` | betik/meta | HTML meta description etiketi (Terim: 940+, Morfem: 550+) |
 | `frontend/public/index.html` | `<meta property="og:description" content="940+ tıbbi terim, 550+ morfem ve 4 oyun modu ile tıp terimlerini ezberlemeden, kök mantığıyla kalıcı olarak öğrenin. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme." />` | betik/meta | OpenGraph açıklama etiketi (Terim: 940+, Morfem: 550+) |
 | `frontend/public/index.html` | `<meta name="twitter:description" content="940+ tıbbi terim, 550+ morfem ve 4 oyun modu ile tıp terimlerini ezberlemeden, kök mantığıyla kalıcı olarak öğrenin. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme." />` | betik/meta | Twitter Card açıklama etiketi (Terim: 940+, Morfem: 550+) |
@@ -212,18 +210,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Dashboard.jsx` | `? '571 morfemin tamamı hesabına tanımlı. Morfem Atlası’nda "Öğrendim" butonuna basarak...'` | sabit metin | Pano Pro plan tebrik mesajı (TR) |
 | `frontend/src/pages/Dashboard.jsx` | `: 'All 571 morphemes are unlocked. Visit Morpheme Atlas and click "Mark Learned"...'` | sabit metin | Pano Pro plan tebrik mesajı (EN) |
 | `frontend/src/pages/Dashboard.jsx` | `571 {isTr ? 'morfem' : 'morphemes'}` | sabit metin | Pano alt özet rozeti |
-| `frontend/src/pages/Welcome.jsx` | `Kütüphanenin tamamını, tüm 571+ morfemi ve 4 oyun modunun hepsini sınırsızca kullanabilirsin.` | sabit metin | Karşılama sayfası Pro üyelik tebrik metni (TR) |
-| `frontend/src/pages/Welcome.jsx` | `Enjoy full unrestricted access to all terms, 571+ morphemes, and 4 game modes.` | sabit metin | Karşılama sayfası Pro üyelik tebrik metni (EN) |
-| `frontend/src/pages/Welcome.jsx` | `v: '571+',` | sabit metin | Karşılama sayfası Pro istatistik kutusu değeri |
-| `frontend/src/pages/Welcome.jsx` | `: 'All 571+ prefixes, roots, and suffixes completely unlocked.'` | sabit metin | Karşılama sayfası Pro açıklama metni |
-| `frontend/src/pages/Welcome.jsx` | `unit: isTr ? '/ 571+ morfem' : '/ 571+ morphemes',` | sabit metin | Karşılama sayfası morfem birim metni |
-| `frontend/src/pages/Welcome.jsx` | `mobileUnit: isTr ? '/ 571+ açık' : '/ 571+ open',` | sabit metin | Karşılama sayfası mobil birim metni |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morfem listesi', ..., limit: '571+ morfem açık', ..., pro: '571+ morfem' },` | sabit metin | Karşılama tablosu Pro satırı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morpheme list', ..., limit: '571+ morphemes open', ..., pro: '571+ morphemes' },` | sabit metin | Karşılama tablosu Pro satırı (EN) |
-| `frontend/src/pages/Welcome.jsx` | `16 kategori, 571+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.` | sabit metin | Karşılama sayfası Pro özellik listesi başlığı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `Enjoy unlimited access to all 16 categories, 571+ morphemes, and 4 game modes.` | sabit metin | Karşılama sayfası Pro özellik listesi başlığı (EN) |
-| `frontend/src/pages/Welcome.jsx` | `16 kategori, 571+ morfem ve 4 oyun modu sınırsız kullanımına hazır.` | sabit metin | Karşılama sayfası Pro hazır mesajı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{isTr ? '571 ön ek, kök ve son ek analizi ve türetim mantığı.' : '571 prefixes, roots and suffixes with logic.'}` | sabit metin | Karşılama sayfası özellik kartı alt metni |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem Atlası misafir bannerı (TR) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem Atlası misafir bannerı (EN) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem kartı kilit modalı misafir açıklaması (TR) |
@@ -298,12 +284,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Profile.jsx` | `You are on the Basic plan: 16 categories glossary, 150 morphemes, and unlimited Flashcards & Matching unlocked.` | sabit metin | Profil Temel plan açıklaması (EN) |
 | `frontend/src/pages/Profile.jsx` | `? '16 kategori, öğrenilen terimler, rozetler ve çalışma istatistiklerinizi içeren resmi PDF raporu.'` | sabit metin | Profil PDF indirme kartı açıklaması (TR) |
 | `frontend/src/pages/Profile.jsx` | `: 'Official PDF report containing 16 categories, learned terms, badges, and study stats.'}` | sabit metin | Profil PDF indirme kartı açıklaması (EN) |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Tüm kategoriler açık', pro: 'Sınırsız' },` | sabit metin | Karşılama sayfası plan tablosu (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'All categories unlocked', pro: 'Unlimited' },` | sabit metin | Karşılama sayfası plan tablosu (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? '16 kategori, 571+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.'` | sabit metin | Karşılama sayfası Pro aktivasyon metni (TR) |
-| `frontend/src/pages/Welcome.jsx` | `: 'Enjoy unlimited access to all 16 categories, 571+ morphemes, and 4 game modes.',` | sabit metin | Karşılama sayfası Pro aktivasyon metni (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? '16 kategori, 571+ morfem ve 4 oyun modu sınırsız kullanımına hazır.'` | sabit metin | Karşılama sayfası Pro aktivasyon metni 2 (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{isTr ? '16 kategori, 940+ detaylı tıbbi terim ve klinik köken.' : '16 categories, 940+ medical terms with origins.'}` | sabit metin | Karşılama sayfası Pro ayrıcalık kartı alt metni |
 | `frontend/src/components/TrialDashboardView.jsx` | `proLockCategories: '16 kategoride ilerleme takibi Temel plan ve üzeri planlarda açılır.',` | sabit metin | Deneme panosu kilitli kategori bildirimi (TR) |
 | `frontend/src/components/TrialDashboardView.jsx` | `proLockCategories: 'Progress tracking across 16 categories unlocks with Basic plan and above.',` | sabit metin | Deneme panosu kilitli kategori bildirimi (EN) |
 | `frontend/src/pages/MorphemeDetail.jsx` | `? '570+ morfem ve 16 kategori ile anatomiyi 4 interaktif oyun modunda test edin. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme ile bilginizi kalıcı hale getirin.'` | sabit metin | Morfem detay alt açıklama (TR) |
@@ -353,10 +333,12 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/i18n/translations.js` | `guestFlashcardRestartLimitDesc: "Misafir olarak günde en fazla 10 kez yeniden başlatabilirsin..."` | sabit metin | Flashcard günlük yeniden başlatma limiti açıklaması (TR/EN) |
 | `frontend/src/i18n/translations.js` | `guestMatchLockedDesc`, `guestMatchCardTitle`, `guestMatchCardDesc`, `registerToPlay`, `matchExclusiveToBasic`, `guestLimitCardDesc`, `guestProgressNotice` | sabit metin | Misafir 2 deneme ve ücretsiz hesap haftada 5 hak çeviri metinleri (TR/EN) |
 | `frontend/src/components/GuestLimitModal.jsx` | `Misafir olarak günde en fazla 5 kelime kartı...` / `diğer oyunlarda haftada 5’er hak...` | sabit metin fallback | Misafir limit modalı fallback açıklamaları |
-| `frontend/src/pages/Welcome.jsx` | `Ücretsiz hesapta Flashcard sınırsız; diğer 3 oyunda haftada 5’er hak · Pazartesi yenilenir.` / `diğer 3 oyunda toplam 2’şer deneme hakkın var.` | sabit metin | Karşılama sayfası Flashcard kota kartı, modül kartları ve karşılaştırma tablosu oyun satırları (TR/EN) |
 | `frontend/src/pages/Dashboard.jsx` | `plan: 'Haftada 5 hak · Pazartesi yenilenir'`, `enPlan: '5 plays/week · Resets Monday'` | sabit metin | Ücretsiz kullanıcı panosu Eşleştirme/Quiz/Morfem Yapıcı kart alt metinleri |
 | `frontend/src/pages/Games.jsx` | `guestMatchLockedDesc`, `guestFlashcardDailyLimitDesc`, `guestMatchCardTitle`, `guestMatchCardDesc`, `guestLimitCardDesc` | sabit metin fallback | Oyunlar sayfası GuestLimitModal fallback metinleri |
 | `frontend/src/pages/Profile.jsx` | `Ücretsiz hesaptasın: Flashcard sınırsız, Eşleştirme, Quiz ve Morfem Yapıcı’da haftada 5’er hak (Pazartesi yenilenir)...` | sabit metin | Profil sayfası ücretsiz hesap durum açıklaması (TR/EN) |
+| `frontend/src/pages/Welcome.jsx` | `'50 morfem (ön ek, kök, son ek)'` | sabit metin | Karşılama sayfası "Ücretsiz hesabında" listesi (`MAX_FREE_USER_MORPHEMES`) |
+| `frontend/src/pages/Welcome.jsx` | `'20 terimlik favori ve tekrar listesi'` | sabit metin | Karşılama sayfası "Ücretsiz hesabında" listesi (ücretsiz favori limiti; `Pricing.jsx` ile aynı) |
+| `frontend/src/pages/Welcome.jsx` | `Eşleştirme, Quiz ve Morfem Yapıcı'da haftada 5'er hak; Pazartesi yenilenir.` | sabit metin | Karşılama sayfası ücretsiz hesap haftalık oyun hakkı notu (`FREE_WEEKLY_TRIAL_LIMIT`) |
 | `frontend/src/pages/FAQ.jsx` & `frontend/scripts/prerender-faq.mjs` | `...toplam 2 deneme hakkına... haftada 5 hak (Pazartesi yenilenir)...` | sabit metin / betik | SSS cevabı 2 misafir (2 deneme) ve ücretsiz hesap (haftada 5 hak) açıklaması (TR/EN) |
 | `frontend/src/pages/Dashboard.jsx` | `const remainingPlays = flashcardInfo?.playsRemaining ?? 5;` | kod içi tekrar | Pano günlük kalan oyun hakkı fallback değeri (`MAX_GUEST_DAILY_FLASHCARDS` yerine sabit 5) |
 | `frontend/src/pages/Dashboard.jsx` | `const totalPlays = flashcardInfo?.maxPlays ?? 5;` | kod içi tekrar | Pano günlük toplam oyun hakkı fallback değeri (`MAX_GUEST_DAILY_FLASHCARDS` yerine sabit 5) |
@@ -374,9 +356,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (TR) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (EN) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem kart kilidi modalı (Misafir) |
-| `frontend/src/pages/Welcome.jsx` | `İlk 24 morfem açık; gerisinde ad görünür, anlam ve detay bulanık.` | sabit metin | Karşılama sayfası Misafir morfem kartı |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morfem listesi', ..., limit: 'İlk 24 morfem açık', sub: 'Gerisi kilitli: ad görünür, anlam bulanık', pro: '571+ morfem' },` | sabit metin | Karşılama tablosu satırı (TR) |
-| `frontend/src/pages/Welcome.jsx` | `{ name: 'Morpheme list', ..., limit: 'First 24 morphemes open', sub: 'Rest locked: name visible, meaning blurred', pro: '571+ morphemes' },` | sabit metin | Karşılama tablosu satırı (EN) |
 
 ### d) Plan Limitlerinde Şu An Yanlış / Eski Olanlar
 1. **`frontend/src/pages/Dashboard.jsx`**: `const remainingPlays = flashcardInfo?.playsRemaining ?? 5;` ve `const totalPlays = flashcardInfo?.maxPlays ?? 5;` — **KOD İÇİ TEKRAR** (`MAX_GUEST_DAILY_FLASHCARDS` sabiti yerine `5` sayısı kod içine tekrar yazılmıştır).
@@ -521,10 +500,6 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/src/pages/Auth.jsx` | `: 'Selected plan: Pro · 3-Day Free Trial (Then ₺2,000/yr)'}` | sabit metin | Kayıt/Giriş ekranı Pro plan seçimi (EN) |
 | `frontend/src/pages/Dashboard.jsx` | `? 'Pro ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Pano Pro plan yükseltme diyaloğu (TR) |
 | `frontend/src/pages/Dashboard.jsx` | `: 'Pro ₺2,000/yr · Lifetime ₺5,990 one-time'}` | sabit metin | Pano Pro plan yükseltme diyaloğu (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? 'Pro lansman fiyatı ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'` | sabit metin | Karşılama sayfası fiyat özeti (TR) |
-| `frontend/src/pages/Welcome.jsx` | `: 'Pro launch price ₺2,000/yr · Lifetime ₺5,990 one-time'` | sabit metin | Karşılama sayfası fiyat özeti (EN) |
-| `frontend/src/pages/Welcome.jsx` | `? 'Pro ₺2.000/yıl · Ömür Boyu ₺5.990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (TR) |
-| `frontend/src/pages/Welcome.jsx` | `: 'Pro ₺2,000/yr · Lifetime ₺5,990'` | sabit metin | Karşılama sayfası fiyat özeti 2 (EN) |
 | `frontend/src/utils/storage.js` | `return isTr ? '₺2.000/yıl' : '₺2,000/yr';` | sabit metin | Kullanıcı verisinden Pro plan fiyatını döndüren fonksiyon |
 
 ### d) Fiyatlarda Şu An Yanlış / Eski Olanlar
@@ -546,11 +521,7 @@ Kullanıcıya kategorilerin açık veya kilitli olduğuna dair sitede verilen t�
    - TR: `16 anatomik kategorinin ve tıbbi terimler sözlüğünün tamamı misafirler dahil tüm kullanıcılara açıktır.`
    - EN: `All 16 anatomical categories and the complete medical glossary are openly accessible to everyone, including guests.`
    - Vaat: Tıbbi terimler sözlüğü ve 16 kategorinin tamamının misafirler dahil herkese açık olduğu vurgulanır.
-3. **`frontend/src/pages/Welcome.jsx` (Karşılama Sayfası Özellik Tablosu):**
-   - TR: `{ name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Tüm kategoriler açık', pro: 'Sınırsız' }`
-   - EN: `{ name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'All categories unlocked', pro: 'Unlimited' }`
-   - Vaat: 16 kategoride sınırsız gezinme hakkı vadedilir.
-4. **`frontend/src/pages/Games.jsx` ve `frontend/src/i18n/translations.js` (`upgradePlanCardDesc`):**
+3. **`frontend/src/pages/Games.jsx` ve `frontend/src/i18n/translations.js` (`upgradePlanCardDesc`):**
    - TR: `Tüm oyun modlarına ve kategorilere sınırsız erişim için planınızı yükseltin.`
    - EN: `Upgrade your plan for unlimited access to all game modes and categories.`
 

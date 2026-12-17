@@ -133,6 +133,23 @@ export const initGoogleAnalytics = () => {
 };
 
 /**
+ * Sends a GA4 event only when analytics consent is granted and gtag is loaded.
+ * Otherwise does nothing (silently). Never pass personal data (name, e-mail, uid) in params.
+ * @param {string} name
+ * @param {Record<string, string | number | boolean>} [params]
+ */
+export const trackEvent = (name, params = {}) => {
+  if (typeof window === 'undefined' || !name) return;
+  try {
+    if (!hasConsent('analytics')) return;
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params);
+  } catch {
+    // Analytics must never break the UI
+  }
+};
+
+/**
  * Disables Google Analytics when user declines or revokes consent.
  */
 export const disableGoogleAnalytics = () => {

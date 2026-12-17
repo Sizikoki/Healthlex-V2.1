@@ -1,695 +1,461 @@
-import React, { useEffect, useState, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { useLanguage } from '@/context/LanguageContext';
-import { getUser } from '@/utils/storage';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, db } from '@/firebase/config';
 import { doc, onSnapshot } from 'firebase/firestore';
-import { getTermCount, getInitialTermCount } from '@/services/termCountService';
-import { checkIsPro, checkHasPaidPlan, MAX_GUEST_MORPHEMES, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
+import { auth, db } from '@/firebase/config';
+import { checkIsPro } from '@/utils/planAccess';
+import { getUserTrialState } from '@/utils/storage';
+import { trackEvent } from '@/services/analytics';
 import { updateCanonicalUrl } from '@/utils/seo';
 
+const LORA = "font-['Lora',Georgia,serif]";
+
+const BADGE_LABELS = {
+  free: 'Ücretsiz',
+  pro: 'Pro',
+  trial: 'Pro deneme',
+  lifetime: 'Ömür Boyu',
+};
+
+const FREE_FEATURES = [
+  'Sınırsız terim kartı',
+  '50 morfem (ön ek, kök, son ek)',
+  '20 terimlik favori ve tekrar listesi',
+  'Tüm vize testleri',
+];
+
+const CheckIcon = ({ className = '', size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+const QUICK_LINKS = [
+  {
+    to: '/rehber',
+    label: 'Rehber',
+    event: 'welcome_guide_click',
+    icon: (
+      <>
+        <path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2z" />
+        <path d="M22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z" />
+      </>
+    ),
+  },
+  {
+    to: '/morphemes',
+    label: 'Morfemler',
+    event: 'welcome_morphemes_click',
+    icon: (
+      <>
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </>
+    ),
+  },
+  {
+    to: '/favorilerim',
+    label: 'Favoriler',
+    event: 'welcome_favorites_click',
+    icon: (
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+    ),
+  },
+];
+
+/**
+ * Plan tespiti yalnız Firestore kullanıcı belgesinden yapılır (URL veya localStorage'a güvenilmez).
+ * Mevcut yardımcılar: Ömür Boyu (isLifetime / planType), deneme (getUserTrialState), Pro (checkIsPro).
+ */
+const resolvePlan = (userDoc) => {
+  if (!userDoc) return { accountType: null, trialEndText: '' };
+
+  if (userDoc.isLifetime === true || userDoc.planType === 'lifetime') {
+    return { accountType: 'lifetime', trialEndText: '' };
+  }
+
+  if (checkIsPro(userDoc)) {
+    const trial = getUserTrialState(userDoc);
+    if (trial.hasTrial && trial.isActive && trial.endDate) {
+      const trialEndText = trial.endDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+      return { accountType: 'trial', trialEndText };
+    }
+    return { accountType: 'pro', trialEndText: '' };
+  }
+
+  return { accountType: 'free', trialEndText: '' };
+};
+
+const Skeleton = ({ className = '' }) => (
+  <div className={`animate-pulse rounded-[14px] bg-[#e2e8f0] dark:bg-muted ${className}`} aria-hidden="true" />
+);
+
 export const Welcome = () => {
-  const [searchParams] = useSearchParams();
-  const { currentLanguage } = useLanguage();
-  const isTr = currentLanguage !== 'en';
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [firestoreData, setFirestoreData] = useState(null);
-  const [currentUser, setCurrentUser] = useState(null);
-  const [termCount, setTermCount] = useState(getInitialTermCount);
+  // undefined: oturum yükleniyor · null: oturum yok · object: Firebase kullanıcısı
+  const [authUser, setAuthUser] = useState(undefined);
+  // undefined: belge yükleniyor · null: okunamadı · object: belge verisi
+  const [userDoc, setUserDoc] = useState(undefined);
 
-  // Scroll to top & set canonical SEO URL on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateCanonicalUrl('https://www.healthlexmed.com/welcome');
   }, []);
 
-  // Fetch dynamic term count
+  // ?plan=... parametresine güvenilmez; varsa adres çubuğundan temizlenir
   useEffect(() => {
-    let isMounted = true;
-    getTermCount().then((val) => {
-      if (isMounted && typeof val === 'number') {
-        setTermCount(val);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    if (searchParams.has('plan')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('plan');
+      setSearchParams(next, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
-  // Listen to auth state and fetch user doc from Firestore
+  // Firebase oturumu + kullanıcı belgesi (onSnapshot)
   useEffect(() => {
     let unsubDoc = null;
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
+    const unsubAuth = onAuthStateChanged(auth, (user) => {
       if (unsubDoc) {
         unsubDoc();
         unsubDoc = null;
       }
-      const uid = user?.uid;
-      if (uid) {
-        try {
-          unsubDoc = onSnapshot(
-            doc(db, 'users', uid),
-            (snap) => {
-              if (snap.exists()) {
-                setFirestoreData(snap.data());
-              }
-            },
-            (e) => {
-              console.warn('[Welcome] Could not fetch user data:', e);
-            }
-          );
-        } catch (e) {
-          console.warn('[Welcome] Could not setup snapshot listener:', e);
-        }
+
+      if (!user || user.isAnonymous) {
+        setAuthUser(null);
+        setUserDoc(undefined);
+        return;
+      }
+
+      setAuthUser(user);
+      setUserDoc(undefined);
+      try {
+        unsubDoc = onSnapshot(
+          doc(db, 'users', user.uid),
+          (snap) => setUserDoc(snap.exists() ? snap.data() : {}),
+          (e) => {
+            console.warn('[Welcome] Could not fetch user data:', e);
+            setUserDoc(null);
+          }
+        );
+      } catch (e) {
+        console.warn('[Welcome] Could not setup snapshot listener:', e);
+        setUserDoc(null);
       }
     });
+
     return () => {
-      unsubscribe();
+      unsubAuth();
       if (unsubDoc) unsubDoc();
     };
   }, []);
 
-  // User object and membership status
-  const storedUser = useMemo(() => getUser(), []);
-  const effectiveUser = useMemo(
-    () => ({ ...(storedUser || {}), ...(firestoreData || {}), ...(currentUser || {}) }),
-    [storedUser, firestoreData, currentUser]
-  );
+  // Oturum yoksa kayıt sayfasına yönlendir (yalnız oturum durumu yüklendikten sonra)
+  useEffect(() => {
+    if (authUser === null) {
+      navigate('/register', { replace: true });
+    }
+  }, [authUser, navigate]);
 
-  const isPro = useMemo(() => checkIsPro(effectiveUser), [effectiveUser]);
-  const hasPaidPlan = useMemo(
-    () => checkHasPaidPlan(effectiveUser) || isPro || searchParams.get('plan') === 'pro' || searchParams.get('plan') === 'lifetime',
-    [effectiveUser, isPro, searchParams]
-  );
-  const isRegistered = useMemo(
-    () => Boolean(currentUser?.uid || storedUser?.uid || effectiveUser?.uid),
-    [currentUser, storedUser, effectiveUser]
-  );
-  const freeMorphemes = isRegistered ? MAX_FREE_USER_MORPHEMES : MAX_GUEST_MORPHEMES;
+  const { accountType, trialEndText } = useMemo(() => resolvePlan(userDoc), [userDoc]);
+  const planLoading = userDoc === undefined;
+  const isFree = accountType === 'free';
 
-  // Dynamic user greeting name
-  const userName = useMemo(() => {
-    const rawName =
-      currentUser?.displayName ||
-      firestoreData?.name ||
-      firestoreData?.displayName ||
-      storedUser?.name ||
-      '';
-    if (!rawName) return '';
-    const first = rawName.trim().split(/\s+/)[0];
+  const firstName = useMemo(() => {
+    const raw = authUser?.displayName || userDoc?.name || userDoc?.displayName || '';
+    const first = raw.trim().split(/\s+/)[0] || '';
     return first ? first.charAt(0).toLocaleUpperCase('tr-TR') + first.slice(1) : '';
-  }, [currentUser, firestoreData, storedUser]);
+  }, [authUser, userDoc]);
 
-  // Header texts
-  const badgeText = useMemo(() => {
-    if (effectiveUser?.isLifetime || searchParams.get('plan') === 'lifetime') {
-      return isTr ? 'HOŞ GELDİN · ÖMÜR BOYU VIP' : 'WELCOME · LIFETIME VIP';
-    }
-    if (isPro || searchParams.get('plan') === 'pro') {
-      return isTr ? 'HOŞ GELDİN · PRO HESAP' : 'WELCOME · PRO ACCOUNT';
-    }
-    if (isRegistered) {
-      return isTr ? 'HOŞ GELDİN · ÜCRETSİZ HESAP' : 'WELCOME · FREE ACCOUNT';
-    }
-    return isTr ? 'HOŞ GELDİN · MİSAFİR HESAP' : 'WELCOME · GUEST ACCOUNT';
-  }, [effectiveUser, isPro, searchParams, isRegistered, isTr]);
-
-  const greetingTitle = useMemo(() => {
-    if (userName) {
-      return isTr ? `Hesabın hazır, ${userName}.` : `Your account is ready, ${userName}.`;
-    }
-    return isTr ? 'Hesabın hazır.' : 'Your account is ready.';
-  }, [userName, isTr]);
-
-  const greetingSubtitle = useMemo(() => {
-    if (isPro || effectiveUser?.isLifetime) {
-      return isTr
-        ? 'Pro üyeliğin aktif edildi. Kütüphanenin tamamını, tüm 540+ morfemi ve 4 oyun modunun hepsini sınırsızca kullanabilirsin. Aşağıda tüm ayrıcalıklarını görebilirsin.'
-        : 'Your Pro membership is active. Enjoy full unrestricted access to all terms, 540+ morphemes, and 4 game modes. Review your privileges below.';
-    }
-    if (isRegistered) {
-      return isTr
-        ? 'Ücretsiz hesapla giriş yaptın. Kütüphanenin büyük bölümünü gezebilirsin; oyunlar ve morfem listesi sınırlı. Aşağıda neye, ne kadar erişebildiğini görürsün.'
-        : "You're signed in with a free account. You can explore most of the library; games and the morpheme list are limited. Below you can see what you can access and how much.";
-    }
-    return isTr
-      ? 'Şu an misafir olarak giriş yaptın. Kütüphanenin büyük bölümünü ücretsiz gezebilirsin; oyunlar ve morfem listesi sınırlıdır. Aşağıda neye, ne kadar erişebileceğini görürsün.'
-      : 'You are currently logged in as a guest. You can explore most of the library for free; games and the morpheme list are limited. Below you can see what and how much you can access.';
-  }, [isPro, effectiveUser, isRegistered, isTr]);
-
-  // 3 Quotas Cards
-  const quotas = useMemo(() => {
-    const termsVal = String(termCount || getInitialTermCount());
-    if (isPro || effectiveUser?.isLifetime) {
-      return [
-        {
-          label: isTr ? 'TERİM' : 'TERMS',
-          v: termsVal,
-          unit: isTr ? 'terim detayı' : 'medical terms',
-          mobileUnit: isTr ? 'terim detayı' : 'terms',
-          note: isTr
-            ? 'Tüm terim sayfaları tam içerik, köken ve detaylarla sınırsız görüntülenir.'
-            : 'All term pages display full content, origins, and explanations with zero limits.'
-        },
-        {
-          label: isTr ? 'MORFEM' : 'MORPHEMES',
-          v: '540+',
-          unit: isTr ? 'morfem (tamamı)' : 'morphemes (full)',
-          mobileUnit: isTr ? 'tümü açık' : 'all open',
-          note: isTr
-            ? 'Ön ek, kök ve son ek kütüphanesinin tamamı sınırsız açık.'
-            : 'All 540+ prefixes, roots, and suffixes completely unlocked.'
-        },
-        {
-          label: isTr ? 'OYUNLAR' : 'GAMES',
-          v: '∞',
-          unit: isTr ? 'sınırsız oyun' : 'unlimited plays',
-          mobileUnit: isTr ? 'sınırsız' : 'unlimited',
-          note: isTr
-            ? '4 oyun modu (Flashcard, Eşleştirme, Quiz, Morfem Yapıcı) sınırsız açık.'
-            : 'All 4 game modes (Flashcards, Matching, Quiz, Morpheme Builder) open.'
-        }
-      ];
-    }
-
-    // Default Guest / Free User Quotas
-    return [
-      {
-        label: isTr ? 'TERİM' : 'TERMS',
-        v: termsVal,
-        unit: isTr ? 'terim detayı' : 'medical terms',
-        mobileUnit: isTr ? 'terim detayı' : 'terms',
-        note: isTr
-          ? 'Link veya aramayla açılan terim sayfaları tam içerikle görüntülenir.'
-          : 'Term pages opened via search or links display full content.'
-      },
-      {
-        label: isTr ? 'MORFEM' : 'MORPHEMES',
-        v: String(freeMorphemes),
-        unit: isTr ? '/ 540+ morfem' : '/ 540+ morphemes',
-        mobileUnit: isTr ? '/ 540+ açık' : '/ 540+ open',
-        note: isTr
-          ? `İlk ${freeMorphemes} morfem açık; gerisinde ad görünür, anlam ve detay bulanık.`
-          : `First ${freeMorphemes} morphemes open; remaining show name with blurred meaning.`
-      },
-      {
-        label: isTr ? 'FLASHCARD' : 'FLASHCARDS',
-        v: isRegistered ? '∞' : '5',
-        unit: isRegistered ? (isTr ? 'sınırsız' : 'unlimited') : (isTr ? 'oyun / gün' : 'games / day'),
-        mobileUnit: isRegistered ? (isTr ? 'sınırsız' : 'unlimited') : (isTr ? 'oyun / gün' : 'plays / day'),
-        note: isRegistered
-          ? (isTr
-              ? 'Ücretsiz hesapta Flashcard sınırsız; diğer 3 oyunda haftada 5’er hak · Pazartesi yenilenir.'
-              : 'Unlimited Flashcards; 5 plays/week in each of the other 3 games · Resets Monday.')
-          : (isTr
-              ? 'Günlük Flashcard hakkı her gece yenilenir; diğer 3 oyunda toplam 2’şer deneme hakkın var.'
-              : 'Daily Flashcard plays refresh every midnight; 2 free tries total in each of the other 3 games.')
-      }
-    ];
-  }, [termCount, isPro, effectiveUser, isTr, freeMorphemes, isRegistered]);
-
-  // Feature Comparison Table Rows
-  const rows = useMemo(() => {
-    const termsCountStr = String(termCount || getInitialTermCount());
-
-    if (isTr) {
-      if (isPro || effectiveUser?.isLifetime) {
-        return [
-          { name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Tüm kategoriler açık', pro: 'Sınırsız' },
-          { name: 'Terim detay sayfaları', desc: 'Link veya arama ile erişim', type: 'open', limit: `${termsCountStr} terim, tam içerik`, sub: 'Link veya aramayla; tanım, köken, örnek açık', pro: 'Tüm terimler' },
-          { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'open', limit: '540+ morfem açık', sub: 'Tüm kütüphane sınırsız açık', pro: '540+ morfem' },
-          { name: 'Flashcard', desc: 'Kartlarla tekrar', type: 'open', limit: 'Sınırsız', sub: 'Tüm kategorilerde sınırsız kart', pro: 'Sınırsız' },
-          { name: 'Eşleştirme', desc: 'Terim ↔ Türkçe karşılık', type: 'open', limit: 'Sınırsız', sub: 'Tüm kategorilerde açık', pro: 'Sınırsız' },
-          { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'open', limit: 'Sınırsız', sub: 'Tüm zorluk derecelerinde açık', pro: 'Sınırsız' },
-          { name: 'Morfem Yapıcı', desc: 'Terimi parçalarından kur', type: 'open', limit: 'Sınırsız', sub: 'Tüm seviyeler açık', pro: 'Sınırsız' },
-          { name: 'İlerleme ve günlük seri', desc: 'Günlük tekrar ve seri takibi', type: 'open', limit: 'Aktif', sub: 'Tüm başarılar ve istatistikler', pro: 'Açık' }
-        ];
-      }
-
-      // Guest / Free default
-      return [
-        { name: 'Kategoriler', desc: '16 tıp kategorisi', type: 'open', limit: '16 kategori, sınırsız gezinme', sub: 'Kilit yok', pro: 'Sınırsız' },
-        { name: 'Terim detay sayfaları', desc: 'Link veya arama ile erişim', type: 'open', limit: `${termsCountStr} terim, tam içerik`, sub: 'Link veya aramayla; tanım, köken, örnek açık', pro: 'Tüm terimler' },
-        { name: 'Morfem listesi', desc: 'Ön ek, kök, son ek', type: 'part', limit: `İlk ${freeMorphemes} morfem açık`, sub: 'Gerisi kilitli: ad görünür, anlam bulanık', pro: '540+ morfem' },
-        { name: 'Flashcard', desc: 'Kartlarla tekrar', type: isRegistered ? 'open' : 'part', limit: isRegistered ? 'Sınırsız' : 'Günde 5 oyun', sub: isRegistered ? 'Ücretsiz hesapta sınırsız' : 'Her gece yenilenir', pro: 'Sınırsız' },
-        { name: 'Eşleştirme', desc: 'Terim ↔ Türkçe karşılık', type: 'part', limit: isRegistered ? 'Haftada 5 hak · Pazartesi yenilenir' : 'Toplam 2 deneme hakkı', sub: isRegistered ? 'Ücretsiz hesapta açık' : 'Ücretsiz hesapta haftada 5 hak · Pazartesi yenilenir', pro: 'Sınırsız' },
-        { name: 'Quiz', desc: 'Kategoriye özel çoktan seçmeli', type: 'part', limit: isRegistered ? 'Haftada 5 hak · Pazartesi yenilenir' : 'Toplam 2 deneme hakkı', sub: isRegistered ? 'Ücretsiz hesapta açık' : 'Ücretsiz hesapta haftada 5 hak · Pazartesi yenilenir', pro: 'Sınırsız' },
-        { name: 'Morfem Yapıcı', desc: 'Terimi parçalarından kur', type: 'part', limit: isRegistered ? 'Haftada 5 hak · Pazartesi yenilenir' : 'Toplam 2 deneme hakkı', sub: isRegistered ? 'Ücretsiz hesapta açık' : 'Ücretsiz hesapta haftada 5 hak · Pazartesi yenilenir', pro: 'Sınırsız' },
-        { name: 'İlerleme ve günlük seri', desc: 'Günlük tekrar ve seri takibi', type: isRegistered ? 'part' : 'lock', limit: isRegistered ? 'İlerleme kaydı aktif' : 'Kapalı', sub: isRegistered ? 'Seri ve öğrenilenler kaydedilir; kategori yüzdeleri ve oyun geçmişi Pro’da' : 'Ücretsiz hesapta ilerleme kaydı; kategori yüzdeleri ve oyun geçmişi Pro’da', pro: 'Açık' }
-      ];
-    }
-
-    // English Rows
-    if (isPro || effectiveUser?.isLifetime) {
-      return [
-        { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'All categories unlocked', pro: 'Unlimited' },
-        { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins & examples open', pro: 'All terms' },
-        { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'open', limit: '540+ morphemes open', sub: 'Full library unlocked', pro: '540+ morphemes' },
-        { name: 'Flashcards', desc: 'Card review', type: 'open', limit: 'Unlimited', sub: 'Unlimited cards across all categories', pro: 'Unlimited' },
-        { name: 'Matching Game', desc: 'Term ↔ Meaning', type: 'open', limit: 'Unlimited', sub: 'Unlocked across all categories', pro: 'Unlimited' },
-        { name: 'Quiz', desc: 'Category-specific multiple choice', type: 'open', limit: 'Unlimited', sub: 'All difficulty levels', pro: 'Unlimited' },
-        { name: 'Morpheme Builder', desc: 'Build terms from parts', type: 'open', limit: 'Unlimited', sub: 'All levels unlocked', pro: 'Unlimited' },
-        { name: 'Progress & Streaks', desc: 'Daily reviews & streaks', type: 'open', limit: 'Active', sub: 'Category percentages, badges & game history', pro: 'Unlocked' }
-      ];
-    }
-
-    return [
-      { name: 'Categories', desc: '16 medical categories', type: 'open', limit: '16 categories, unlimited browsing', sub: 'No lock', pro: 'Unlimited' },
-      { name: 'Term detail pages', desc: 'Access via link or search', type: 'open', limit: `${termsCountStr} terms, full content`, sub: 'Definitions, origins and examples open', pro: 'All terms' },
-      { name: 'Morpheme list', desc: 'Prefixes, roots, suffixes', type: 'part', limit: `First ${freeMorphemes} morphemes open`, sub: 'Rest locked: name visible, meaning blurred', pro: '540+ morphemes' },
-      { name: 'Flashcards', desc: 'Card review', type: isRegistered ? 'open' : 'part', limit: isRegistered ? 'Unlimited' : '5 games per day', sub: isRegistered ? 'Unlimited with free account' : 'Refreshes every midnight', pro: 'Unlimited' },
-      { name: 'Matching Game', desc: 'Term ↔ English meaning', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
-      { name: 'Quiz', desc: 'Category-specific multiple choice', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
-      { name: 'Morpheme Builder', desc: 'Build terms from parts', type: 'part', limit: isRegistered ? '5 plays/week · Resets Monday' : '2 free tries total', sub: isRegistered ? 'Open with free account' : 'Free account: 5 plays/week · Resets Monday', pro: 'Unlimited' },
-      { name: 'Progress & Streaks', desc: 'Daily review & streak tracking', type: isRegistered ? 'part' : 'lock', limit: isRegistered ? 'Progress saved' : 'Locked', sub: isRegistered ? 'Streak & learned terms saved; category percentages & game history in Pro' : 'Progress saved with free account; category percentages & game history in Pro', pro: 'Unlocked' }
-    ];
-  }, [termCount, isTr, isPro, effectiveUser, freeMorphemes, isRegistered]);
-
-  // Style helper for table badges & indicators
-  const getRowStyle = (type) => {
-    switch (type) {
-      case 'open':
-        return {
-          sym: '✓',
-          badgeBg: '#e8f0ff',
-          badgeFg: '#2563eb',
-          badgeClass: 'bg-[#e8f0ff] text-[#2563eb] dark:bg-blue-900/30 dark:text-blue-400',
-          fgClass: 'text-[#0f1b33] dark:text-foreground'
-        };
-      case 'part':
-        return {
-          sym: '~',
-          badgeBg: '#fff4e6',
-          badgeFg: '#b45309',
-          badgeClass: 'bg-[#fff4e6] text-[#b45309] dark:bg-amber-900/30 dark:text-amber-400',
-          fgClass: 'text-[#0f1b33] dark:text-foreground'
-        };
-      case 'lock':
-      default:
-        return {
-          sym: '🔒',
-          badgeBg: '#f5f7fb',
-          badgeFg: '#6b7a90',
-          badgeClass: 'bg-[#f5f7fb] text-[#6b7a90] dark:bg-slate-800 dark:text-slate-400',
-          fgClass: 'text-[#6b7a90] dark:text-muted-foreground'
-        };
-    }
+  const track = (eventName) => {
+    trackEvent(eventName, accountType ? { account_type: accountType } : {});
   };
 
-  // Bottom Banner Content
-  const bannerConfig = useMemo(() => {
-    if (isPro || effectiveUser?.isLifetime) {
-      return {
-        title: isTr ? 'Tüm içerikler hesabında aktif!' : 'All content is active on your account!',
-        subtitle: isTr
-          ? '16 kategori, 540+ morfem ve 4 oyun modunun tamamına sınırsız erişebilirsin.'
-          : 'Enjoy unlimited access to all 16 categories, 540+ morphemes, and 4 game modes.',
-        mobileSubtitle: isTr
-          ? '16 kategori, 540+ morfem ve 4 oyun modu sınırsız kullanımına hazır.'
-          : 'All 16 categories, 540+ morphemes, and 4 game modes are active.',
-        secondaryText: isTr ? 'Panelime Git' : 'Go to Dashboard',
-        secondaryLink: '/dashboard',
-        primaryText: isTr ? 'Çalışmaya Başla →' : 'Start Studying →',
-        primaryLink: '/study'
-      };
-    }
-
-    return {
-      title: isTr ? 'Tamamını açmak için bir plan seç' : 'Choose a plan to unlock everything',
-      subtitle: isTr
-        ? 'Pro lansman fiyatı ₺2.000/yıl · Ömür Boyu ₺5.990 tek ödeme'
-        : 'Pro launch price ₺2,000/yr · Lifetime ₺5,990 one-time',
-      mobileSubtitle: isTr
-        ? 'Pro ₺2.000/yıl · Ömür Boyu ₺5.990'
-        : 'Pro ₺2,000/yr · Lifetime ₺5,990',
-      secondaryText: isRegistered
-        ? (isTr ? 'Ücretsiz devam et' : 'Continue for free')
-        : (isTr ? 'Misafir olarak devam et' : 'Continue as guest'),
-      secondaryLink: '/study',
-      primaryText: isTr ? 'Tarifeleri gör →' : 'View plans →',
-      primaryLink: '/pricing'
-    };
-  }, [isPro, effectiveUser, isRegistered, isTr]);
-
-  return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f5f7fb] dark:bg-background py-8 sm:py-12 lg:py-14 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-16 flex justify-center font-sans antialiased">
-      <div className="w-full max-w-[1536px] 2xl:max-w-[1620px] flex flex-col gap-7 sm:gap-9">
-        {/* Header Section */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 text-left">
-          <div className="flex flex-col gap-2.5 sm:gap-3 max-w-3xl">
-            <span className="font-extrabold text-[12px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-              {badgeText}
-            </span>
-            <h1 className="m-0 font-semibold text-3xl sm:text-4xl lg:text-[42px] sm:leading-[1.12] text-[#0f1b33] dark:text-foreground font-['Lora',Georgia,serif]">
-              {greetingTitle}
-            </h1>
-            <p className="m-0 font-normal text-[15px] sm:text-[17px] leading-[1.6] text-[#6b7a90] dark:text-muted-foreground">
-              {!hasPaidPlan ? (
-                <>
-                  <span className="sm:hidden">
-                    {isRegistered
-                      ? (isTr
-                          ? 'Ücretsiz hesapla giriş yaptın. Kütüphaneyi gezebilirsin; oyunlar ve morfem listesi sınırlı.'
-                          : "You're signed in with a free account. You can explore the library; games and the morpheme list are limited.")
-                      : (isTr
-                          ? 'Misafir olarak giriş yaptın. Kütüphaneyi ücretsiz gezebilirsin; oyunlar ve morfem listesi sınırlıdır.'
-                          : 'You are logged in as a guest. You can explore the library for free; games and the morpheme list are limited.')}
-                  </span>
-                  <span className="hidden sm:inline">
-                    {isRegistered
-                      ? (isTr
-                          ? 'Ücretsiz hesapla giriş yaptın. Kütüphanenin büyük bölümünü gezebilirsin; oyunlar ve morfem listesi sınırlı. Aşağıda neye, ne kadar erişebildiğini görürsün.'
-                          : "You're signed in with a free account. You can explore most of the library; games and the morpheme list are limited. Below you can see what you can access and how much.")
-                      : (isTr
-                          ? 'Şu an misafir olarak giriş yaptın. Kütüphanenin büyük bölümünü ücretsiz gezebilirsin; oyunlar ve morfem listesi sınırlıdır. Aşağıda neye, ne kadar erişebileceğini görürsün.'
-                          : 'You are currently logged in as a guest. You can explore most of the library for free; games and the morpheme list are limited. Below you can see what and how much you can access.')}
-                  </span>
-                </>
-              ) : (
-                greetingSubtitle
-              )}
-            </p>
-          </div>
-
-          {/* Hızlı Başla / Panele Git Butonları */}
-          <div className="flex items-center gap-3 shrink-0 self-stretch sm:self-auto">
-            <Link
-              to="/dashboard"
-              className="flex-1 sm:flex-initial text-center bg-white dark:bg-card border border-[#e5e9f2] dark:border-border hover:border-[#2563eb]/50 text-[#0f1b33] dark:text-foreground font-bold text-[14px] sm:text-[15px] px-5 py-3 rounded-[12px] shadow-2xs transition-all"
-            >
-              {isTr ? 'Panelime Git' : 'Go to Dashboard'}
-            </Link>
-            <Link
-              to="/study"
-              className="flex-1 sm:flex-initial text-center bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-[14px] sm:text-[15px] px-5 py-3 rounded-[12px] shadow-xs transition-all whitespace-nowrap"
-            >
-              {isTr ? 'Kütüphaneyi Keşfet →' : 'Explore Library →'}
-            </Link>
-          </div>
-        </div>
-
-        {/* 3 Quota Metric Cards (Geniş Ekrana Yayılmış) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
-          {quotas.map((q, idx) => (
-            <div
-              key={idx}
-              className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[16px] p-5 sm:p-6 lg:p-7 flex flex-col justify-between gap-3.5 shadow-xs transition-all hover:border-[#2563eb]/40 hover:shadow-md text-left"
-            >
-              <div className="flex flex-col gap-1.5">
-                <span className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-                  {q.label}
-                </span>
-                <div className="flex items-baseline gap-2.5 mt-1">
-                  <span className="font-extrabold text-3xl sm:text-4xl lg:text-[40px] leading-none text-[#0f1b33] dark:text-foreground">
-                    {q.v}
-                  </span>
-                  <span className="font-semibold text-xs sm:text-sm text-[#6b7a90] dark:text-muted-foreground">
-                    <span className="sm:hidden">{q.mobileUnit || q.unit}</span>
-                    <span className="hidden sm:inline">{q.unit}</span>
-                  </span>
-                </div>
-              </div>
-              <div className="font-normal text-[13px] sm:text-[14px] leading-[1.5] text-[#6b7a90] dark:text-muted-foreground pt-2.5 border-t border-[#f0f3f8] dark:border-border/50">
-                {q.note}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* 4 HIZLI ÇALIŞMA ALANI (Geniş Ekranda Kenarları Dolduran Modül Kartları) */}
-        <div className="flex flex-col gap-3.5 text-left">
-          <span className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-            {isTr ? 'HEMEN BAŞLAYABİLECEĞİN MODÜLLER' : 'MODULES READY TO STUDY'}
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
-            <Link
-              to="/study"
-              className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border hover:border-[#2563eb]/50 hover:shadow-md rounded-[16px] p-5 sm:p-6 flex flex-col justify-between gap-3.5 text-[#0f1b33] dark:text-foreground transition-all group hover:-translate-y-0.5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-[12px] bg-blue-500/10 text-blue-600 dark:text-blue-400 grid place-items-center font-bold text-xl shadow-2xs">
-                  📚
-                </div>
-                <span className="text-[12px] font-bold text-[#2563eb] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-                  {isTr ? 'İncele' : 'Browse'} →
-                </span>
-              </div>
-              <div>
-                <div className="font-extrabold text-[16px] group-hover:text-[#2563eb] transition-colors">
-                  {isTr ? 'Tıbbi Terimler Sözlüğü' : 'Medical Dictionary'}
-                </div>
-                <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {isTr ? '16 kategori, 940+ detaylı tıbbi terim ve klinik köken.' : '16 categories, 940+ medical terms with origins.'}
-                </div>
-              </div>
-            </Link>
-
-            <Link
-              to="/morphemes"
-              className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border hover:border-[#2563eb]/50 hover:shadow-md rounded-[16px] p-5 sm:p-6 flex flex-col justify-between gap-3.5 text-[#0f1b33] dark:text-foreground transition-all group hover:-translate-y-0.5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-[12px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 grid place-items-center font-bold text-xl shadow-2xs">
-                  🔬
-                </div>
-                <span className="text-[12px] font-bold text-[#2563eb] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-                  {isTr ? 'Keşfet' : 'Explore'} →
-                </span>
-              </div>
-              <div>
-                <div className="font-extrabold text-[16px] group-hover:text-[#2563eb] transition-colors">
-                  {isTr ? 'Morfem Kütüphanesi' : 'Morpheme Library'}
-                </div>
-                <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {isTr ? '540+ ön ek, kök ve son ek analizi ve türetim mantığı.' : '540+ prefixes, roots and suffixes with logic.'}
-                </div>
-              </div>
-            </Link>
-
-            <Link
-              to="/flashcards"
-              className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border hover:border-[#2563eb]/50 hover:shadow-md rounded-[16px] p-5 sm:p-6 flex flex-col justify-between gap-3.5 text-[#0f1b33] dark:text-foreground transition-all group hover:-translate-y-0.5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-[12px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 grid place-items-center font-bold text-xl shadow-2xs">
-                  🃏
-                </div>
-                <span className="text-[12px] font-bold text-[#2563eb] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-                  {isTr ? 'Başla' : 'Play'} →
-                </span>
-              </div>
-              <div>
-                <div className="font-extrabold text-[16px] group-hover:text-[#2563eb] transition-colors">
-                  {isTr ? 'Flashcard & Tekrar' : 'Flashcard & Review'}
-                </div>
-                <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {(isPro || effectiveUser?.isLifetime)
-                    ? (isTr ? 'Tüm kategorilerde sınırsız kart tekrarı yap.' : 'Review terms with unlimited flashcards.')
-                    : isRegistered
-                    ? (isTr ? 'Ücretsiz hesapta sınırsız kart tekrarı yap.' : 'Unlimited flashcard review with free account.')
-                    : (isTr ? 'Günde 5 oyun hakkıyla kart tekrarı yap.' : 'Review terms with 5 flashcard games per day.')}
-                </div>
-              </div>
-            </Link>
-
-            <Link
-              to="/games"
-              className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border hover:border-[#2563eb]/50 hover:shadow-md rounded-[16px] p-5 sm:p-6 flex flex-col justify-between gap-3.5 text-[#0f1b33] dark:text-foreground transition-all group hover:-translate-y-0.5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-[12px] bg-amber-500/10 text-amber-600 dark:text-amber-400 grid place-items-center font-bold text-xl shadow-2xs">
-                  🎮
-                </div>
-                <span className="text-[12px] font-bold text-[#2563eb] group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-                  {isTr ? 'Oyna' : 'Play'} →
-                </span>
-              </div>
-              <div>
-                <div className="font-extrabold text-[16px] group-hover:text-[#2563eb] transition-colors">
-                  {isTr ? 'İnteraktif Oyun Modları' : 'Interactive Games'}
-                </div>
-                <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-1">
-                  {(isPro || effectiveUser?.isLifetime)
-                    ? (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı sınırsız açık.' : 'Matching, Quiz, and Morpheme Builder — unlimited.')
-                    : isRegistered
-                    ? (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı: haftada 5’er hak · Pazartesi yenilenir.' : 'Matching, Quiz & Morpheme Builder: 5 plays/week each · Resets Monday.')
-                    : (isTr ? 'Eşleştirme, Quiz ve Morfem Yapıcı: her oyunda 2 deneme hakkı.' : 'Matching, Quiz & Morpheme Builder: 2 free tries per game.')}
-                </div>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* MOBILE VIEW: Feature Breakdown as Compact Cards (sm:hidden) */}
-        <div className="flex flex-col gap-2 sm:hidden text-left">
-          <span className="font-extrabold text-[11px] leading-none tracking-[0.12em] text-[#6b7a90] dark:text-muted-foreground uppercase mb-1">
-            {isTr
-              ? hasPaidPlan
-                ? 'ÖZELLİK · SENİN PLANIN · PRO'
-                : isRegistered
-                ? 'ÖZELLİK · ÜCRETSİZ HESAP · PRO'
-                : 'ÖZELLİK · MİSAFİR SINIRI · PRO'
-              : hasPaidPlan
-              ? 'FEATURE · YOUR PLAN · PRO'
-              : isRegistered
-              ? 'FEATURE · FREE ACCOUNT · PRO'
-              : 'FEATURE · GUEST LIMIT · PRO'}
-          </span>
-          {rows.map((r, idx) => {
-            const s = getRowStyle(r.type);
-            return (
-              <div
-                key={idx}
-                className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[14px] p-3.5 flex gap-3 items-start shadow-xs text-left"
-              >
-                <span
-                  className={`shrink-0 w-[24px] h-[24px] rounded-[7px] grid place-items-center font-extrabold text-[12px] leading-none select-none ${s.badgeClass}`}
-                >
-                  {s.sym}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="font-extrabold text-[14px] text-[#0f1b33] dark:text-foreground">
-                    {r.name}
-                  </div>
-                  <div className={`font-bold text-[13px] leading-[1.35] mt-1 ${s.fgClass}`}>
-                    {r.limit}
-                  </div>
-                  <div className="font-normal text-[12px] leading-[1.4] text-[#6b7a90] dark:text-muted-foreground mt-0.5">
-                    {r.sub}
-                  </div>
-                  <div className="font-semibold text-[12px] text-[#2563eb] dark:text-blue-400 mt-1.5">
-                    Pro: {r.pro}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* DESKTOP VIEW: Feature Comparison Table (hidden sm:block, Genişletilmiş) */}
-        <div className="hidden sm:block bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[18px] overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
-            <div className="min-w-[720px]">
-              {/* Table Column Headers */}
-              <div className="grid grid-cols-[1.3fr_1.4fr_1fr] px-8 py-4 bg-[#f9fafc] dark:bg-muted/40 border-b border-[#e5e9f2] dark:border-border font-extrabold text-[12px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase text-left">
-                <span>{isTr ? 'ÖZELLİK & AÇIKLAMA' : 'FEATURE & DESCRIPTION'}</span>
-                <span>
-                  {isTr
-                    ? hasPaidPlan
-                      ? 'SENİN PLANIN'
-                      : isRegistered
-                      ? 'ÜCRETSİZ HESAP'
-                      : 'MİSAFİR SINIRI'
-                    : hasPaidPlan
-                    ? 'YOUR PLAN'
-                    : isRegistered
-                    ? 'FREE ACCOUNT'
-                    : 'GUEST LIMIT'}
-                </span>
-                <span>PRO & ÖMÜR BOYU</span>
-              </div>
-
-              {/* Table Rows */}
-              <div className="divide-y divide-[#eef1f6] dark:divide-border/60 text-left">
-                {rows.map((r, idx) => {
-                  const s = getRowStyle(r.type);
-                  return (
-                    <div
-                      key={idx}
-                      className="grid grid-cols-[1.3fr_1.4fr_1fr] px-8 py-4.5 items-center gap-6 hover:bg-[#fafbfc] dark:hover:bg-muted/20 transition-colors"
-                    >
-                      {/* Column 1: Name & Desc */}
-                      <div>
-                        <div className="font-extrabold text-[15px] text-[#0f1b33] dark:text-foreground leading-snug">
-                          {r.name}
-                        </div>
-                        <div className="font-normal text-[13px] leading-[1.45] text-[#6b7a90] dark:text-muted-foreground mt-0.5">
-                          {r.desc}
-                        </div>
-                      </div>
-
-                      {/* Column 2: Status / Limit with Badge Icon */}
-                      <div className="flex gap-3 items-center">
-                        <span
-                          className={`shrink-0 w-[24px] h-[24px] rounded-[7px] grid place-items-center font-extrabold text-[13px] leading-none select-none shadow-2xs ${s.badgeClass}`}
-                        >
-                          {s.sym}
-                        </span>
-                        <div>
-                          <div className={`font-bold text-[14.5px] leading-[1.35] ${s.fgClass}`}>
-                            {r.limit}
-                          </div>
-                          <div className="font-normal text-[12.5px] leading-[1.4] text-[#6b7a90] dark:text-muted-foreground mt-0.5">
-                            {r.sub}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Column 3: Pro Column */}
-                      <div className="font-bold text-[14.5px] text-[#2563eb] dark:text-blue-400">
-                        {r.pro}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* MOBILE VIEW: Bottom CTA Stacked Card (sm:hidden) */}
-        <div className="flex flex-col sm:hidden bg-[#0f1b33] dark:bg-[#0b1426] dark:border dark:border-[#1e2e4a] rounded-[16px] p-5 text-white gap-3.5 shadow-md text-left">
-          <div>
-            <div className="font-semibold text-[19px] leading-snug font-['Lora',Georgia,serif]">
-              {bannerConfig.title}
-            </div>
-            <div className="font-normal text-[13px] leading-[1.5] text-[#b8c4d9] mt-1.5">
-              {bannerConfig.mobileSubtitle || bannerConfig.subtitle}
-            </div>
-          </div>
-          <Link
-            to={bannerConfig.primaryLink}
-            className="block text-center bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:opacity-95 text-white font-bold text-[15px] p-[13px] rounded-[11px] shadow-xs transition-all"
-          >
-            {bannerConfig.primaryText}
-          </Link>
-          <Link
-            to={bannerConfig.secondaryLink}
-            className="block text-center border border-white/30 hover:border-white/60 hover:bg-white/10 text-white font-bold text-[14px] p-3 rounded-[11px] transition-all"
-          >
-            {bannerConfig.secondaryText}
-          </Link>
-        </div>
-
-        {/* DESKTOP VIEW: Bottom CTA Horizontal Banner (hidden sm:flex) */}
-        <div className="hidden sm:flex justify-between items-center bg-[#0f1b33] dark:bg-[#0b1426] dark:border dark:border-[#1e2e4a] rounded-[18px] p-7 lg:p-8 text-white gap-6 shadow-md text-left">
-          <div className="max-w-3xl">
-            <div className="font-semibold text-2xl leading-snug font-['Lora',Georgia,serif]">
-              {bannerConfig.title}
-            </div>
-            <div className="font-normal text-[15px] text-[#b8c4d9] mt-1.5 leading-relaxed">
-              {bannerConfig.subtitle}
-            </div>
-          </div>
-
-          <div className="flex gap-3 shrink-0">
-            <Link
-              to={bannerConfig.secondaryLink}
-              className="text-center bg-transparent border border-white/30 hover:border-white/60 hover:bg-white/10 text-white font-bold text-[15px] px-5 py-3.5 rounded-[11px] transition-all"
-            >
-              {bannerConfig.secondaryText}
-            </Link>
-            <Link
-              to={bannerConfig.primaryLink}
-              className="text-center bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:opacity-95 text-white font-bold text-[15px] px-6 py-3.5 rounded-[11px] shadow-sm transition-all whitespace-nowrap"
-            >
-              {bannerConfig.primaryText}
-            </Link>
-          </div>
+  // Oturum durumu yüklenene kadar (veya yönlendirme sırasında) iskelet
+  if (!authUser) {
+    return (
+      <div className="flex-1 bg-[#f5f7fb] dark:bg-background">
+        <div className="mx-auto w-full max-w-[480px] px-5 pt-7 pb-12 flex flex-col gap-7">
+          <Skeleton className="h-9 w-3/4" />
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="h-64 w-full" />
+          <Skeleton className="h-14 w-full" />
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 bg-[#f5f7fb] dark:bg-background text-[#0f1b33] dark:text-foreground">
+      {/* Üst çubuk: plan rozeti */}
+      <div className="bg-white dark:bg-card border-b border-[#e2e8f0] dark:border-border">
+        <div className="mx-auto w-full max-w-[480px] px-5 py-3.5 flex items-center justify-between">
+          <span className="text-[12px] font-extrabold tracking-[0.6px] text-[#526075] dark:text-muted-foreground">
+            HOŞ GELDİN
+          </span>
+          {planLoading ? (
+            <span className="h-6 w-20 rounded-full bg-[#e2e8f0] dark:bg-muted animate-pulse" aria-hidden="true" />
+          ) : accountType === 'free' ? (
+            <span className="text-[12px] font-bold border border-[#cbd5e1] dark:border-border rounded-full px-2.5 py-1">
+              {BADGE_LABELS.free}
+            </span>
+          ) : accountType ? (
+            <span className="text-[12px] font-extrabold text-white bg-[#0f766e] rounded-full px-2.5 py-1">
+              {BADGE_LABELS[accountType]}
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      <main className="mx-auto w-full max-w-[480px] px-5 pt-7 pb-12 flex flex-col gap-7 text-left">
+        {/* Başlık */}
+        <section className="flex flex-col gap-2.5">
+          <h1 className={`m-0 ${LORA} font-bold text-[30px] leading-[1.2]`}>
+            {firstName ? `Hesabın hazır, ${firstName}.` : 'Hesabın hazır.'}
+          </h1>
+          <p className="m-0 text-[17px] leading-[1.5] text-[#1e293b] dark:text-foreground/90">
+            İlk kartlarına bakalım: terimi parçalarından çöz.
+          </p>
+          {isFree && (
+            <p className="m-0 flex items-center gap-2 text-[14px] font-semibold text-[#0b5f5c] dark:text-teal-300">
+              <CheckIcon size={16} className="text-[#0f766e] dark:text-teal-300 shrink-0" />
+              Ücretsiz hesabın süresiz; kart bilgisi gerekmez.
+            </p>
+          )}
+        </section>
+
+        {/* Plan kutusu (Pro / deneme / Ömür Boyu) */}
+        {planLoading ? (
+          <Skeleton className="h-[92px] w-full" />
+        ) : (
+          accountType &&
+          accountType !== 'free' && (
+            <section className="flex gap-3.5 items-start px-[18px] py-4 rounded-[14px] bg-[#0f1b33] dark:bg-[#0b1426] dark:border dark:border-[#1e2e4a] text-white">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#5eead4"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="flex-none mt-0.5"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 3 3 5-6" />
+              </svg>
+              <div className="flex flex-col gap-1">
+                {accountType === 'pro' && (
+                  <>
+                    <span className="font-extrabold text-[16px]">Pro planın aktif.</span>
+                    <span className="text-[14px] leading-[1.5] text-[#cbd5e1]">
+                      Tüm morfemler, sınırsız favori ve oyunlar hak sınırı olmadan açık. Oyunlarda yanlış yaptığın
+                      terimler otomatik olarak tekrar listene girer.
+                    </span>
+                  </>
+                )}
+                {accountType === 'trial' && (
+                  <>
+                    <span className="font-extrabold text-[16px]">
+                      Pro denemen aktif · {trialEndText} tarihine kadar.
+                    </span>
+                    <span className="text-[14px] leading-[1.5] text-[#cbd5e1]">
+                      Deneme bitince yıllık Pro ücreti kartından otomatik tahsil edilir. İstemezsen bitişten önce
+                      Hesabım'dan iptal edebilirsin.
+                    </span>
+                    <Link
+                      to="/profile"
+                      className="text-[14px] font-extrabold text-[#5eead4] hover:text-[#99f6e4] no-underline pt-1"
+                    >
+                      Aboneliği yönet →
+                    </Link>
+                  </>
+                )}
+                {accountType === 'lifetime' && (
+                  <>
+                    <span className="font-extrabold text-[16px]">Ömür Boyu planın aktif.</span>
+                    <span className="text-[14px] leading-[1.5] text-[#cbd5e1]">
+                      Tüm özellikler ve gelecekteki güncellemeler ek ücret olmadan açık.
+                    </span>
+                  </>
+                )}
+              </div>
+            </section>
+          )
+        )}
+
+        {/* Örnek kart + ana düğme */}
+        <section className="flex flex-col gap-3.5">
+          <div
+            className="bg-white dark:bg-card border border-[#e2e8f0] dark:border-border rounded-[14px] p-5 flex flex-col gap-3.5"
+            aria-label="Örnek kart"
+          >
+            <div className="flex justify-between items-baseline gap-3">
+              <span className="text-[12px] font-bold tracking-[0.6px] text-[#526075] dark:text-muted-foreground">
+                HAREKET TERİMLERİ · 19 KART
+              </span>
+              <span className="text-[12px] text-[#526075] dark:text-muted-foreground shrink-0">Örnek kart</span>
+            </div>
+            <div className={`${LORA} text-[28px] font-bold text-center pt-1.5`}>Abductio</div>
+            <div className="text-center text-[13px] text-[#526075] dark:text-muted-foreground">
+              Anlamını tahmin et, sonra kartı çevir
+            </div>
+            <div className="border-t border-dashed border-[#cbd5e1] dark:border-border pt-3 flex flex-col gap-2 items-center">
+              <span className="text-[11px] font-bold tracking-[0.6px] text-[#526075] dark:text-muted-foreground">
+                KARTIN ARKASINDA
+              </span>
+              <div className="flex justify-center gap-1.5 flex-wrap items-center">
+                <span className="px-2.5 py-1.5 rounded-lg bg-[#dcfce7] text-[#166534] font-bold text-[14px]">
+                  ab- <span className="font-semibold">(uzaklaştırmak)</span>
+                </span>
+                <span className="font-bold text-[#526075] dark:text-muted-foreground">+</span>
+                <span className="px-2.5 py-1.5 rounded-lg bg-[#dbeafe] text-[#1d4ed8] font-bold text-[14px]">
+                  ducere <span className="font-semibold">(götürmek)</span>
+                </span>
+              </div>
+              <span className="text-[14px] text-[#1e293b] dark:text-foreground/90 text-center">
+                Vücut orta hattından uzaklaştırma hareketi
+              </span>
+            </div>
+          </div>
+
+          <Link
+            to="/flashcards?category=movement_terms"
+            onClick={() => track('welcome_cards_click')}
+            className="flex items-center justify-center gap-2.5 min-h-[54px] rounded-xl bg-[#0f766e] hover:bg-[#0b5f5c] text-white hover:text-white font-extrabold text-[17px] no-underline transition-colors"
+          >
+            Kartlarla çalışmaya başla
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </Link>
+          <p className="m-0 text-[14px] leading-[1.5] text-[#475569] dark:text-muted-foreground text-center">
+            Terimi gör, anlamını tahmin et; kartı çevirince parçaları ve anlamı görürsün.
+          </p>
+        </section>
+
+        {/* Vize kutusu */}
+        <Link
+          to="/vize"
+          onClick={() => track('welcome_tests_click')}
+          className="flex items-center gap-3.5 p-[18px] border-[1.5px] border-[#0f1b33] dark:border-border rounded-[14px] bg-white dark:bg-card text-[#0f1b33] dark:text-foreground no-underline hover:bg-[#f8fafc] dark:hover:bg-muted transition-colors"
+        >
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path d="M9 4h6" />
+            <rect x="5" y="4" width="14" height="17" rx="2" />
+            <path d="m9 12 2 2 4-4" />
+            <path d="M9 17h6" />
+          </svg>
+          <span className="flex flex-col gap-0.5 flex-1">
+            <span className="font-extrabold text-[16px]">Vize veya finale mi hazırlanıyorsun?</span>
+            <span className="text-[14px] font-bold text-[#0f766e] dark:text-teal-300">Testlere git →</span>
+          </span>
+        </Link>
+
+        {/* Ücretsiz hesap özellikleri */}
+        {isFree && (
+          <section className="flex flex-col gap-3">
+            <h2 className={`m-0 ${LORA} text-[20px] font-bold`}>Ücretsiz hesabında</h2>
+            <ul className="list-none m-0 p-0 flex flex-col border-t border-[#e2e8f0] dark:border-border">
+              {FREE_FEATURES.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 items-center py-3 border-b border-[#e2e8f0] dark:border-border text-[15px]"
+                >
+                  <CheckIcon className="text-[#0f766e] dark:text-teal-300 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="m-0 text-[13px] leading-[1.5] text-[#475569] dark:text-muted-foreground">
+              Eşleştirme, Quiz ve Morfem Yapıcı'da haftada 5'er hak; Pazartesi yenilenir.
+            </p>
+          </section>
+        )}
+
+        {/* Hızlı bağlantılar */}
+        <nav aria-label="Hızlı bağlantılar" className="grid grid-cols-3 gap-2.5">
+          {QUICK_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => track(item.event)}
+              className="flex flex-col items-center gap-2 py-3.5 px-1.5 border border-[#e2e8f0] dark:border-border rounded-xl bg-white dark:bg-card text-[#0f1b33] dark:text-foreground no-underline font-bold text-[14px] hover:bg-[#f8fafc] dark:hover:bg-muted transition-colors"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {item.icon}
+              </svg>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Pro tanıtımı (yalnız ücretsiz) */}
+        {isFree && (
+          <section className="flex flex-col gap-2.5 p-5 rounded-[14px] bg-[#0f1b33] dark:bg-[#0b1426] dark:border dark:border-[#1e2e4a] text-white">
+            <span className="text-[12px] font-extrabold tracking-[0.8px] text-[#5eead4]">PRO İLE</span>
+            <p className={`m-0 ${LORA} text-[19px] font-bold leading-[1.35]`}>
+              Oyunlarda yanlış yaptığın terimler otomatik olarak tekrar listene girer.
+            </p>
+            <p className="m-0 text-[14px] leading-[1.5] text-[#cbd5e1]">
+              Tüm morfemler, sınırsız favori ve oyunlarda hak sınırı yok.
+            </p>
+            <Link
+              to="/pricing"
+              onClick={() => track('welcome_pro_click')}
+              className="text-[15px] font-extrabold text-[#5eead4] hover:text-[#99f6e4] no-underline pt-1"
+            >
+              Pro'yu incele →
+            </Link>
+          </section>
+        )}
+      </main>
     </div>
   );
 };
