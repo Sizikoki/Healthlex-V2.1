@@ -10,10 +10,11 @@ import { FREE_REVIEW_LIMIT } from '@/utils/reviewScheduler';
 
 /**
  * Terimi Favorilerim'e ekleyen / çıkaran kalp düğmesi.
- * variant="icon"    → kare simge düğmesi (Study terim kartları)
+ * variant="icon"    → kare simge düğmesi (Study terim kartları, Flashcard)
  * variant="labeled" → yazılı düğme (terim detay sayfası)
+ * onAdded()         → favori eklendiğinde çağrılır; true dönerse varsayılan ekleme toast'ı bastırılır
  */
-export const FavoriteButton = ({ termId, termName = '', variant = 'icon', className = '' }) => {
+export const FavoriteButton = ({ termId, termName = '', variant = 'icon', className = '', onAdded }) => {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
@@ -37,21 +38,26 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
 
     if (result === 'needs-auth') {
       setAuthOpen(true);
-    } else if (result === 'added' && wasMistake) {
-      // Hata defterindeki terim: tekrar takvimi korunur, sadece favoriye de eklenir
-      toast.success(isTr ? 'Favorilere eklendi.' : 'Added to favorites.');
+    } else if (result === 'added') {
+      const handledByCaller = typeof onAdded === 'function' && onAdded() === true;
+      if (!handledByCaller) {
+        if (wasMistake) {
+          // Hata defterindeki terim: tekrar takvimi korunur, sadece favoriye de eklenir
+          toast.success(isTr ? 'Favorilere eklendi.' : 'Added to favorites.');
+        } else {
+          toast.success(
+            isTr ? 'Favorilere eklendi. Bugünkü tekrarına girdi.' : 'Added to favorites and today’s review.',
+            {
+              action: {
+                label: isTr ? 'Favorilerim' : 'My favorites',
+                onClick: () => navigate('/favorilerim'),
+              },
+            }
+          );
+        }
+      }
     } else if (result === 'removed' && wasMistake) {
       toast(isTr ? 'Favorilerden çıkarıldı. Hata defterinde kalmaya devam ediyor.' : 'Removed from favorites. It stays in your mistake notebook.');
-    } else if (result === 'added') {
-      toast.success(
-        isTr ? 'Favorilere eklendi. Bugünkü tekrarına girdi.' : 'Added to favorites and today’s review.',
-        {
-          action: {
-            label: isTr ? 'Favorilerim' : 'My favorites',
-            onClick: () => navigate('/favorilerim'),
-          },
-        }
-      );
     } else if (result === 'removed') {
       toast(isTr ? 'Favorilerden çıkarıldı' : 'Removed from favorites');
     } else if (result === 'limit') {
@@ -89,7 +95,7 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
           disabled={busy}
           aria-pressed={active}
           aria-label={termName ? `${termName}: ${label}` : label}
-          title={label}
+          title={termName ? `${termName}: ${label}` : label}
           className={`inline-flex items-center justify-center shrink-0 w-10 h-10 rounded-xl border transition-colors cursor-pointer disabled:opacity-60 ${
             active
               ? 'text-rose-600 bg-rose-50 border-rose-200 hover:bg-rose-100 dark:bg-rose-500/15 dark:border-rose-500/30'
