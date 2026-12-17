@@ -21,7 +21,6 @@ import { trackEvent } from '@/services/analytics';
 
 const FLASH_HINT_KEY = 'hlx_flash_hint_seen';
 const FIRST_SESSION_KEY = 'hlx_first_session_done';
-const FAV_TIP_KEY = 'hlx_fav_tip_seen';
 const SHORT_SESSION_TARGET = 5;
 
 const safeGetFlag = (key) => {
@@ -108,28 +107,11 @@ export const Flashcards = () => {
 
   // (a) İlk kullanım ipucu (hlx_flash_hint_seen)
   const [showFirstHint, setShowFirstHint] = useState(() => !safeGetFlag(FLASH_HINT_KEY));
-  // İlk favori ekleme açıklaması (hlx_fav_tip_seen)
-  const [showFavTip, setShowFavTip] = useState(false);
   // (b) Bu oturumda çevrilip sonrakine geçilen kart sayısı ve 5 kartlık çalışma sonu paneli
   const [studiedInSession, setStudiedInSession] = useState(0);
   const [showFiveCardPanel, setShowFiveCardPanel] = useState(false);
   const currentCardFlippedRef = useRef(false);
   const sessionCompletedTrackedRef = useRef(false);
-
-  useEffect(() => {
-    if (!showFavTip) return undefined;
-    const timer = setTimeout(() => setShowFavTip(false), 4000);
-    return () => clearTimeout(timer);
-  }, [showFavTip]);
-
-  const handleFirstFavoriteAdded = useCallback(() => {
-    if (!safeGetFlag(FAV_TIP_KEY)) {
-      safeSetFlag(FAV_TIP_KEY);
-      setShowFavTip(true);
-      return true;
-    }
-    return false;
-  }, []);
 
   const [loading, setLoading] = useState(true);
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -608,33 +590,6 @@ export const Flashcards = () => {
               </div>
             )}
 
-            {/* İlk favori ekleme bildirimi (hlx_fav_tip_seen) */}
-            {showFavTip && (
-              <div
-                role="status"
-                className="mb-3 flex items-center justify-between gap-2 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/90 dark:bg-rose-500/10 px-3 py-2 text-xs sm:text-sm text-[#0f1b33] dark:text-foreground"
-              >
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-medium">Bu terimi Favoriler'den tekrar çalışabilirsin.</span>
-                  <Link
-                    to="/favorilerim"
-                    onClick={() => setShowFavTip(false)}
-                    className="font-bold text-[#0f766e] dark:text-teal-300 hover:underline whitespace-nowrap"
-                  >
-                    Favorilere git →
-                  </Link>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowFavTip(false)}
-                  aria-label="Bildirimi kapat"
-                  className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
             {/* Flashcard */}
             <div className="perspective-1000 mb-8">
               {/* key: kart değişince yeni kart sıfırdan, çevrilmemiş açılır (dönüş animasyonunda sıradaki kartın cevabı görünmesin) */}
@@ -661,7 +616,6 @@ export const Flashcards = () => {
                       <FavoriteButton
                         termId={currentTerm.id}
                         termName={formatMedicalTerm(currentTerm.term)}
-                        onAdded={handleFirstFavoriteAdded}
                         className="bg-background/80 backdrop-blur-xs"
                       />
                     </div>
@@ -697,7 +651,6 @@ export const Flashcards = () => {
                       <FavoriteButton
                         termId={currentTerm.id}
                         termName={formatMedicalTerm(currentTerm.term)}
-                        onAdded={handleFirstFavoriteAdded}
                         className="bg-background/80 backdrop-blur-xs"
                       />
                     </div>
