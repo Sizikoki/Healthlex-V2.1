@@ -19,6 +19,7 @@ import {
 } from '@/utils/morphemeAdapter';
 import MorphemeGameFable from '@/components/games/MorphemeGameFable';
 import QuizGameFable from '@/components/games/QuizGameFable';
+import { getFreeExhaustedCopy } from '@/components/games/GameTrialNotice';
 import { checkIsPro, checkHasPaidPlan, getPreviewRole, isMorphemeUnlocked } from '@/utils/planAccess';
 import { MORPHEME_DECKS, getMorphemeDeck } from '@/pages/MorphemeFlashcards';
 import { getGameTrialState, consumeGameTrial, getTrialRemainingText } from '@/utils/gameTrials';
@@ -558,11 +559,18 @@ export const Games = () => {
                 const isTrialMode = isGuestTrial || isFreeWeekly;
                 const isTrialExhausted = isTrialMode && !trial.canPlay;
                 const isFreeFlashcards = game.id === 'flashcards' && userIsLoggedIn && !hasPlan && !isPro;
-                const trialText = isTrialMode
-                  ? getTrialRemainingText(trial.mode, trial.remaining, currentLanguage)
-                  : isFreeFlashcards
-                  ? (isTr ? 'Ücretsiz hesapta sınırsız' : 'Unlimited with free account')
-                  : '';
+                const trialText =
+                  isTrialExhausted && isFreeWeekly
+                    ? getFreeExhaustedCopy(game.id, currentLanguage)
+                    : isTrialMode
+                    ? getTrialRemainingText(trial.mode, trial.remaining, currentLanguage)
+                    : isFreeFlashcards
+                    ? (isTr ? 'Ücretsiz hesapta sınırsız' : 'Unlimited with free account')
+                    : '';
+                const hasSelectedCat = Boolean(selectedCategory && selectedCategory !== 'all');
+                const gamesReturnPath = hasSelectedCat ? `/games?category=${selectedCategory}` : '/games';
+                const encodedGamesReturn = encodeURIComponent(gamesReturnPath);
+                const flashcardsCatUrl = hasSelectedCat ? `/flashcards?category=${selectedCategory}` : '/flashcards';
 
                 return (
                   <Card
@@ -592,7 +600,7 @@ export const Games = () => {
                             <>
                               <Button asChild className="w-full gradient-primary shadow-md">
                                 <Link
-                                  to={`/register?from=games-${game.id}`}
+                                  to={`/register?from=games-${game.id}&redirect=${encodedGamesReturn}`}
                                   onClick={() => { try { sessionStorage.removeItem('healthlex_selected_plan'); } catch (e) {} }}
                                 >
                                   Ücretsiz hesap aç
@@ -601,7 +609,7 @@ export const Games = () => {
                               </Button>
                               <div>
                                 <Link
-                                  to={`/login?from=games-${game.id}`}
+                                  to={`/login?from=games-${game.id}&redirect=${encodedGamesReturn}`}
                                   className="text-xs text-primary font-medium hover:underline"
                                 >
                                   Giriş yap
@@ -609,12 +617,19 @@ export const Games = () => {
                               </div>
                             </>
                           ) : (
-                            <Button asChild className="w-full gradient-primary shadow-md">
-                              <Link to={`/pricing?from=games-${game.id}`}>
-                                {isTr ? 'Planları gör' : 'View plans'}
-                                <ArrowRight className="ml-2 w-4 h-4" />
-                              </Link>
-                            </Button>
+                            <>
+                              <Button asChild className="w-full gradient-primary shadow-md">
+                                <Link to={flashcardsCatUrl}>
+                                  {isTr ? "Flashcard'la devam et" : 'Continue with Flashcards'}
+                                  <ArrowRight className="ml-2 w-4 h-4" />
+                                </Link>
+                              </Button>
+                              <Button asChild variant="outline" className="w-full">
+                                <Link to={`/pricing?from=games-${game.id}&returnTo=${encodedGamesReturn}`}>
+                                  {isTr ? 'Pro ile sınırsız oyna' : 'Play unlimited with Pro'}
+                                </Link>
+                              </Button>
+                            </>
                           )}
                         </div>
                       ) : (

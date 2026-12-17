@@ -355,7 +355,9 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `frontend/scripts/prerender-faq.mjs` | `Misafirler ilk 24 morfeme ve günde 5 tur Flashcard oyununa ücretsiz erişebilir...` | betik/meta | Prerender FAQ statik HTML metni (TR) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Misafir Modu: İlk 24 morfem açık. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (TR) |
 | `frontend/src/pages/MorphemeExplorer.jsx` | `Guest Mode: First 24 morphemes unlocked. Sign up for free for 50 morphemes, or upgrade to Pro for all 550+.` | sabit metin | Morfem Atlası Misafir kilit uyarısı (EN) |
-| `frontend/src/pages/MorphemeExplorer.jsx` | `İlk 24 morfem misafirlere açıktır. Ücretsiz kayıtla 50 morfem, Pro ile 550+ morfemin tamamı açılır.` | sabit metin | Morfem kart kilidi modalı (Misafir) |
+| `frontend/src/pages/MorphemeExplorer.jsx` | `` `Bu morfem kilitli. Ücretsiz hesapla ${MAX_FREE_USER_MORPHEMES} morfem açılır, Pro ile 540+ morfemin tamamı.` `` | dinamik (`MAX_FREE_USER_MORPHEMES`) / sabit (`540+`) | Kilitli morfem kartı misafir toast mesajı (TR) |
+| `frontend/src/components/games/GameTrialNotice.jsx` | `` `Bu haftaki ${FREE_WEEKLY_TRIAL_LIMIT} ${name} hakkını kullandın. Hakların Pazartesi yenilenir. Bu arada Flashcard'la sınırsız çalışabilirsin.` `` | dinamik (`FREE_WEEKLY_TRIAL_LIMIT`) | Ücretsiz hesap haftalık oyun hakkı bittiğinde gösterilen ortak metin (`GameTrialExhaustedScreen`, `GameTrialFinishFooter`, `Games.jsx`) |
+| `frontend/src/components/FavoriteButton.jsx` | `` `Listende ${FREE_REVIEW_LIMIT} terim var; ücretsiz hesabın sınırı bu...` `` | dinamik (`FREE_REVIEW_LIMIT`) | Favori 20 sınırı bilgi toast'ı (TR) |
 
 ### d) Plan Limitlerinde Şu An Yanlış / Eski Olanlar
 1. **`frontend/src/pages/Dashboard.jsx`**: `const remainingPlays = flashcardInfo?.playsRemaining ?? 5;` ve `const totalPlays = flashcardInfo?.maxPlays ?? 5;` — **KOD İÇİ TEKRAR** (`MAX_GUEST_DAILY_FLASHCARDS` sabiti yerine `5` sayısı kod içine tekrar yazılmıştır).

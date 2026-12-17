@@ -178,6 +178,7 @@ export const MorphemeGame = () => {
       <GameTrialExhaustedScreen
         gameId="morpheme"
         mode={trialState.mode}
+        category={category}
         onBack={backToGames}
       />
     );

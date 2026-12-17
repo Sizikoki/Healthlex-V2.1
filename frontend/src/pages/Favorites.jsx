@@ -184,18 +184,18 @@ export const Favorites = () => {
                         ? `Eşleştirme, Quiz, Morfem Yapıcı ve Flashcard'da yanlış yaptığın terimler buraya kendiliğinden gelir. Tekrarda art arda ${MISTAKE_CLEAR_STREAK} kez bildiğin terim defterden çıkar.`
                         : `Terms you miss in Match, Quiz, Morpheme Builder and Flashcards land here automatically. A term leaves after you know it ${MISTAKE_CLEAR_STREAK} times in a row.`)
                     : (isTr
-                        ? 'Hata defteri Pro ve Ömür Boyu planlarında: oyunlarda yanlış yaptığın terimler buraya kendiliğinden gelir ve tekrar sistemine girer.'
-                        : 'The mistake notebook comes with Pro and Lifetime: terms you miss in games land here and enter spaced repetition.'))
+                        ? 'Hata defteri Pro\'da açık: oyunlarda yanlış yaptığın terimler buraya kendiliğinden gelir ve tekrar sistemine girer. Ücretsiz hesapta zorlandığın terimi kalple listene ekleyebilirsin.'
+                        : 'The mistake notebook is available with Pro: terms you miss in games land here automatically and enter spaced repetition. On a free account, tap the heart on terms you want to save.'))
                 : (isTr
                     ? 'Terim kartlarındaki kalbe dokunarak çalışmak istediğin terimleri buraya ekle.'
                     : 'Tap the heart on any term card to add it here.')}
             </p>
             {tab === 'mistake' ? (
               <Link
-                to={isPaid ? '/games' : '/pricing'}
+                to={isPaid ? '/games' : `/pricing?from=mistake-book&returnTo=${encodeURIComponent('/favorilerim')}`}
                 className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#2563eb] hover:underline"
               >
-                {isPaid ? (isTr ? 'Oyunlara git' : 'Go to games') : (isTr ? 'Tarifeleri gör' : 'See plans')}
+                {isPaid ? (isTr ? 'Oyunlara git' : 'Go to games') : (isTr ? "Pro'yu incele" : 'Explore Pro')}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             ) : (

@@ -143,6 +143,7 @@ export const Quiz = () => {
       <GameTrialExhaustedScreen
         gameId="quiz"
         mode={trialState.mode}
+        category={category}
         onBack={backToGames}
       />
     );

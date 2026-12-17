@@ -520,9 +520,28 @@ export const MorphemeExplorer = () => {
                       : `Guest Mode: 8 each of prefixes, roots and suffixes (${MAX_GUEST_MORPHEMES} in total) unlocked. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`)}
                 </span>
               </div>
-              <Link to="/pricing" className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline">
-                {isTr ? "Pro'ya Geç →" : 'Go Pro →'}
-              </Link>
+              {userLoggedIn ? (
+                <Link
+                  to={`/pricing?from=morpheme-banner&returnTo=${encodeURIComponent('/morphemes')}`}
+                  className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline"
+                >
+                  {isTr ? "Pro'ya Geç →" : 'Go Pro →'}
+                </Link>
+              ) : (
+                <Link
+                  to={`/register?redirect=${encodeURIComponent('/morphemes')}`}
+                  onClick={() => {
+                    try {
+                      sessionStorage.removeItem('healthlex_selected_plan');
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  className="shrink-0 font-bold text-amber-700 dark:text-amber-300 hover:underline"
+                >
+                  {isTr ? 'Ücretsiz hesap aç →' : 'Create free account →'}
+                </Link>
+              )}
             </div>
           )}
         </header>
@@ -605,67 +624,71 @@ export const MorphemeExplorer = () => {
               const locked = !isPro && !isMorphemeUnlocked(item.type, item.slug, isPro, userLoggedIn);
               const isLearned = !!morphemeProgress[slug]?.learned;
 
-              const handleCardClick = (e) => {
-                if (locked) {
-                  e.preventDefault();
+              const handleLockedActivate = (e) => {
+                if (e) e.preventDefault();
+                if (userLoggedIn) {
+                  const target = `/pricing?from=morpheme-lock&returnTo=${encodeURIComponent(`/morphemes/${slug}`)}`;
                   toast.info(
                     isTr
-                      ? (userLoggedIn
-                        ? `Bu morfem Pro'da açılır. Ücretsiz hesapta ${MAX_FREE_USER_MORPHEMES} morfem açık, Pro ile 540+ morfemin tamamı açılır.`
-                        : `Misafirlere ${MAX_GUEST_MORPHEMES} morfem açık. Ücretsiz kayıtla ${MAX_FREE_USER_MORPHEMES} morfem, Pro ile 540+ morfemin tamamı açılır.`)
-                      : (userLoggedIn
-                        ? `This morpheme unlocks with Pro. ${MAX_FREE_USER_MORPHEMES} morphemes are open on a free account; Pro unlocks all 540+.`
-                        : `${MAX_GUEST_MORPHEMES} morphemes are open for guests. Sign up for free for ${MAX_FREE_USER_MORPHEMES} morphemes, or upgrade to Pro for all 540+.`)
+                      ? `${item.displayTerm} Pro'da açık. Ücretsiz hesabında ${MAX_FREE_USER_MORPHEMES} morfem açık; onlarla çalışmaya devam edebilirsin.`
+                      : `${item.displayTerm} is available with Pro. Your free account includes ${MAX_FREE_USER_MORPHEMES} open morphemes; you can keep studying with them.`,
+                    {
+                      duration: 6000,
+                      action: {
+                        label: isTr ? "Pro'yu incele" : 'Explore Pro',
+                        onClick: () => navigate(target),
+                      },
+                    }
                   );
-                  navigate('/pricing');
+                } else {
+                  const target = `/register?redirect=${encodeURIComponent('/morphemes')}`;
+                  toast.info(
+                    isTr
+                      ? `Bu morfem kilitli. Ücretsiz hesapla ${MAX_FREE_USER_MORPHEMES} morfem açılır, Pro ile 540+ morfemin tamamı.`
+                      : `This morpheme is locked. A free account unlocks ${MAX_FREE_USER_MORPHEMES} morphemes, and Pro unlocks all 540+.`,
+                    {
+                      duration: 6000,
+                      action: {
+                        label: isTr ? 'Ücretsiz hesap aç' : 'Create free account',
+                        onClick: () => {
+                          try {
+                            sessionStorage.removeItem('healthlex_selected_plan');
+                          } catch {
+                            // ignore
+                          }
+                          navigate(target);
+                        },
+                      },
+                    }
+                  );
                 }
               };
 
-              return (
-                <article
-                  key={item.id}
-                  itemScope
-                  itemType="https://schema.org/DefinedTerm"
-                  className="h-full"
-                >
-                  {/* Schema.org Microdata Hidden Properties */}
-                  <meta itemProp="name" content={item.displayTerm} />
-                  <meta itemProp="termCode" content={item.displayTerm} />
-                  <meta
-                    itemProp="description"
-                    content={`${item.meaningTr} (${item.meaningEn})${item.example ? ` — Örnek: ${item.example}` : ''}`}
-                  />
-                  <meta itemProp="inDefinedTermSet" content="https://www.healthlexmed.com/morphemes#termset" />
-
-                  <Link
-                    to={locked ? '/pricing' : `/morphemes/${slug}`}
-                    onClick={handleCardClick}
-                    className="block h-full group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
-                  >
-                    <Card className={`h-full bg-card border ${locked ? 'border-amber-500/30 hover:border-amber-500/60 shadow-sm' : 'border-border group-hover:border-primary/50'} rounded-2xl transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer group-hover:shadow-md group-hover:-translate-y-0.5`}>
-                      <CardContent className="p-5 flex-1 flex flex-col justify-between">
-                        {/* Kart Üst Barı: Başlık, Tür Rozeti ve Kilit Göstergesi (Her Zaman Net ve Okunabilir) */}
-                        <div className="flex items-start justify-between gap-3 mb-3">
-                          <div className="space-y-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xl font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors">
-                                {item.displayTerm}
-                              </span>
-                              {getTypeBadge(item.type)}
-                            </div>
-                            {item.category && CATEGORY_NAMES[item.category] && (
-                              <p className="text-[0.75rem] font-medium text-muted-foreground">
-                                {CATEGORY_NAMES[item.category]?.[currentLanguage] || CATEGORY_NAMES[item.category]?.tr}
-                              </p>
-                            )}
-                          </div>
-                          {locked && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
-                              <Lock className="w-3 h-3" />
-                              {isTr ? 'Pro ve Üzeri' : 'Pro & Above'}
-                            </span>
-                          )}
+              const cardInner = (
+                <Card className={`h-full bg-card border ${locked ? 'border-amber-500/30 hover:border-amber-500/60 shadow-sm' : 'border-border group-hover:border-primary/50'} rounded-2xl transition-all duration-200 flex flex-col justify-between overflow-hidden cursor-pointer group-hover:shadow-md group-hover:-translate-y-0.5`}>
+                  <CardContent className="p-5 flex-1 flex flex-col justify-between">
+                    {/* Kart Üst Barı: Başlık, Tür Rozeti ve Kilit Göstergesi (Her Zaman Net ve Okunabilir) */}
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xl font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors">
+                            {item.displayTerm}
+                          </span>
+                          {getTypeBadge(item.type)}
                         </div>
+                        {item.category && CATEGORY_NAMES[item.category] && (
+                          <p className="text-[0.75rem] font-medium text-muted-foreground">
+                            {CATEGORY_NAMES[item.category]?.[currentLanguage] || CATEGORY_NAMES[item.category]?.tr}
+                          </p>
+                        )}
+                      </div>
+                      {locked && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                          <Lock className="w-3 h-3" />
+                          Pro
+                        </span>
+                      )}
+                    </div>
 
                         {/* Orta Kısım: Öğretici İçerik (Kilitliyse Bulanıklaştırılır) ve CTA Rozeti */}
                         <div className="relative flex-1 flex flex-col justify-between min-h-[140px] my-1 overflow-hidden rounded-xl">
@@ -790,7 +813,48 @@ export const MorphemeExplorer = () => {
                         </div>
                       </CardContent>
                     </Card>
-                  </Link>
+              );
+
+              return (
+                <article
+                  key={item.id}
+                  itemScope
+                  itemType="https://schema.org/DefinedTerm"
+                  className="h-full"
+                >
+                  {/* Schema.org Microdata Hidden Properties */}
+                  <meta itemProp="name" content={item.displayTerm} />
+                  <meta itemProp="termCode" content={item.displayTerm} />
+                  <meta
+                    itemProp="description"
+                    content={`${item.meaningTr} (${item.meaningEn})${item.example ? ` — Örnek: ${item.example}` : ''}`}
+                  />
+                  <meta itemProp="inDefinedTermSet" content="https://www.healthlexmed.com/morphemes#termset" />
+
+                  {locked ? (
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={handleLockedActivate}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleLockedActivate(e);
+                        }
+                      }}
+                      aria-label={isTr ? `${item.displayTerm}: Kilitli morfem, Pro bilgisi için aç` : `${item.displayTerm}: Locked morpheme`}
+                      className="block h-full w-full text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    >
+                      {cardInner}
+                    </div>
+                  ) : (
+                    <Link
+                      to={`/morphemes/${slug}`}
+                      className="block h-full group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+                    >
+                      {cardInner}
+                    </Link>
+                  )}
                 </article>
               );
             })}

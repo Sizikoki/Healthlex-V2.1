@@ -360,7 +360,7 @@ export const MorphemeFlashcards = () => {
           </span>
         </p>
         <Link
-          to="/pricing?from=morpheme-flashcards-end"
+          to={`/pricing?from=morpheme-flashcards-end&returnTo=${encodeURIComponent(`/flashcards/morphemes?type=${deckType}`)}`}
           className="w-full min-h-[48px] inline-flex items-center justify-center rounded-lg bg-[#0f1b33] hover:bg-[#1b2d52] text-white font-semibold text-base px-5 py-3 transition-colors"
         >
           {isTr ? "Pro'ya geç" : 'Go Pro'}

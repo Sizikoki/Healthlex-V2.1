@@ -430,6 +430,7 @@ export const MatchGame = () => {
       <GameTrialExhaustedScreen
         gameId="match"
         mode={trialState.mode}
+        category={categoryId}
         onBack={backToGames}
       />
     );
@@ -614,6 +615,7 @@ export const MatchGame = () => {
                     gameId="match"
                     mode={trialState.mode}
                     remaining={trialState.remaining}
+                    category={categoryId}
                     onPlayAgain={initializeGame}
                     onBack={backToGames}
                     playAgainLabel={t('playAgain')}

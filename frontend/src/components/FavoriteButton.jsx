@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Heart, UserPlus, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -28,6 +28,7 @@ const consumeFirstFavTip = () => {
  */
 export const FavoriteButton = ({ termId, termName = '', variant = 'icon', className = '' }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
   const { isFavorite, isMistake, toggleFavorite } = useReview();
@@ -79,14 +80,20 @@ export const FavoriteButton = ({ termId, termName = '', variant = 'icon', classN
     } else if (result === 'removed') {
       toast(isTr ? 'Favorilerden çıkarıldı' : 'Removed from favorites');
     } else if (result === 'limit') {
-      toast.error(
+      const returnPath = `${location.pathname}${location.search || ''}`;
+      toast.info(
         isTr
-          ? `Ücretsiz hesapta listende en fazla ${FREE_REVIEW_LIMIT} terim olabilir (hata defteri dahil). Yer açmak için Favorilerim'den terim çıkarabilirsin.`
-          : `Free accounts can keep up to ${FREE_REVIEW_LIMIT} terms (mistake notebook included). Remove a term in My Favorites to free up space.`,
+          ? `Listende ${FREE_REVIEW_LIMIT} terim var; ücretsiz hesabın sınırı bu. Bir terimi çıkarıp yer açabilir ya da Pro ile sınırsız ekleyebilirsin.`
+          : `You have ${FREE_REVIEW_LIMIT} terms in your list, which is the free account limit. Remove a term to make space or upgrade to Pro for unlimited terms.`,
         {
+          duration: 6000,
           action: {
-            label: isTr ? 'Tarifeler' : 'Pricing',
-            onClick: () => navigate('/pricing'),
+            label: isTr ? 'Pro ile sınırsız' : 'Unlimited with Pro',
+            onClick: () => navigate(`/pricing?from=fav-limit&returnTo=${encodeURIComponent(returnPath)}`),
+          },
+          cancel: {
+            label: isTr ? 'Listemi düzenle' : 'Manage list',
+            onClick: () => navigate('/favorilerim'),
           },
         }
       );

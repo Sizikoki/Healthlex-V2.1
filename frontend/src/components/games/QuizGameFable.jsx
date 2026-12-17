@@ -701,6 +701,7 @@ export default function QuizGameFable({
                   gameId="quiz"
                   mode={trialMode}
                   remaining={trialRemaining}
+                  category={categoryId}
                   onPlayAgain={handlePlayAgain}
                   onBack={onBack}
                   playAgainLabel={tx('quizPlayAgain', L.playAgain)}

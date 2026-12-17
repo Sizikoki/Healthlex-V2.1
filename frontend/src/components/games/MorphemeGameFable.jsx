@@ -603,6 +603,7 @@ export default function MorphemeGameFable({
               gameId="morpheme"
               mode={trialMode}
               remaining={trialRemaining}
+              category={selectedCategory}
               onPlayAgain={handlePlayAgain}
               onBack={onBack}
               playAgainLabel={tr("playAgain")}

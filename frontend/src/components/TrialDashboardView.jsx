@@ -339,7 +339,7 @@ export const TrialDashboardView = ({ user: propUser, userData: propUserData }) =
           </div>
           <div>
             <button
-              onClick={() => navigate('/terms')}
+              onClick={() => navigate('/tekrar')}
               className="w-full sm:w-auto bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:from-[#2563eb] hover:to-[#3b82f6] text-white font-bold text-[15px] py-3.5 px-6 rounded-xl whitespace-nowrap inline-flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               {t.todayCta}
