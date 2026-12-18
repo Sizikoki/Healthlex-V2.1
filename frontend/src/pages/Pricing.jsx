@@ -10,6 +10,7 @@ import { changePlan } from '@/services/subscriptionService';
 import { checkIsPro, isLegacyBasic, getPreviewRole } from '@/utils/planAccess';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { toast } from 'sonner';
+import { saveReturnTo, clearReturnTo } from '@/utils/returnTo';
 
 
 const TRANSLATIONS = {
@@ -195,6 +196,25 @@ export const PricingView = () => {
 
   useEffect(() => {
     updateCanonicalUrl('https://www.healthlexmed.com/pricing');
+  }, []);
+
+  // Ödeme sonrası "kaldığın yere dön": ?returnTo= güvenliyse oturuma kaydedilir (4c).
+  // Parametresiz gelişte eski kayıt silinir; kayıt/giriş dönüşündeki (?checkout= ya da seçili plan) kayıt korunur.
+  // Bu efekt, aşağıdaki otomatik checkout efektinden önce çalışmalı (healthlex_selected_plan orada siliniyor).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawReturnTo = params.get('returnTo');
+    if (rawReturnTo) {
+      saveReturnTo(rawReturnTo);
+      return;
+    }
+    let pendingPlan = null;
+    try {
+      pendingPlan = sessionStorage.getItem('healthlex_selected_plan');
+    } catch (e) {}
+    if (!params.has('checkout') && !pendingPlan) {
+      clearReturnTo();
+    }
   }, []);
 
   useEffect(() => {

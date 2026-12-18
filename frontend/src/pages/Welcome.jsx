@@ -7,6 +7,7 @@ import { checkIsPro } from '@/utils/planAccess';
 import { getUserTrialState } from '@/utils/storage';
 import { trackEvent } from '@/services/analytics';
 import { updateCanonicalUrl } from '@/utils/seo';
+import { readReturnTo, clearReturnTo, describeReturnTarget } from '@/utils/returnTo';
 
 const LORA = "font-['Lora',Georgia,serif]";
 
@@ -109,6 +110,8 @@ export const Welcome = () => {
   const [authUser, setAuthUser] = useState(undefined);
   // undefined: belge yükleniyor · null: okunamadı · object: belge verisi
   const [userDoc, setUserDoc] = useState(undefined);
+  // Pro'ya geçmeden önce kullanıcının bulunduğu sayfa (Pricing'de ?returnTo= ile kaydedilir, 4c)
+  const [returnTo] = useState(() => readReturnTo());
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -292,6 +295,21 @@ export const Welcome = () => {
                       Tüm özellikler ve gelecekteki güncellemeler ek ücret olmadan açık.
                     </span>
                   </>
+                )}
+                {returnTo && (
+                  <Link
+                    to={returnTo}
+                    onClick={() => {
+                      clearReturnTo();
+                      trackEvent('welcome_return_click', {
+                        account_type: accountType,
+                        return_page: describeReturnTarget(returnTo),
+                      });
+                    }}
+                    className="mt-2.5 inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-xl bg-white hover:bg-[#f0fdfa] text-[#0f1b33] hover:text-[#0f1b33] font-extrabold text-[15px] no-underline transition-colors"
+                  >
+                    Kaldığın yere dön: {describeReturnTarget(returnTo)} →
+                  </Link>
                 )}
               </div>
             </section>

@@ -18,6 +18,7 @@ import { auth, db, googleProvider } from '@/firebase/config';
 import { useLanguage } from '@/context/LanguageContext';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { trackMetaEvent } from '@/services/metaPixel';
+import { toSafeInternalPath } from '@/utils/returnTo';
 
 const PAID_PLANS = ['pro', 'lifetime'];
 const SELECTED_PLAN_KEY = 'healthlex_selected_plan';
@@ -151,7 +152,7 @@ export const Login = () => {
   const authFlowInProgress = useRef(false);
 
   // ?redirect= parametresini oku, yoksa /dashboard
-  const redirectTo = new URLSearchParams(window.location.search).get('redirect') || '/dashboard';
+  const redirectTo = toSafeInternalPath(new URLSearchParams(window.location.search).get('redirect')) || '/dashboard';
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -302,7 +303,7 @@ export const Register = () => {
   const authFlowInProgress = useRef(false);
 
   // ?redirect= parametresini oku, yoksa /dashboard
-  const redirectTo = new URLSearchParams(window.location.search).get('redirect') || '/dashboard';
+  const redirectTo = toSafeInternalPath(new URLSearchParams(window.location.search).get('redirect')) || '/dashboard';
   const defaultTarget = redirectTo === '/dashboard' ? '/welcome?plan=trial' : redirectTo;
   const rawPlan = new URLSearchParams(window.location.search).get('plan') || (() => {
     try { return sessionStorage.getItem(SELECTED_PLAN_KEY); } catch (e) { return null; }

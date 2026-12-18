@@ -290,8 +290,11 @@ export const getUserTrialState = (currentUser) => {
   // - Gerçek bir trialEndDate alanı tanımlanmışsa
   // - Geliştirici/test önizlemesi (previewRole === 'trial')
   const status = (user.subscriptionStatus || '').toLowerCase();
+  // İptal edilmiş/ücretsiz hesapta webhook trialEndDate'i silmiyor; deneme yazısı gösterilmez
   const hasTrial =
     status !== 'active' &&
+    status !== 'canceled' &&
+    status !== 'free' &&
     (status === 'trialing' ||
       user.isTrial === true ||
       user.isTrialing === true ||
