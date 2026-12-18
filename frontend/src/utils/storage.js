@@ -488,8 +488,8 @@ export const clearStaleLocalUser = () => {
 export const markHasStudied = (uid) => { if (!uid) return; try { localStorage.setItem(`hlx_has_studied_${uid}`, '1'); } catch (e) {} };
 export const hasStudiedOnDevice = (uid) => { if (!uid) return false; try { return localStorage.getItem(`hlx_has_studied_${uid}`) === '1'; } catch (e) { return false; } };
 
-export const getRecentTermsKey = () => {
-  const uid = auth?.currentUser?.uid;
+export const getRecentTermsKey = (uidArg) => {
+  const uid = uidArg !== undefined ? uidArg : auth?.currentUser?.uid;
   return uid ? `healthlex_recent_terms_${uid}` : 'healthlex_recent_terms_guest';
 };
 

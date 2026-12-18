@@ -1,22 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  BookOpen,
-  Gamepad2,
-  CreditCard,
-  Layers,
-  BarChart3,
-  LogOut,
   User,
-  ArrowRight,
-  Zap,
-  Star,
-  Flame,
   Sparkles,
-  Clock,
   Search,
-  Lock,
-  ChevronRight
+  Crown
 } from 'lucide-react';
 import {
   getStats,
@@ -727,7 +715,7 @@ const ProUserDashboard = ({
               </span>
               {isLifetime && (
                 <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#b45309] bg-[#fef3c7] dark:bg-amber-950/40 dark:text-amber-300 border border-[#fde68a] dark:border-amber-800/60 px-3 py-1 rounded-full shadow-2xs">
-                  ✨ {isTr ? 'Ömür Boyu Güncelleme Dahil' : 'Lifetime Updates Included'}
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> {isTr ? 'Ömür Boyu Güncelleme Dahil' : 'Lifetime Updates Included'}
                 </span>
               )}
             </div>
@@ -1090,7 +1078,7 @@ const ProUserDashboard = ({
           </div>
         </div>
 
-        {/* KATEGORİLER KÜTÜPHANESİ · 14 AÇIK + GENEL BAKIŞ (Ekranı zenginleştiren tam genişlik kütüphane) */}
+        {/* KATEGORİLER KÜTÜPHANESİ + GENEL BAKIŞ (Ekranı zenginleştiren tam genişlik kütüphane) */}
         <div className="flex flex-col gap-3.5 text-left">
           <div className="flex justify-between items-baseline">
             <span className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
@@ -1156,7 +1144,7 @@ const ProUserDashboard = ({
         }`}>
           <div>
             <div className="font-semibold text-lg font-['Lora',Georgia,serif] text-[#0f1b33] dark:text-foreground flex items-center gap-2">
-              {isLifetime && <span className="text-amber-600 dark:text-amber-400">👑</span>}
+              {isLifetime && <Crown className="w-[18px] h-[18px] text-amber-600 dark:text-amber-400" aria-hidden="true" />}
               {footTitle}
             </div>
             <div className="font-normal text-[13px] leading-[1.5] text-[#6b7a90] dark:text-muted-foreground mt-1">

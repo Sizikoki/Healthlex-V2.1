@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { User, LogOut, LayoutDashboard } from 'lucide-react';
+import { User, LogOut, LayoutDashboard, Crown } from 'lucide-react';
 import { logout } from '@/utils/storage';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/firebase/config';
@@ -111,14 +111,14 @@ export const Navbar = () => {
             aria-label={label}
             className="lifetime-badge flex items-center gap-1 bg-gradient-to-r from-purple-500/15 via-indigo-500/20 to-purple-500/15 dark:from-purple-400/20 dark:to-indigo-500/20 border border-purple-500/40 text-purple-700 dark:text-purple-300 font-extrabold text-[11px] px-2 py-1 rounded-lg whitespace-nowrap shadow-xs transition-all select-none"
           >
-            <span className="text-purple-500 dark:text-purple-400 font-black text-xs leading-none" aria-hidden="true">👑</span>
+            <Crown className="w-3 h-3 text-purple-500 dark:text-purple-400" aria-hidden="true" />
             <span className="hidden min-[400px]:inline tracking-wide">{label}</span>
           </div>
         );
       }
       return (
         <div className="lifetime-badge flex items-center gap-1.5 bg-gradient-to-r from-purple-500/15 via-indigo-500/20 to-purple-500/15 dark:from-purple-400/20 dark:to-indigo-500/20 border border-purple-500/40 text-purple-700 dark:text-purple-300 font-extrabold text-[13px] px-3 py-1.5 rounded-[9px] whitespace-nowrap shadow-xs hover:shadow-sm transition-all select-none">
-          <span className="text-purple-500 dark:text-purple-400 font-black text-sm leading-none">👑</span>
+          <Crown className="w-3.5 h-3.5 text-purple-500 dark:text-purple-400" aria-hidden="true" />
           <span className="tracking-wide">{label}</span>
         </div>
       );

@@ -30,6 +30,7 @@ import {
 import { CATEGORIES } from '@/data/categories';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { getRecentTermsKey } from '@/utils/storage';
+import { useAuthReady } from '@/hooks/useAuthReady';
 
 const getTurkishCategoryLabel = (item) => {
   if (!item) return null;
@@ -50,6 +51,7 @@ export const TermDetail = () => {
   const navigate = useNavigate();
   const { currentLanguage, t } = useLanguage();
   const isTr = currentLanguage === 'tr';
+  const { authReady, uid } = useAuthReady();
 
   const localTerm = useMemo(() => findTermBySlug(slug), [slug]);
   const [remoteTerm, setRemoteTerm] = useState(null);
@@ -149,28 +151,32 @@ export const TermDetail = () => {
         document.head.appendChild(canonicalLink);
       }
 
-      // Save to recently viewed terms in localStorage
-      try {
-        const recentKey = getRecentTermsKey();
-        const raw = localStorage.getItem(recentKey);
-        const list = raw ? JSON.parse(raw) : [];
-        const filtered = list.filter(item => item.slug !== termSlug && item.term !== term.term);
-        filtered.unshift({
-          term: term.term,
-          slug: termSlug,
-          turkish: term.turkish || term.english || '',
-          category: term.category || term.subcategory || ''
-        });
-        localStorage.setItem(recentKey, JSON.stringify(filtered.slice(0, 6)));
-        localStorage.removeItem('healthlex_recent_terms');
-      } catch (e) {}
-
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) {
         ogUrl.setAttribute('content', canonicalUrl);
       }
     }
   }, [term, slug, isTr]);
+
+  // Save to recently viewed terms in localStorage once auth is ready
+  useEffect(() => {
+    if (!authReady || !term) return;
+    const termSlug = getTermSlug(term.term) || slug;
+    try {
+      const recentKey = getRecentTermsKey(uid);
+      const raw = localStorage.getItem(recentKey);
+      const list = raw ? JSON.parse(raw) : [];
+      const filtered = list.filter(item => item.slug !== termSlug && item.term !== term.term);
+      filtered.unshift({
+        term: term.term,
+        slug: termSlug,
+        turkish: term.turkish || term.english || '',
+        category: term.category || term.subcategory || ''
+      });
+      localStorage.setItem(recentKey, JSON.stringify(filtered.slice(0, 6)));
+      localStorage.removeItem('healthlex_recent_terms');
+    } catch (e) {}
+  }, [authReady, uid, term, slug]);
 
   if (isSearchingRemote) {
     return (
