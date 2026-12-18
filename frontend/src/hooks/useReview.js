@@ -14,6 +14,7 @@ import {
   newReviewCard,
   scheduleAnswer,
   isDueToday,
+  isReviewedToday,
 } from '@/utils/reviewScheduler';
 
 let termMapCache = null;
@@ -91,6 +92,11 @@ function useReviewInternal() {
       .filter((id) => isDueToday(cards[id], now))
       .sort((a, b) => new Date(cards[a]?.due || 0) - new Date(cards[b]?.due || 0));
   }, [cards, libraryIds]);
+
+  const reviewedTodayCount = useMemo(
+    () => libraryIds.filter((id) => isReviewedToday(cards[id])).length,
+    [cards, libraryIds]
+  );
 
   const nextDueIso = useMemo(() => {
     const now = new Date();
@@ -276,8 +282,10 @@ function useReviewInternal() {
     canAdd,
     favoriteIds,
     mistakeIds,
+    mistakeCount: mistakeIds.length,
     dueTodayIds,
     dueTodayCount: dueTodayIds.length,
+    reviewedTodayCount,
     nextDueIso,
     isFavorite,
     isMistake,

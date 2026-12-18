@@ -39,10 +39,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/termCountService';
 import { getTermsByCategory } from '@/data/medicalTerms';
 import { TOTAL_MORPHEMES, PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
-import { ReviewDueCard } from '@/components/ReviewDueCard';
-import { VizeResumeCard } from '@/components/VizeResumeCard';
-import { useReview } from '@/hooks/useReview';
-import { formatDueLabel } from '@/utils/reviewScheduler';
+import { PanelAnaKart } from '@/components/PanelAnaKart';
 
 // --- Kullanıcı Plan Çözümleme ---
 // Plan Seviyeleri: 'lifetime' | 'pro' | 'pro_trial' | 'trial' | 'expired'
@@ -290,11 +287,7 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
           </form>
         </div>
 
-        {/* Bugün tekrar edilecek (Favorilerim + aralıklı tekrar) */}
-        <ReviewDueCard isTr={isTr} />
-
-        {/* Yarım kalan vize testi (yalnızca yarım test varsa görünür) */}
-        <VizeResumeCard />
+        <PanelAnaKart isTr={isTr} />
 
         {/* 4'lü Kota ve Limit Özet Şeridi */}
         <div className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[14px] p-4 sm:p-[18px_24px] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 shadow-xs">
@@ -565,7 +558,6 @@ const ProUserDashboard = ({
   const searchInputRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [recentTerms, setRecentTerms] = useState([]);
-  const review = useReview();
 
   const isLifetime = currentPlan === 'lifetime';
   const isProTrial = currentPlan === 'pro_trial' && trialState?.hasTrial && trialState?.isActive;
@@ -846,61 +838,9 @@ const ProUserDashboard = ({
           </div>
         )}
 
-        {/* Yarım kalan vize testi (yalnızca yarım test varsa görünür) */}
-        <VizeResumeCard />
-
         {/* 2'Lİ ÜST IZGARA: BUGÜNKÜ TEKRAR & SEVİYE VE SERİ */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] xl:grid-cols-[1.35fr_1fr] gap-5 xl:gap-6 items-stretch">
-          {/* Sol Kart: BUGÜNKÜ TEKRAR — Favorilerim + aralıklı tekrar (FSRS) verisi */}
-          <div className="bg-[#0f1b33] dark:bg-[#0b1426] dark:border dark:border-[#1e2e4a] rounded-[18px] p-6 sm:p-7 xl:p-8 text-white flex flex-col justify-between gap-5 shadow-md text-left">
-            <div className="flex justify-between items-start gap-4">
-              <div>
-                <div className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#8fb3ff] uppercase">
-                  {isTr ? 'BUGÜNKÜ TEKRAR' : 'TODAY’S REVIEW'}
-                </div>
-                <div className="font-semibold text-2xl sm:text-[28px] leading-[1.2] font-['Lora',Georgia,serif] mt-2 text-white">
-                  {review.visibleCount === 0
-                    ? (isTr ? 'Favori terimlerinle tekrara başla' : 'Start reviewing your favorite terms')
-                    : review.dueTodayCount > 0
-                      ? (isTr ? `Bugün ${review.dueTodayCount} terim seni bekliyor` : `${review.dueTodayCount} terms are due today`)
-                      : (isTr ? 'Bugünlük tekrarın tamam' : 'You’re done for today')}
-                </div>
-                <div className="font-normal text-[14px] leading-[1.5] text-[#b8c4d9] mt-2 max-w-xl">
-                  {review.visibleCount === 0
-                    ? (isTr
-                        ? 'Terim kartlarındaki kalbe dokun; oyunlarda yanlış yaptığın terimler de buraya kendiliğinden gelir. Her terim, unutmaya başlayacağın zamana göre sana yeniden gelir.'
-                        : 'Tap the heart on term cards; terms you miss in games are added automatically. Each term comes back right before you would forget it.')
-                    : review.dueTodayCount > 0
-                      ? (isTr
-                          ? `Tekrar listende ${review.visibleCount} terim var. Tekrar birkaç dakika sürer.`
-                          : `Your review list has ${review.visibleCount} terms. Review takes a few minutes.`)
-                      : (isTr
-                          ? `Sıradaki tekrar: ${formatDueLabel(review.nextDueIso, true)}`
-                          : `Next review: ${formatDueLabel(review.nextDueIso, false)}`)}
-                </div>
-              </div>
-              <div className="text-right shrink-0">
-                <div className="font-extrabold text-3xl sm:text-[36px] leading-none text-white">
-                  {review.dueTodayCount}
-                </div>
-                <div className="font-semibold text-[12px] text-[#b8c4d9] mt-1">
-                  {isTr ? 'bugün' : 'today'}
-                </div>
-              </div>
-            </div>
-
-            {/* Tekrar / Favorilerim Butonu */}
-            <Link
-              to={review.visibleCount === 0 ? '/study' : review.dueTodayCount > 0 ? '/tekrar' : '/favorilerim'}
-              className="block text-center bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:opacity-95 text-white font-bold text-[15px] py-3.5 px-4 rounded-[12px] shadow-xs transition-all"
-            >
-              {review.visibleCount === 0
-                ? (isTr ? 'Terimlere git →' : 'Browse terms →')
-                : review.dueTodayCount > 0
-                  ? (isTr ? 'Bugünkü tekrarını yap →' : 'Start today’s review →')
-                  : (isTr ? 'Favorilerimi gör →' : 'See my favorites →')}
-            </Link>
-          </div>
+          <PanelAnaKart isTr={isTr} />
 
           {/* Sağ Kart: SEVİYE VE SERİ (11a + 3'lü İstatistik) */}
           <div className="bg-white dark:bg-card border border-[#e5e9f2] dark:border-border rounded-[18px] p-6 sm:p-7 xl:p-8 flex flex-col justify-between gap-5 shadow-xs text-left">

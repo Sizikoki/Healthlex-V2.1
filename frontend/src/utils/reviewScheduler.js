@@ -73,6 +73,14 @@ export const isDueToday = (stored, now = new Date()) => {
   return new Date(stored.due).getTime() <= endOfLocalToday(now).getTime();
 };
 
+/** Kart bugün (yerel gün) tekrar edildi mi? */
+export const isReviewedToday = (stored, now = new Date()) => {
+  if (!stored?.last_review) return false;
+  const d = new Date(stored.last_review);
+  const s = new Date(now); s.setHours(0, 0, 0, 0);
+  return d.getTime() >= s.getTime() && d.getTime() <= endOfLocalToday(now).getTime();
+};
+
 /** "Bugün", "Yarın", "3 gün sonra" gibi okunur vade metni */
 export const formatDueLabel = (dueIso, isTr = true, now = new Date()) => {
   if (!dueIso) return isTr ? 'Bugün' : 'Today';
