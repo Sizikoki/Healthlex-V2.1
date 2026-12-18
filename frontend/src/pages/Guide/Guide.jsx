@@ -21,7 +21,21 @@ export const Guide = () => {
   const isEn = currentLanguage === 'en';
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // /rehber#s2 gibi bir bölüm adresiyle gelindiyse o bölüme git (üstteki yapışkan
+    // menüler başlığı örtmesin diye payla), yoksa sayfanın başına.
+    const hash = window.location.hash;
+    let bolumZamanlayici = null;
+    if (/^#s[1-8]$/.test(hash)) {
+      bolumZamanlayici = window.setTimeout(() => {
+        const bolum = document.getElementById(hash.slice(1));
+        if (bolum) {
+          const top = bolum.getBoundingClientRect().top + window.scrollY - 120;
+          window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo(0, 0);
+    }
     document.title = 'Tıbbi Terminoloji Rehberi | HealthLexMed';
 
     const desc = 'Tıbbi terimleri ezberlemeden, parçalayarak öğren: ön ek, kök ve son ek çözümlemesi, Latince okunuş kuralları, çoğul kuralları ve çalışma yöntemleri.';
@@ -115,6 +129,7 @@ export const Guide = () => {
     script.text = JSON.stringify(jsonLdData);
 
     return () => {
+      if (bolumZamanlayici) window.clearTimeout(bolumZamanlayici);
       const el = document.getElementById('guide-jsonld');
       if (el && el.parentNode) {
         el.parentNode.removeChild(el);

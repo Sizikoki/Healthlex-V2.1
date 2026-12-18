@@ -27,6 +27,7 @@ import {
 } from '@/utils/planAccess';
 import { useAuthReady } from '@/hooks/useAuthReady';
 import { updateCanonicalUrl } from '@/utils/seo';
+import { VIZE_QUIZZES } from '@/data/vizeQuizzes';
 
 // Bir oturumda en fazla kaç kart gösterilir (terim kartlarıyla aynı)
 const CARDS_PER_SESSION = 20;
@@ -105,7 +106,22 @@ export const MorphemeFlashcards = () => {
 
   const typeParam = searchParams.get('type');
   const deckType = MORPHEME_DECKS.some((d) => d.type === typeParam) ? typeParam : 'prefix';
-  const deckInfo = MORPHEME_DECKS.find((d) => d.type === deckType);
+
+  // Vize testi sonucundan gelen kişisel oturum: ?set=root:cardi,suffix:itis&vize=<test>
+  // Yalnız bu morfemler çalışılır; bitince test sonucuna dönülür.
+  const setParam = searchParams.get('set') || '';
+  const vizeParam = searchParams.get('vize');
+  const vizeSlug = vizeParam && VIZE_QUIZZES[vizeParam] ? vizeParam : null;
+  const setKeys = useMemo(
+    () =>
+      setParam
+        .split(',')
+        .map((x) => x.trim())
+        .filter((x) => /^(prefix|root|suffix):[a-z0-9-]+$/.test(x))
+        .slice(0, 60),
+    [setParam]
+  );
+  const setMode = setKeys.length > 0;
 
   const previewRole = getPreviewRole();
   const { authReady, uid } = useAuthReady();
@@ -155,7 +171,11 @@ export const MorphemeFlashcards = () => {
     };
   }, [previewRole, authReady, uid]);
 
-  const fullDeck = useMemo(() => getMorphemeDeck(deckType), [deckType]);
+  const fullDeck = useMemo(() => {
+    if (!setMode) return getMorphemeDeck(deckType);
+    const wanted = new Set(setKeys);
+    return MORPHEME_DECKS.flatMap((d) => getMorphemeDeck(d.type)).filter((m) => wanted.has(`${m.type}:${m.slug}`));
+  }, [setMode, setKeys, deckType]);
   const openDeck = useMemo(
     () => fullDeck.filter((m) => isMorphemeUnlocked(m.type, m.slug, isPro, isUserLoggedIn)),
     [fullDeck, isPro, isUserLoggedIn]
@@ -224,12 +244,12 @@ export const MorphemeFlashcards = () => {
   useEffect(() => {
     if (!effectiveAuthReady || !planReady) return;
     const authKey = previewRole ? `preview-${previewRole}` : uid || 'guest';
-    const key = `${deckType}|${authKey}|${isPro ? 'pro' : 'free'}`;
+    const key = `${setMode ? `set:${setKeys.join(',')}` : deckType}|${authKey}|${isPro ? 'pro' : 'free'}`;
     if (lastLoadedKeyRef.current === key) return;
     lastLoadedKeyRef.current = key;
     loadDeck(false);
     updateStreak();
-  }, [effectiveAuthReady, planReady, previewRole, uid, deckType, isPro, loadDeck]);
+  }, [effectiveAuthReady, planReady, previewRole, uid, deckType, setMode, setKeys, isPro, loadDeck]);
 
   const currentCard = cards[currentIndex];
   const progress = cards.length > 0 ? (currentIndex / cards.length) * 100 : 0;
@@ -263,8 +283,13 @@ export const MorphemeFlashcards = () => {
     setSearchParams({ type }, { replace: false });
   };
 
-  const deckName = isTr ? deckInfo.tr : deckInfo.en;
+  // Kişisel oturumda her kartın türü farklı olabilir: etiket karta göre
+  const deckInfo = MORPHEME_DECKS.find((d) => d.type === (setMode && currentCard ? currentCard.type : deckType));
+  const deckName = setMode
+    ? (isTr ? 'Yanlışlarının parçaları' : 'Parts from your mistakes')
+    : (isTr ? deckInfo.tr : deckInfo.en);
   const cardLabel = isTr ? deckInfo.labelTr : deckInfo.labelEn;
+  const vizePath = vizeSlug ? `/vize/${vizeSlug}` : '/vize';
 
   if (!effectiveAuthReady || !planReady) {
     return (
@@ -369,6 +394,58 @@ export const MorphemeFlashcards = () => {
     );
   };
 
+  if (completedSummary && setMode) {
+    const kilitliKartlar = fullDeck.filter((m) => !openDeck.includes(m));
+    return (
+      <div className="min-h-screen bg-[#f5f7fb] flex items-start sm:items-center justify-center py-8 sm:py-12 px-4 font-['Nunito',sans-serif] text-[#0f1b33]">
+        <div className="w-full max-w-[480px] rounded-[14px] border border-[#cbd5e1] bg-white shadow-[0_1px_0_#cbd5e1,0_10px_28px_rgba(15,27,51,0.07)] px-[18px] py-[22px] sm:px-[24px] flex flex-col gap-[18px]">
+          <div className="flex flex-col gap-[6px]">
+            <h2 className="m-0 font-['Lora',serif] font-bold text-[22px] leading-[1.3]">
+              {completedSummary.total} parçanın kartını bitirdin
+            </h2>
+            <p className="m-0 text-[15px] leading-[1.55] text-[#475569]">
+              {completedSummary.learned}/{completedSummary.total} kartı biliyorum dedin. Bu parçalar testte yanlış yaptığın sorulardan geldi. Şimdi sonuca dönüp açıklamalara yeniden bakabilir ya da testi baştan çözebilirsin.
+            </p>
+          </div>
+          <div className="flex flex-col gap-[10px]">
+            <Link
+              to={vizePath}
+              className="w-full min-h-[48px] inline-flex items-center justify-center rounded-[11px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-[15px] px-5 py-3 transition-colors"
+            >
+              Test sonucuna dön
+            </Link>
+            {vizeSlug && (
+              <Link
+                to={`${vizePath}?tekrar=1`}
+                className="w-full min-h-[48px] inline-flex items-center justify-center rounded-[11px] border-[1.5px] border-[#d5dfed] bg-white hover:border-[#2563eb] hover:bg-[#f0f6ff] text-[#0f1b33] font-bold text-[15px] px-5 py-3 transition-colors"
+              >
+                Testi tekrar çöz
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => loadDeck(true)}
+              className="self-start min-h-[44px] px-[2px] bg-transparent border-0 cursor-pointer font-bold text-[14px] text-[#0f766e] hover:text-[#0f1b33] underline underline-offset-4"
+            >
+              Bu kartları tekrar çalış
+            </button>
+          </div>
+          {kilitliKartlar.length > 0 && (
+            <p className="m-0 text-[13px] leading-[1.5] text-[#64748b]">
+              {kilitliKartlar.map((m) => m.display).join(', ')} {kilitliKartlar.length === 1 ? 'kartı' : 'kartları'} Pro'da açılır.{' '}
+              <Link
+                to={`/pricing?from=vize-review-cards&returnTo=${encodeURIComponent(vizePath)}`}
+                className="font-bold text-[#0f766e] underline underline-offset-4"
+              >
+                Pro'yu incele
+              </Link>
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   if (completedSummary) {
     return (
       <div className="min-h-screen bg-muted/30 flex items-center justify-center py-12 px-4">
@@ -421,18 +498,18 @@ export const MorphemeFlashcards = () => {
     <div className="min-h-screen bg-muted/30 pt-8 pb-24 sm:py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <Button variant="ghost" onClick={() => navigate('/games')} className="mb-4">
+          <Button variant="ghost" onClick={() => navigate(setMode ? vizePath : '/games')} className="mb-4">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            {t('backToGames')}
+            {setMode ? 'Test sonucuna dön' : t('backToGames')}
           </Button>
 
           <div className="flex items-center justify-between mb-4 gap-3">
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold">
-                {isTr ? 'Morfem Kartları' : 'Morpheme Cards'}
+                {setMode ? deckName : isTr ? 'Morfem Kartları' : 'Morpheme Cards'}
               </h1>
               <p className="text-muted-foreground">
-                {deckName} · {t('cardCount')} {currentIndex + 1} / {cards.length}
+                {setMode ? cardLabel : deckName} · {t('cardCount')} {currentIndex + 1} / {cards.length}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -461,7 +538,7 @@ export const MorphemeFlashcards = () => {
             </div>
           </div>
 
-          <DeckSwitcher className="mb-4" />
+          {!setMode && <DeckSwitcher className="mb-4" />}
 
           <Progress value={progress} className="h-2" />
 
