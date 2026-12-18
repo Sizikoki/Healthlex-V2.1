@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { getRandomTerms, getAllTerms } from '@/data/medicalTerms';
-import { saveProgress, saveFlashcardSession, updateStreak, getFlashcardGuestDailyInfo, incrementFlashcardGuestPlay, getFlashcardGuestRestartInfo, incrementFlashcardGuestRestart, MAX_GUEST_DAILY_FLASHCARDS, MAX_GUEST_DAILY_RESTARTS } from '@/utils/storage';
-import { db } from '@/firebase/config';
+import { saveProgress, saveFlashcardSession, updateStreak, getFlashcardGuestDailyInfo, incrementFlashcardGuestPlay, getFlashcardGuestRestartInfo, incrementFlashcardGuestRestart, MAX_GUEST_DAILY_FLASHCARDS, MAX_GUEST_DAILY_RESTARTS, markHasStudied } from '@/utils/storage';
+import { auth, db } from '@/firebase/config';
 import { collection, getDocs, doc, onSnapshot } from 'firebase/firestore';
 import { formatMedicalTerm } from '@/utils/format';
 import { GuestLimitModal } from '@/components/GuestLimitModal';
@@ -293,6 +293,10 @@ export const Flashcards = () => {
     if (wasFlipped) {
       nextStudied = studiedInSession + 1;
       setStudiedInSession(nextStudied);
+
+      if (nextStudied >= SHORT_SESSION_TARGET) {
+        markHasStudied(auth?.currentUser?.uid);
+      }
 
       if (nextStudied === SHORT_SESSION_TARGET && !sessionCompletedTrackedRef.current) {
         sessionCompletedTrackedRef.current = true;

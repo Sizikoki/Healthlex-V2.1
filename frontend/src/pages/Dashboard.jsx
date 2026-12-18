@@ -29,7 +29,8 @@ import {
   getUserLevel,
   logout,
   formatTurkishName,
-  getUserTrialState
+  getUserTrialState,
+  getRecentTermsKey
 } from '@/utils/storage';
 import { getPastDueState, getPreviewRole, isLegacyBasic, MAX_FREE_USER_MORPHEMES } from '@/utils/planAccess';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
@@ -161,7 +162,7 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
   // Dinamik Son Bakılan Terimler (localStorage)
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('healthlex_recent_terms');
+      const raw = localStorage.getItem(getRecentTermsKey());
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -565,7 +566,7 @@ const ProUserDashboard = ({
   // Dinamik Son Bakılan Terimler (localStorage)
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('healthlex_recent_terms');
+      const raw = localStorage.getItem(getRecentTermsKey());
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {

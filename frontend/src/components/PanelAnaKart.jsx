@@ -7,6 +7,7 @@ import { auth, db } from '@/firebase/config';
 import { useReview } from '@/hooks/useReview';
 import { formatDueLabel } from '@/utils/reviewScheduler';
 import { getVisibleVizeQuizzes, getVizeDurum } from '@/utils/vizeAccess';
+import { hasStudiedOnDevice } from '@/utils/storage';
 import { trackEvent } from '@/services/analytics';
 
 const zaman = (k) => (k?.updatedAt?.toMillis ? k.updatedAt.toMillis() : 0);
@@ -137,7 +138,7 @@ export const PanelAnaKart = ({ isTr = true }) => {
     state = 'tekrar';
   } else if (yarimTestler.length > 0) {
     state = 'yarim_test';
-  } else if (!hasLearned && review.visibleCount === 0 && hicTestKaydiYok) {
+  } else if (!hasLearned && review.visibleCount === 0 && hicTestKaydiYok && !hasStudiedOnDevice(uid)) {
     state = 'ilk';
   } else if (ilkBosTest) {
     state = 'sira_test';

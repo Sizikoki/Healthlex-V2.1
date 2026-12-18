@@ -57,6 +57,7 @@ function useReviewInternal() {
 
   const [cards, setCards] = useState({});
   const [snapshotLoaded, setSnapshotLoaded] = useState(false);
+  const [reviewMarkTick, setReviewMarkTick] = useState(0);
 
   useEffect(() => {
     setCards({});
@@ -108,7 +109,7 @@ function useReviewInternal() {
   const reviewedTodayCount = useMemo(() => {
     const n = libraryIds.filter((id) => isReviewedToday(cards[id])).length;
     return n > 0 ? n : (wasMarkedToday(uid) ? 1 : 0);
-  }, [cards, libraryIds, uid]);
+  }, [cards, libraryIds, uid, reviewMarkTick]);
 
   const nextDueIso = useMemo(() => {
     const now = new Date();
@@ -205,10 +206,12 @@ function useReviewInternal() {
         if (cleared && !isFavCard(current)) {
           await writeCard(key, null);
           markReviewedToday(uid);
+          setReviewMarkTick((t) => t + 1);
           return { ...next, cleared: true, removed: true };
         }
         await writeCard(key, next);
         markReviewedToday(uid);
+        setReviewMarkTick((t) => t + 1);
         return cleared ? { ...next, cleared: true } : next;
       } catch (err) {
         console.warn('[review] cevap kaydedilemedi:', err);

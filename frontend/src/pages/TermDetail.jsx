@@ -29,6 +29,7 @@ import {
 } from '@/utils/termHelper';
 import { CATEGORIES } from '@/data/categories';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { getRecentTermsKey } from '@/utils/storage';
 
 const getTurkishCategoryLabel = (item) => {
   if (!item) return null;
@@ -150,7 +151,8 @@ export const TermDetail = () => {
 
       // Save to recently viewed terms in localStorage
       try {
-        const raw = localStorage.getItem('healthlex_recent_terms');
+        const recentKey = getRecentTermsKey();
+        const raw = localStorage.getItem(recentKey);
         const list = raw ? JSON.parse(raw) : [];
         const filtered = list.filter(item => item.slug !== termSlug && item.term !== term.term);
         filtered.unshift({
@@ -159,7 +161,8 @@ export const TermDetail = () => {
           turkish: term.turkish || term.english || '',
           category: term.category || term.subcategory || ''
         });
-        localStorage.setItem('healthlex_recent_terms', JSON.stringify(filtered.slice(0, 6)));
+        localStorage.setItem(recentKey, JSON.stringify(filtered.slice(0, 6)));
+        localStorage.removeItem('healthlex_recent_terms');
       } catch (e) {}
 
       const ogUrl = document.querySelector('meta[property="og:url"]');
