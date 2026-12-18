@@ -171,6 +171,8 @@ export const VizeQuiz = () => {
   const yanlislarRef = useRef(null);
   const parcalarRef = useRef(null);
   const konumGeriAlindi = useRef(false);
+  const sifirlaRef = useRef(null);
+  const sifirlayaKaydir = useRef(false);
 
   const uid = authState.user?.uid || null;
   const misafir = !authState.loading && !authState.user;
@@ -349,11 +351,26 @@ export const VizeQuiz = () => {
   // Kart oturumu sonundaki "Testi tekrar çöz" → ?tekrar=1: onay kutusunu aç
   useEffect(() => {
     if (progressLoading || searchParams.get('tekrar') !== '1') return;
-    if (isFinished) setSifirlaSor(true);
+    if (isFinished) {
+      sifirlayaKaydir.current = true;
+      setSifirlaSor(true);
+    }
     const next = new URLSearchParams(searchParams);
     next.delete('tekrar');
     setSearchParams(next, { replace: true });
   }, [progressLoading, isFinished, searchParams, setSearchParams]);
+
+  // ?tekrar=1 ile gelindiyse onay kutusu sayfanın altında: görünür yere getir
+  useEffect(() => {
+    if (!sifirlaSor || !sifirlayaKaydir.current) return;
+    sifirlayaKaydir.current = false;
+    requestAnimationFrame(() => {
+      if (sifirlaRef.current) {
+        sifirlaRef.current.scrollIntoView({ behavior: 'instant', block: 'center' });
+        sifirlaRef.current.focus({ preventScroll: true });
+      }
+    });
+  }, [sifirlaSor]);
 
   const saveProgress = useCallback(
     async (patch) => {
@@ -1035,7 +1052,7 @@ export const VizeQuiz = () => {
 
       {/* Alt bağlantılar ve yeni deneme onayı */}
       {sifirlaSor ? (
-        <div role="alertdialog" aria-labelledby="sifirla-baslik" className="rounded-[12px] border-[1.5px] border-[#0f1b33] bg-white p-[14px] flex flex-col gap-[10px]">
+        <div ref={sifirlaRef} tabIndex={-1} role="alertdialog" aria-labelledby="sifirla-baslik" className="focus:outline-none rounded-[12px] border-[1.5px] border-[#0f1b33] bg-white p-[14px] flex flex-col gap-[10px]">
           <p id="sifirla-baslik" className="m-0 font-bold text-[15px] leading-[1.45] text-[#0f1b33]">
             Testi baştan çözmek istiyor musun? Önceki cevapların silinir, en iyi puanın kalır.
           </p>

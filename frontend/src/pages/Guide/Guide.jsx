@@ -29,7 +29,7 @@ export const Guide = () => {
       bolumZamanlayici = window.setTimeout(() => {
         const bolum = document.getElementById(hash.slice(1));
         if (bolum) {
-          const top = bolum.getBoundingClientRect().top + window.scrollY - 120;
+          const top = bolum.getBoundingClientRect().top + window.scrollY - 160;
           window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
         }
       }, 60);
