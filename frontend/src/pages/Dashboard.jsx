@@ -825,7 +825,7 @@ const ProUserDashboard = ({
               </div>
               <span className="text-[#dfe4ee] dark:text-border hidden sm:inline">•</span>
               <span className="text-[12px] text-[#6b7a90] dark:text-muted-foreground">
-                {isTr ? 'İptal etmezsen bu tarihte yıllık ücret alınır.' : "If you don't cancel, the annual fee is charged on this date."}
+                {trialState.chargeNoteText ? trialState.chargeNoteText(isTr ? 'tr' : 'en') : ''}
               </span>
               <span className="text-[#dfe4ee] dark:text-border hidden sm:inline">•</span>
               <div className="flex items-center gap-1.5">

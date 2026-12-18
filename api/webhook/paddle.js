@@ -371,6 +371,7 @@ export default async function handler(req, res) {
             subscriptionStatus: status, plan,
             paddleSubscriptionId: sub?.id || null,
             paddleCustomerId: sub?.customerId || null,
+            scheduledCancelAt: null,
             ...(isTrialing ? {
               trialStartDate: sub?.currentBillingPeriod?.startsAt || new Date().toISOString(),
               trialEndDate: sub?.currentBillingPeriod?.endsAt || sub?.nextBilledAt || null
@@ -397,7 +398,8 @@ export default async function handler(req, res) {
               isPro: false,
               isBasic: false,
               subscriptionStatus: 'canceled',
-              paddleSubscriptionId: null
+              paddleSubscriptionId: null,
+              scheduledCancelAt: null
             },
             { subId: sub?.id, requireMatch: true }
           );
@@ -426,6 +428,8 @@ export default async function handler(req, res) {
             plan: 'Annual Pro Membership',
             subscriptionStatus: status || 'updated',
             paddleSubscriptionId: sub?.id || null,
+            // Dönem sonunda iptal planlandıysa (Paddle scheduled_change) tarihi; kaldırıldıysa null
+            scheduledCancelAt: sub?.scheduledChange?.action === 'cancel' ? (sub.scheduledChange.effectiveAt || null) : null,
             ...(status === 'active' || status === 'trialing' ? { pastDueSince: null } : {})
           },
           { subId: sub?.id, requireMatch: true }
@@ -439,7 +443,7 @@ export default async function handler(req, res) {
         await updateUserSubscription(
           sub?.customData?.userId,
           sub?.customData?.email || sub?.customer?.email,
-          { isPro: false, isBasic: false, subscriptionStatus: 'canceled', paddleSubscriptionId: null },
+          { isPro: false, isBasic: false, subscriptionStatus: 'canceled', paddleSubscriptionId: null, scheduledCancelAt: null },
           { subId: sub?.id, requireMatch: true }
         );
         break;

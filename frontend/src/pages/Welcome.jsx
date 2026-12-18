@@ -90,7 +90,7 @@ const resolvePlan = (userDoc) => {
     const trial = getUserTrialState(userDoc);
     if (trial.hasTrial && trial.isActive && trial.endDate) {
       const trialEndText = trial.endDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
-      return { accountType: 'trial', trialEndText };
+      return { accountType: 'trial', trialEndText, cancelScheduled: !!trial.cancelScheduled };
     }
     return { accountType: 'pro', trialEndText: '' };
   }
@@ -172,7 +172,7 @@ export const Welcome = () => {
     }
   }, [authUser, navigate]);
 
-  const { accountType, trialEndText } = useMemo(() => resolvePlan(userDoc), [userDoc]);
+  const { accountType, trialEndText, cancelScheduled } = useMemo(() => resolvePlan(userDoc), [userDoc]);
   const planLoading = userDoc === undefined;
   const isFree = accountType === 'free';
 
@@ -277,8 +277,9 @@ export const Welcome = () => {
                       Pro denemen aktif · {trialEndText} tarihine kadar.
                     </span>
                     <span className="text-[14px] leading-[1.5] text-[#cbd5e1]">
-                      Deneme bitince yıllık Pro ücreti kartından otomatik tahsil edilir. İstemezsen bitişten önce
-                      Hesabım'dan iptal edebilirsin.
+                      {cancelScheduled
+                        ? 'Aboneliği iptal ettin; deneme bitince sona erer, kartından ücret alınmaz.'
+                        : "Deneme bitince yıllık Pro ücreti kartından otomatik tahsil edilir. İstemezsen bitişten önce Hesabım'dan iptal edebilirsin."}
                     </span>
                     <Link
                       to="/profile"

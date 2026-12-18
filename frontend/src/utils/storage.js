@@ -395,16 +395,36 @@ export const getUserTrialState = (currentUser) => {
     });
   };
 
+  // Tutar sabit yazılmaz: indirim kodu (ör. KONU1) kullananın tutarı farklıdır; gerçek tutar Paddle portalında
   const amountText = (isTr = true) => {
-    return isTr ? '₺2.000/yıl' : '₺2,000/yr';
+    return isTr ? 'Yıllık' : 'Yearly';
+  };
+
+  // Kullanıcı Paddle'da dönem sonunda iptal ettiyse webhook scheduledCancelAt yazar
+  const cancelScheduled = !!user.scheduledCancelAt;
+
+  const chargeNoteText = (lang = 'tr') => {
+    const isTr = lang === 'tr';
+    if (cancelScheduled) {
+      return isTr
+        ? 'Aboneliği iptal ettin; deneme bitince sona erer, ücret alınmaz.'
+        : 'You cancelled; it ends when the trial ends and you will not be charged.';
+    }
+    return isTr
+      ? 'İptal etmezsen bu tarihte yıllık ücret alınır.'
+      : "If you don't cancel, the annual fee is charged on this date.";
   };
 
   const summaryText = (lang = 'tr') => {
     const isTr = lang === 'tr';
     if (isTr) {
-      return `Deneme bitişi: ${formattedEndDate('tr')} · Tutar: ${amountText(true)} · İptal etmezsen bu tarihte yıllık ücret alınır.`;
+      return cancelScheduled
+        ? `Deneme bitişi: ${formattedEndDate('tr')} · ${chargeNoteText('tr')}`
+        : `Deneme bitişi: ${formattedEndDate('tr')} · ${chargeNoteText('tr')} Tutarı "Aboneliği Yönet"ten görebilirsin.`;
     }
-    return `Trial ends: ${formattedEndDate('en')} · Amount: ${amountText(false)} · If you don't cancel, the annual fee is charged on this date.`;
+    return cancelScheduled
+      ? `Trial ends: ${formattedEndDate('en')} · ${chargeNoteText('en')}`
+      : `Trial ends: ${formattedEndDate('en')} · ${chargeNoteText('en')} You can see the amount under "Manage Subscription".`;
   };
 
   return {
@@ -419,6 +439,8 @@ export const getUserTrialState = (currentUser) => {
     formattedEndDate,
     formattedBillingDate,
     amountText,
+    cancelScheduled,
+    chargeNoteText,
     summaryText
   };
 };
