@@ -109,6 +109,7 @@ function useReviewInternal() {
   const reviewedTodayCount = useMemo(() => {
     const n = libraryIds.filter((id) => isReviewedToday(cards[id])).length;
     return n > 0 ? n : (wasMarkedToday(uid) ? 1 : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cards, libraryIds, uid, reviewMarkTick]);
 
   const nextDueIso = useMemo(() => {
