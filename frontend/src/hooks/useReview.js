@@ -17,6 +17,18 @@ import {
   isReviewedToday,
 } from '@/utils/reviewScheduler';
 
+const REVIEW_DAY_KEY = (uid) => `hlx_review_day_${uid}`;
+const localDayStr = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const markReviewedToday = (uid) => {
+  if (!uid) return;
+  try { localStorage.setItem(REVIEW_DAY_KEY(uid), localDayStr()); } catch (e) { /* yoksay */ }
+};
+const wasMarkedToday = (uid) => {
+  if (!uid) return false;
+  try { return localStorage.getItem(REVIEW_DAY_KEY(uid)) === localDayStr(); } catch (e) { return false; }
+};
+
 let termMapCache = null;
 const getTermMap = () => {
   if (!termMapCache) {
@@ -93,10 +105,10 @@ function useReviewInternal() {
       .sort((a, b) => new Date(cards[a]?.due || 0) - new Date(cards[b]?.due || 0));
   }, [cards, libraryIds]);
 
-  const reviewedTodayCount = useMemo(
-    () => libraryIds.filter((id) => isReviewedToday(cards[id])).length,
-    [cards, libraryIds]
-  );
+  const reviewedTodayCount = useMemo(() => {
+    const n = libraryIds.filter((id) => isReviewedToday(cards[id])).length;
+    return n > 0 ? n : (wasMarkedToday(uid) ? 1 : 0);
+  }, [cards, libraryIds, uid]);
 
   const nextDueIso = useMemo(() => {
     const now = new Date();
@@ -192,16 +204,18 @@ function useReviewInternal() {
       try {
         if (cleared && !isFavCard(current)) {
           await writeCard(key, null);
+          markReviewedToday(uid);
           return { ...next, cleared: true, removed: true };
         }
         await writeCard(key, next);
+        markReviewedToday(uid);
         return cleared ? { ...next, cleared: true } : next;
       } catch (err) {
         console.warn('[review] cevap kaydedilemedi:', err);
         return null;
       }
     },
-    [cards, writeCard]
+    [cards, writeCard, uid]
   );
 
   // Aynı anda gelen çift kayıtları önlemek için (ör. hızlı art arda yanlışlar)
