@@ -16,8 +16,10 @@ export const VIZE_QUIZZES = {
     baslik: 'Terimin Yapısı ve Çözümleme',
     altBaslik: 'Ön ek, kök, son ek, kaynaştırma ünlüsü ve sondan başa çözümleme',
     deste: 'Temel Kavramlar',
-    // Video etiketi video yayınlanana kadar kapalı (10 Aralık 2026). Yayın günü: video: 'Konu Anlatımı 1',
-    video: null,
+    video: {
+      baslik: 'Konu Anlatımı 1',
+      url: 'https://youtu.be/g5o3jOsHfq8',
+    },
     // Yayın bayrağı: false iken test yalnızca doğrudan linkle açılır, noindex olur,
     // /vize listesinde, rehberde ve oyunlar sayfasında görünmez (önizleme: ?onizleme=1).
     // Yayın günü true yapılır.

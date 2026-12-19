@@ -1,4 +1,5 @@
 import React from 'react';
+import { PlayCircle } from 'lucide-react';
 import { MorphemeBadge } from '../components/MorphemeBadge';
 
 export const Section2Structure = () => {
@@ -161,6 +162,23 @@ export const Section2Structure = () => {
             <span className="font-semibold text-[14px] text-[#5b6b82]">· kardiyomiyopati</span>
           </span>
         </div>
+      </div>
+
+      <div className="bg-white border border-[#e3e8f1] rounded-[14px] px-[18px] py-[14px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-[10px]">
+        <div className="flex items-center gap-[10px] text-[14px] sm:text-[15px] leading-[1.5] text-[#334155]">
+          <PlayCircle className="w-5 h-5 shrink-0 text-[#0f766e]" aria-hidden="true" />
+          <span>
+            Bu bölümün video anlatımı: <b className="text-[#0f1b33]">Tıbbi Terminoloji Konu Anlatımı 1</b>
+          </span>
+        </div>
+        <a
+          href="https://youtu.be/g5o3jOsHfq8"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 font-extrabold text-[14px] text-[#0f766e] hover:underline underline-offset-4"
+        >
+          YouTube&apos;da izle →
+        </a>
       </div>
     </section>
   );

@@ -86,6 +86,8 @@ const KagitAlani = ({ etiket, children, className = '' }) => (
 // puan: null → boş çizgi; sayı → "32 / 40". adSoyad: undefined → alan hiç gösterilmez.
 export const KagitBasligi = ({ baslik, altBaslik, soruSayisi, video, puan, adSoyad, as = 'h2' }) => {
   const Baslik = as;
+  const videoBaslik = typeof video === 'string' ? video : video?.baslik || null;
+  const videoUrl = typeof video === 'object' && video ? video.url || null : null;
   return (
     <header className="px-[18px] pt-[18px] pb-[16px] sm:px-[24px] sm:pt-[22px] flex flex-col gap-[12px]">
       <div className="flex items-start justify-between gap-[12px]">
@@ -104,10 +106,21 @@ export const KagitBasligi = ({ baslik, altBaslik, soruSayisi, video, puan, adSoy
         </p>
       )}
 
-      {video && (
+      {videoBaslik && (
         <p className="m-0 inline-flex items-center gap-[6px] font-semibold text-[13px] leading-[1.4] text-[#64748b]">
           <IconPlay className="text-[#0f766e]" />
-          {video} videosunun soruları
+          {videoUrl ? (
+            <a
+              href={videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0f766e] hover:underline underline-offset-4"
+            >
+              {videoBaslik} videosunun soruları
+            </a>
+          ) : (
+            `${videoBaslik} videosunun soruları`
+          )}
         </p>
       )}
 
