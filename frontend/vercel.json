@@ -107,6 +107,26 @@
       "source": "/morphemes/edema",
       "destination": "/morphemes/oedema",
       "permanent": true
+    },
+    {
+      "source": "/study/151",
+      "destination": "/study/columna-vertebralis",
+      "permanent": true
+    },
+    {
+      "source": "/terms/151",
+      "destination": "/study/columna-vertebralis",
+      "permanent": true
+    },
+    {
+      "source": "/study/113",
+      "destination": "/study/cavitas-glenoidalis",
+      "permanent": true
+    },
+    {
+      "source": "/terms/113",
+      "destination": "/study/cavitas-glenoidalis",
+      "permanent": true
     }
   ]
 }

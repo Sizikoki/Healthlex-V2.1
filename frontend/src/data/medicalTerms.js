@@ -6116,20 +6116,6 @@ export const medicalTermsData = {
             }
         },
         {
-            "id": 151,
-            "term": "Columna Vertebralis",
-            "english": "Vertebral Column (Spine)",
-            "roots": "columna (sütun) + vertebralis (omura ait)",
-            "turkishDefinition": "Omurga; 33 vertebradan oluşan, gövdenin ana eksenini oluşturan kemik yapı. Cervical, thoracic, lumbal, sakral ve koksigeal bölümlere ayrılır.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "spine_joints",
-            "turkishShort": "Omurga",
-            "turkish": "Vertebral Column (Spine)",
-            "definition": "Omurga; 33 vertebradan oluşan, gövdenin ana eksenini oluşturan kemik yapı. Cervical, thoracic, lumbal, sakral ve koksigeal bölümlere ayrılır.",
-            "englishDefinition": "The bony axis of the trunk, made up of 33 vertebrae divided into cervical, thoracic, lumbar, sacral, and coccygeal regions."
-        },
-        {
             "id": 152,
             "term": "Articulatio Zygapophysialis",
             "english": "Zygapophyseal Joint (Facet Joint)",
@@ -7761,18 +7747,6 @@ export const medicalTermsData = {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
             }
-        },
-        {
-            "id": 113,
-            "term": "Cavitas Glenoidalis",
-            "english": "Glenoid Cavity",
-            "roots": "cavitas (çukur, boşluk) + glenoid (yuva şeklinde)",
-            "turkishDefinition": "Scapula'nın lateralinde yer alan sığ eklem yüzeyi. Humerus Başını karşılar ve Labrum Glenoidale ile derinleştirilir.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "upper_extremity_joints",
-            "turkishShort": "Scapula'nın lateralinde yer alan sığ eklem yüzeyi",
-            "englishDefinition": "A shallow articular surface on the lateral scapula that receives the humeral head, deepened by the glenoid labrum."
         },
         {
             "id": 114,

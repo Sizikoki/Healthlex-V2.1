@@ -82,10 +82,10 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 ## 1. Terim Sayısı (Medical Terms Count)
 
 ### a) Gerçek Değer ve Kaynağı
-- **Bugünkü Gerçek Değer:** **947**
+- **Bugünkü Gerçek Değer:** **945**
 - **Hesaplama Kaynağı:**
-  - `frontend/src/data/termCount.json` (`totalTerms: 947`)
-  - `frontend/src/data/medicalTerms.js` (`getAllTerms().length = 947`)
+  - `frontend/src/data/termCount.json` (`totalTerms: 945`)
+  - `frontend/src/data/medicalTerms.js` (`getAllTerms().length = 945`)
   - Canlı Firestore `terms` koleksiyonu sayımı (`termCountService.js`)
 
 ### b) Pazarlama Yazım Kuralı
@@ -97,9 +97,9 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 
 | Dosya | Aranacak Metin | Tür | Not |
 | :--- | :--- | :--- | :--- |
-| `frontend/src/data/termCount.json` | `"totalTerms": 947` | dinamik | Baseline senkron terim sayısı kaynağı |
-| `frontend/src/data/medicalTerms.js` | `export const getAllTerms = () => {` | dinamik | 947 terim içeren statik bundle ana fonksiyonu |
-| `frontend/src/services/termCountService.js` | `const BASELINE_COUNT = typeof termCountConfig?.totalTerms === 'number' ? termCountConfig.totalTerms : 947;` | dinamik | termCount.json okunamadığında devreye giren fallback |
+| `frontend/src/data/termCount.json` | `"totalTerms": 945` | dinamik | Baseline senkron terim sayısı kaynağı |
+| `frontend/src/data/medicalTerms.js` | `export const getAllTerms = () => {` | dinamik | 945 terim içeren statik bundle ana fonksiyonu |
+| `frontend/src/services/termCountService.js` | `const BASELINE_COUNT = typeof termCountConfig?.totalTerms === 'number' ? termCountConfig.totalTerms : 945;` | dinamik | termCount.json okunamadığında devreye giren fallback |
 | `frontend/src/pages/Home.jsx` | `const [termCount, setTermCount] = useState(getInitialTermCount);` | dinamik | Ana sayfa terim sayısı durum yöneticisi |
 | `frontend/src/pages/Home.jsx` | `<div className="n">{termCount}+</div>` | dinamik (kurala aykırı çıktı) | Ekrana "947+" basar (Kural: 940+) |
 | `frontend/src/data/homeContent.js` | `Tıp terimlerinin çoğu anlamlı parçalardan oluşur. Parçaları öğren; <strong className="text-foreground font-bold">{termCount}+</strong>` | dinamik (kurala aykırı çıktı) | Ekrana "947+" basar |
@@ -127,7 +127,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 | `scripts/move_term_734.js` | `console.log('  - Total terms: 947 (unchanged)');` | yorum satırı | Terim 734 taşıma konsol logu |
 
 ### d) Güncel Durum Notu
-- Gerçek terim sayısı `947` (`termCount.json`, `medicalTerms.js`), pazarlama yazım standardı ise **"940+ terim"** / **"940+ terms"** olarak sabitlenmiştir.
+- Gerçek terim sayısı `945` (`termCount.json`, `medicalTerms.js`), pazarlama yazım standardı ise **"940+ terim"** / **"940+ terms"** olarak sabitlenmiştir.
 
 ---
 
