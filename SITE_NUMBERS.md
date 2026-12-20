@@ -134,11 +134,11 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 ## 2. Morfem Sayısı (Morphemes Count)
 
 ### a) Gerçek Değer ve Kaynağı
-- **Toplam Veri Kayıt Sayısı:** **571 adet**
-  - Ön Ekler (`PREFIXES`): 116 adet
-  - Kelime Kökleri (`ROOTS`): 318 adet
-  - Son Ekler (`SUFFIXES`): 137 adet
-  - Toplam: 116 + 318 + 137 = **571 kayıt**.
+- **Toplam Veri Kayıt Sayısı:** **549 adet**
+  - Ön Ekler (`PREFIXES`): 96 adet
+  - Kelime Kökleri (`ROOTS`): 315 adet
+  - Son Ekler (`SUFFIXES`): 138 adet
+  - Toplam: 96 + 315 + 138 = **549 kayıt**.
 - **Benzersiz Morfem Metni Sayısı:** **568 adet**
   - Veri setindeki 571 kaydın 3 tanesi aynı metni paylaşan mükerrer kayıtlardır:
     1. `hypo-` (2 adet ön ek: biri "Altında, aşağısında (konum)", diğeri "Yetersiz, eksik, normalin altında (derece)").

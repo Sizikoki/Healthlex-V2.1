@@ -971,6 +971,16 @@ export const PREFIXES = [
     example: "Tachycardia / Tachypnea",
     breakdown: "tachy- + cardia / tachy- + pnea",
     description: "Kalp atış hızının dakikada 100'ün üzerine çıkması / Hızlı solunum."
+  },
+  {
+    prefix: "re-",
+    variants: ["re-"],
+    meaningTr: "Geri, yeniden",
+    meaningEn: "back, again",
+    category: "position_direction",
+    example: "Retractio",
+    breakdown: "re- (geri) + tract (çekmek) + -io (eylem, işlem)",
+    description: "Bir yapıyı geriye doğru çekme veya yeniden eski konumuna getirme hareketi."
   }
 ];
 
@@ -2562,6 +2572,15 @@ export const SUFFIXES = [
     type: "noun",
     example: "Atrophy",
     breakdown: "a- (yokluk) + troph + -y = Organın beslenemeyip erimesi"
+  },
+  {
+    suffix: "-io",
+    variants: ["-io"],
+    meaningEn: "Action, process",
+    meaningTr: "Eylem, işlem",
+    type: "noun",
+    example: "Flexio",
+    breakdown: "flex (bükmek) + -io (eylem, işlem) = Bükme hareketi"
   }
 ];
 
