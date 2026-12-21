@@ -3,6 +3,25 @@ import html2canvas from 'html2canvas';
 import { getInitialTermCount } from '@/services/termCountService';
 import { REAL_CATEGORIES, getCategoryLabel } from '@/data/categories';
 
+// Tek renkli çizgi ikonlar (marka kuralı: emoji yok). Yollar lucide ikon setinden.
+const ICON_PATHS = {
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  puzzle: '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+};
+
+const icon = (name, size, color) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex-shrink: 0;">${ICON_PATHS[name]}</svg>`;
+
 export const generateProgressPdf = async ({
   user,
   stats = {},
@@ -33,12 +52,12 @@ export const generateProgressPdf = async ({
 
   // Rozetler listesi
   const badges = [
-    { id: 'first_step', icon: '🥇', name: isTr ? 'İlk Adım' : 'First Step', desc: isTr ? '1 terim öğrenildi' : '1 term learned', unlocked: learnedCount >= 1 },
-    { id: 'quick_start', icon: '🎯', name: isTr ? 'Hızlı Başlangıç' : 'Quick Start', desc: isTr ? '10 terim öğrenildi' : '10 terms learned', unlocked: learnedCount >= 10 },
-    { id: 'star_student', icon: '🌟', name: isTr ? 'Yıldız Öğrenci' : 'Star Student', desc: isTr ? '50 terim öğrenildi' : '50 terms learned', unlocked: learnedCount >= 50 },
-    { id: 'quiz_master', icon: '🏆', name: isTr ? 'Quiz Üstadı' : 'Quiz Master', desc: isTr ? '5 quiz tamamlandı' : '5 quizzes completed', unlocked: (stats.quizzesTaken || quizScores.length) >= 5 },
-    { id: 'on_fire', icon: '🔥', name: isTr ? 'Ateşli Seri' : 'On Fire', desc: isTr ? '7 gün kesintisiz çalışma' : '7-day study streak', unlocked: (streak.currentStreak || 0) >= 7 || (streak.longestStreak || 0) >= 7 },
-    { id: 'perfect_score', icon: '💯', name: isTr ? 'Kusursuz Skor' : 'Perfect Score', desc: isTr ? '%100 quiz başarısı' : '100% quiz accuracy', unlocked: quizScores.some(s => s.percentage === 100) }
+    { id: 'first_step', icon: 'flag', name: isTr ? 'İlk Adım' : 'First Step', desc: isTr ? '1 terim öğrenildi' : '1 term learned', unlocked: learnedCount >= 1 },
+    { id: 'quick_start', icon: 'target', name: isTr ? 'Hızlı Başlangıç' : 'Quick Start', desc: isTr ? '10 terim öğrenildi' : '10 terms learned', unlocked: learnedCount >= 10 },
+    { id: 'star_student', icon: 'star', name: isTr ? 'Yıldız Öğrenci' : 'Star Student', desc: isTr ? '50 terim öğrenildi' : '50 terms learned', unlocked: learnedCount >= 50 },
+    { id: 'quiz_master', icon: 'trophy', name: isTr ? 'Quiz Üstadı' : 'Quiz Master', desc: isTr ? '5 quiz tamamlandı' : '5 quizzes completed', unlocked: (stats.quizzesTaken || quizScores.length) >= 5 },
+    { id: 'on_fire', icon: 'flame', name: isTr ? 'Ateşli Seri' : 'On Fire', desc: isTr ? '7 gün kesintisiz çalışma' : '7-day study streak', unlocked: (streak.currentStreak || 0) >= 7 || (streak.longestStreak || 0) >= 7 },
+    { id: 'perfect_score', icon: 'circleCheck', name: isTr ? 'Kusursuz Skor' : 'Perfect Score', desc: isTr ? '%100 quiz başarısı' : '100% quiz accuracy', unlocked: quizScores.some(s => s.percentage === 100) }
   ];
 
   const now = new Date();
@@ -60,7 +79,7 @@ export const generateProgressPdf = async ({
   container.style.width = '800px';
   container.style.backgroundColor = '#ffffff';
   container.style.color = '#0f172a';
-  container.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  container.style.fontFamily = 'Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   container.style.boxSizing = 'border-box';
   container.style.padding = '36px 40px';
 
@@ -71,17 +90,14 @@ export const generateProgressPdf = async ({
       <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f766e; padding-bottom: 16px; margin-bottom: 24px;">
         <div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #0f766e, #0d9488); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
-              +
-            </div>
-            <span style="font-size: 22px; font-weight: 800; color: #0f766e; letter-spacing: -0.5px;">Health<span style="color: #d97706;">Lex</span>Med</span>
+            <img src="/logo-mark.png" alt="" width="32" height="32" style="width: 32px; height: 32px; display: block;" />
+            <span style="font-size: 22px; font-weight: 800; color: #0f1b33; letter-spacing: -0.5px;">Health<span style="color: #0f766e;">Lex</span>Med</span>
           </div>
           <h1 style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 8px 0 2px 0;">${isTr ? 'Kullanıcı İlerleme ve Başarı Raporu' : 'User Progress & Achievement Report'}</h1>
-          <p style="font-size: 12px; color: #64748b; margin: 0;">${isTr ? 'Medikal Terminoloji Öğrenme İstatistikleri ve Sertifikasyon Verisi' : 'Medical Terminology Learning Statistics & Certification Data'}</p>
+          <p style="font-size: 12px; color: #64748b; margin: 0;">${isTr ? 'Tıbbi terminoloji öğrenme istatistikleri' : 'Medical terminology learning statistics'}</p>
         </div>
         <div style="text-align: right; font-size: 11px; color: #64748b;">
-          <div style="font-weight: 600; color: #0f766e; font-size: 12px;">RESMİ RAPOR</div>
-          <div style="margin-top: 4px;"><strong>${isTr ? 'Tarih:' : 'Date:'}</strong> ${dateFormatted}</div>
+          <div><strong>${isTr ? 'Tarih:' : 'Date:'}</strong> ${dateFormatted}</div>
           <div><strong>${isTr ? 'Saat:' : 'Time:'}</strong> ${timeFormatted}</div>
           <div style="margin-top: 4px; display: inline-block; padding: 2px 8px; background: #f1f5f9; border-radius: 4px; font-weight: 600; color: #334155;">ID: ${user?.uid ? user.uid.slice(0, 12) : 'USER-GUEST'}</div>
         </div>
@@ -138,7 +154,7 @@ export const generateProgressPdf = async ({
       <div style="margin-bottom: 22px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
           <h2 style="font-size: 13px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
-            ${isTr ? '16 Anatomik Kategoride İlerleme Dağılımı' : 'Progress Across 16 Anatomical Categories'}
+            ${isTr ? `${categoryStats.length} Anatomik Kategoride İlerleme Dağılımı` : `Progress Across ${categoryStats.length} Anatomical Categories`}
           </h2>
           <span style="font-size: 11px; color: #64748b;">${totalTermsCount} ${isTr ? 'toplam medikal terim' : 'total terms'}</span>
         </div>
@@ -181,19 +197,19 @@ export const generateProgressPdf = async ({
           </h3>
           <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span>🗂️ <strong>${isTr ? 'Flashcard Kartları' : 'Flashcards'}:</strong></span>
+              <span style="display: flex; align-items: center; gap: 6px;">${icon('layers', 13, '#0f766e')}<strong>${isTr ? 'Flashcard Kartları' : 'Flashcards'}:</strong></span>
               <span style="font-weight: 600; color: #0f766e;">${stats.totalReviews || 0} ${isTr ? 'kart çalışıldı' : 'reviews'}</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span>🎯 <strong>${isTr ? 'Kelime Eşleştirme' : 'Matching Game'}:</strong></span>
+              <span style="display: flex; align-items: center; gap: 6px;">${icon('link', 13, '#0f766e')}<strong>${isTr ? 'Kelime Eşleştirme' : 'Matching Game'}:</strong></span>
               <span style="font-weight: 600; color: #0f766e;">${stats.matchGamesPlayed || matchScores.length || 0} ${isTr ? 'oyun tamamlandı' : 'played'}</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span>🏆 <strong>${isTr ? 'Anatomi Quiz' : 'Anatomy Quiz'}:</strong></span>
+              <span style="display: flex; align-items: center; gap: 6px;">${icon('help', 13, '#0f766e')}<strong>${isTr ? 'Anatomi Quiz' : 'Anatomy Quiz'}:</strong></span>
               <span style="font-weight: 600; color: #0f766e;">${stats.quizzesTaken || quizScores.length || 0} ${isTr ? 'test çözüldü' : 'taken'}</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0;">
-              <span>🧩 <strong>${isTr ? 'Morfem Yapıcı' : 'Morpheme Builder'}:</strong></span>
+              <span style="display: flex; align-items: center; gap: 6px;">${icon('puzzle', 13, '#0f766e')}<strong>${isTr ? 'Morfem Yapıcı' : 'Morpheme Builder'}:</strong></span>
               <span style="font-weight: 600; color: #0f766e;">${morphemeScores.length || 0} ${isTr ? 'oturum' : 'sessions'}</span>
             </div>
           </div>
@@ -206,11 +222,11 @@ export const generateProgressPdf = async ({
           </h3>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             ${badges.map(b => `
-              <div style="background: #ffffff; border: 1px solid ${b.unlocked ? '#fcd34d' : '#e2e8f0'}; border-radius: 6px; padding: 6px 8px; display: flex; align-items: center; gap: 8px; opacity: ${b.unlocked ? '1' : '0.55'};">
-                <span style="font-size: 16px;">${b.icon}</span>
-                <div style="overflow: hidden;">
-                  <div style="font-size: 10px; font-weight: 700; color: #1e293b; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">${b.name}</div>
-                  <div style="font-size: 9px; color: ${b.unlocked ? '#d97706' : '#94a3b8'}; font-weight: 600;">${b.unlocked ? (isTr ? '✓ Kazanıldı' : '✓ Unlocked') : (isTr ? '🔒 Kilitli' : '🔒 Locked')}</div>
+              <div style="background: #ffffff; border: 1px solid ${b.unlocked ? '#5eead4' : '#e2e8f0'}; border-radius: 6px; padding: 7px 8px; display: flex; align-items: center; gap: 8px; opacity: ${b.unlocked ? '1' : '0.6'};">
+                ${icon(b.icon, 16, b.unlocked ? '#0f766e' : '#94a3b8')}
+                <div style="min-width: 0;">
+                  <div style="font-size: 10px; line-height: 14px; font-weight: 700; color: #1e293b;">${b.name}</div>
+                  <div style="font-size: 9px; line-height: 13px; color: ${b.unlocked ? '#0f766e' : '#94a3b8'}; font-weight: 600; display: flex; align-items: center; gap: 3px;">${icon(b.unlocked ? 'check' : 'lock', 9, b.unlocked ? '#0f766e' : '#94a3b8')}<span>${b.unlocked ? (isTr ? 'Kazanıldı' : 'Unlocked') : (isTr ? 'Kilitli' : 'Locked')}</span></div>
                 </div>
               </div>
             `).join('')}
@@ -220,9 +236,9 @@ export const generateProgressPdf = async ({
       </div>
 
       <!-- FOOTER & WATERMARK -->
-      <div style="border-top: 1px solid #cbd5e1; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #64748b;">
+      <div style="border-top: 1px solid #cbd5e1; padding-top: 10px; font-size: 10px; line-height: 1.5; color: #64748b;">
         <div>
-          <strong>HealthLex Medical Terminology System</strong> · <a href="https://www.healthlexmed.com" style="color: #0f766e; text-decoration: none;">www.healthlexmed.com</a>
+          <strong style="color: #0f1b33;">HealthLexMed</strong> · <span style="color: #0f766e;">www.healthlexmed.com</span>
         </div>
         <div>
           ${isTr ? 'Bu belge dijital olarak oluşturulmuştur ve kullanıcının anlık platform verilerini yansıtır.' : 'This document is digitally generated from live platform progress data.'}
@@ -235,6 +251,14 @@ export const generateProgressPdf = async ({
   document.body.appendChild(container);
 
   try {
+    // Logo ve yazı tipi yüklenmeden görüntü alınırsa boş kalır
+    await Promise.all([...container.querySelectorAll('img')].map(img =>
+      img.complete ? Promise.resolve() : new Promise(res => { img.onload = res; img.onerror = res; })
+    ));
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) { /* yazı tipi beklenemezse devam */ }
+    }
+
     const canvas = await html2canvas(container, {
       scale: 2,
       useCORS: true,
@@ -253,27 +277,22 @@ export const generateProgressPdf = async ({
     const pageHeight = 297;
     const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-    heightLeft -= pageHeight;
-
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
+    // Rapor tek sayfa: A4'ten uzunsa sayfaya sığacak kadar küçültülür (2. sayfaya taşma ve kesik altbilgi olmaz)
+    if (imgHeight <= pageHeight) {
+      pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+    } else {
+      const fitWidth = (imgWidth * pageHeight) / imgHeight;
+      pdf.addImage(imgData, 'JPEG', (imgWidth - fitWidth) / 2, 0, fitWidth, pageHeight);
     }
 
-    // Dosya adı: HealthLex-Ilerleme-Raporu-[KULLANICI_ADI]-[TARIH].pdf
+    // Dosya adı: HealthLexMed-Ilerleme-Raporu-[KULLANICI_ADI]-[TARIH].pdf
     const rawName = user?.name || user?.displayName || 'Kullanici';
     const sanitizedName = rawName
       .trim()
       .replace(/[\s\/\\]+/g, '_')
       .replace(/[^a-zA-Z0-9_\u00C0-\u017F-]/g, '');
     const dateStamp = now.toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
-    const fileName = `HealthLex-Ilerleme-Raporu-${sanitizedName}-${dateStamp}.pdf`;
+    const fileName = `HealthLexMed-Ilerleme-Raporu-${sanitizedName}-${dateStamp}.pdf`;
 
     pdf.save(fileName);
     return true;
