@@ -145,29 +145,93 @@ export function findMorphemeBySlug(slug) {
   return found || null;
 }
 
+/*
+ * Ortak roots parçası → morfem eşleştirme çekirdeği.
+ * termHelper.parseRootsToMorphemes ve findRelatedTermsForMorpheme aynı kuralı kullanır,
+ * böylece terim sayfasındaki morfem rozetleri ile morfem sayfasındaki terim listesi hep aynıdır.
+ * Kural (değişmedi): parçanın sonunda tire → yalnız ön ekler, başında tire → yalnız son ekler,
+ * tiresiz → tüm morfemler; slug eşitliği ya da 2+ harfli temizlenmiş varyant eşitliği;
+ * birden çok aday varsa getAllMorphemes() sırasındaki ilk morfem.
+ * Önbellek yalnız bu dosyanın içinde kullanılır, dışarıya verilmez.
+ */
+let _matchLookup = null;
+
+function getMatchLookup() {
+  if (_matchLookup) return _matchLookup;
+  const all = getAllMorphemes();
+  const pools = { all: new Map(), prefix: new Map(), suffix: new Map() };
+  const addKey = (map, key, m) => {
+    if (key && !map.has(key)) map.set(key, m);
+  };
+  all.forEach(m => {
+    const keys = [m.slug];
+    (m.variants || []).forEach(v => {
+      const cv = v.replace(/[-_/;]/g, '').trim().toLowerCase();
+      if (cv.length > 1) keys.push(cv);
+    });
+    keys.forEach(k => {
+      addKey(pools.all, k, m);
+      if (m.type === 'prefix') addKey(pools.prefix, k, m);
+      if (m.type === 'suffix') addKey(pools.suffix, k, m);
+    });
+  });
+  _matchLookup = pools;
+  return pools;
+}
+
 /**
- * Finds all medical terms that contain this morpheme.
+ * Tek bir roots parçasını ("-io (eylem, işlem)") ayrıştırır ve eşleşen morfemi bulur.
+ */
+export function matchRootPartToMorpheme(part) {
+  const match = part.match(/^([^(]+)(?:\(([^)]+)\))?/);
+  const rootRaw = match ? match[1].trim() : part;
+  const meaning = match && match[2] ? match[2].trim() : '';
+  const cleanRoot = rootRaw.replace(/[-_/;]/g, '').trim().toLowerCase();
+
+  const pools = getMatchLookup();
+  let pool = pools.all;
+  if (rootRaw.endsWith('-') && !rootRaw.startsWith('-')) {
+    pool = pools.prefix;
+  } else if (rootRaw.startsWith('-') && !rootRaw.endsWith('-')) {
+    pool = pools.suffix;
+  }
+
+  return { rootRaw, meaning, matchedMorpheme: pool.get(cleanRoot) || null };
+}
+
+/* Morfem slug'ı → o morfemi roots alanında taşıyan terimler (ilk çağrıda kurulur). */
+let _termIndex = null;
+let _termIndexSize = -1;
+
+function getTermIndex() {
+  const allTerms = getAllTerms();
+  if (_termIndex && _termIndexSize === allTerms.length) return _termIndex;
+  const index = new Map();
+  allTerms.forEach(t => {
+    if (!t.roots || typeof t.roots !== 'string') return;
+    const seen = new Set();
+    t.roots.split('+').map(p => p.trim()).filter(Boolean).forEach(part => {
+      const { matchedMorpheme } = matchRootPartToMorpheme(part);
+      if (!matchedMorpheme || seen.has(matchedMorpheme.slug)) return;
+      seen.add(matchedMorpheme.slug);
+      if (!index.has(matchedMorpheme.slug)) index.set(matchedMorpheme.slug, []);
+      index.get(matchedMorpheme.slug).push(t);
+    });
+  });
+  index.forEach(list => list.sort((a, b) => (a.term || '').localeCompare(b.term || '', 'tr-TR')));
+  _termIndex = index;
+  _termIndexSize = allTerms.length;
+  return index;
+}
+
+/**
+ * Bu morfemi roots analizinde taşıyan tüm terimler (alfabetik).
+ * Tanım ve ad alanlarında metin araması yapılmaz.
  */
 export function findRelatedTermsForMorpheme(morpheme) {
-  if (!morpheme) return [];
-  const allTerms = getAllTerms();
-  const variants = (morpheme.variants || [morpheme.slug]).map(v =>
-    v.replace(/[-_]/g, '').trim().toLowerCase()
-  ).filter(v => v.length >= 3); // Avoid 1-2 char false matches
-
-  if (variants.length === 0) return [];
-
-  return allTerms.filter(t => {
-    const termLower = (t.term || '').toLowerCase();
-    const rootsLower = (t.roots || '').toLowerCase();
-    const defLower = (t.turkishDefinition || t.definition || '').toLowerCase();
-    const engDefLower = (t.englishDefinition || '').toLowerCase();
-    const engLower = (t.english || '').toLowerCase();
-
-    return variants.some(v =>
-      termLower.includes(v) || rootsLower.includes(v) || defLower.includes(v) || engDefLower.includes(v) || engLower.includes(v)
-    );
-  }).slice(0, 10);
+  if (!morpheme || !morpheme.slug) return [];
+  const list = getTermIndex().get(morpheme.slug);
+  return list ? [...list] : [];
 }
 
 /**

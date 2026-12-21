@@ -52,6 +52,12 @@ export const MorphemeDetail = () => {
     }
   }, [morpheme, slug, navigate]);
   const relatedTerms = useMemo(() => findRelatedTermsForMorpheme(morpheme), [morpheme]);
+  // İlk 12 terim gösterilir; fazlası "Tümünü göster" ile açılır
+  const RELATED_TERMS_LIMIT = 12;
+  const [showAllTerms, setShowAllTerms] = useState(false);
+  useEffect(() => { setShowAllTerms(false); }, [morpheme]);
+  const visibleTerms = showAllTerms ? relatedTerms : relatedTerms.slice(0, RELATED_TERMS_LIMIT);
+  const hiddenTermCount = relatedTerms.length - visibleTerms.length;
   const relatedMorphemes = useMemo(() => getRelatedMorphemes(morpheme, 6), [morpheme]);
 
   const categoryName = morpheme?.category
@@ -340,7 +346,7 @@ export const MorphemeDetail = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {relatedTerms.map((term, idx) => (
+              {visibleTerms.map((term, idx) => (
                 <Link
                   key={idx}
                   to={`/study/${getTermSlug(term.term)}`}
@@ -376,6 +382,18 @@ export const MorphemeDetail = () => {
                 </Link>
               ))}
             </div>
+            {hiddenTermCount > 0 && (
+              <div className="flex justify-center">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAllTerms(true)}
+                  className="text-xs"
+                >
+                  {isTr ? `Tümünü göster (+${hiddenTermCount})` : `Show all (+${hiddenTermCount})`}
+                </Button>
+              </div>
+            )}
           </div>
         )}
 

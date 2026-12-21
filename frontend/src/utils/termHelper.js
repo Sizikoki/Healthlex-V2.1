@@ -1,5 +1,5 @@
 import { getAllTerms, categories, bodySystems, subcategoriesBySystem } from '@/data/medicalTerms';
-import { findMorphemeBySlug, getAllMorphemes } from '@/utils/morphemeHelper';
+import { findMorphemeBySlug, matchRootPartToMorpheme } from '@/utils/morphemeHelper';
 
 /**
  * Converts a medical term string (e.g. "Os Frontale") into an SEO-friendly URL slug (e.g. "os-frontale").
@@ -50,36 +50,10 @@ export function parseRootsToMorphemes(rootsString) {
   if (!rootsString || typeof rootsString !== 'string') return [];
 
   const parts = rootsString.split('+').map(p => p.trim()).filter(Boolean);
-  const allMorphemes = getAllMorphemes();
 
+  // Eşleştirme kuralı morphemeHelper.matchRootPartToMorpheme içinde (morfem sayfasıyla ortak)
   return parts.map(part => {
-    // Extract root and meaning: "os (kemik)" or "tempor- (şakak)"
-    const match = part.match(/^([^(]+)(?:\(([^)]+)\))?/);
-    const rootRaw = match ? match[1].trim() : part;
-    const meaning = match && match[2] ? match[2].trim() : '';
-
-    const cleanRoot = rootRaw.replace(/[-_/;]/g, '').trim().toLowerCase();
-
-    // Determine target morpheme pool by hyphen position:
-    // - trailing hyphen ("re-", "bi-") -> only prefixes
-    // - leading hyphen ("-alis", "-or") -> only suffixes
-    // - unhyphenated ("radius", "inter") -> all morphemes (roots, prefixes, suffixes)
-    let candidateMorphemes = allMorphemes;
-    if (rootRaw.endsWith('-') && !rootRaw.startsWith('-')) {
-      candidateMorphemes = allMorphemes.filter(m => m.type === 'prefix');
-    } else if (rootRaw.startsWith('-') && !rootRaw.endsWith('-')) {
-      candidateMorphemes = allMorphemes.filter(m => m.type === 'suffix');
-    }
-
-    // Check if this root exists in candidateMorphemes
-    const matchedMorpheme = candidateMorphemes.find(m => {
-      if (m.slug === cleanRoot) return true;
-      const variants = (m.variants || [])
-        .map(v => v.replace(/[-_/;]/g, '').trim().toLowerCase())
-        .filter(v => v.length > 1);
-      return variants.includes(cleanRoot);
-    });
-
+    const { rootRaw, meaning, matchedMorpheme } = matchRootPartToMorpheme(part);
     return {
       raw: part,
       root: rootRaw,
