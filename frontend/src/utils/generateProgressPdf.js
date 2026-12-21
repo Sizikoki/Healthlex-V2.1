@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { getInitialTermCount } from '@/services/termCountService';
+import { REAL_CATEGORIES, getCategoryLabel } from '@/data/categories';
 
 export const generateProgressPdf = async ({
   user,
@@ -15,37 +16,19 @@ export const generateProgressPdf = async ({
   isTr = true
 }) => {
   const displayPlanName = planName && String(planName).trim() ? String(planName).trim() : '-';
-  // 16 Kategori Listesi
-  const catList = [
-    { id: 'skull_bones', name: isTr ? 'Kafatası Kemikleri' : 'Skull Bones' },
-    { id: 'trunk_bones', name: isTr ? 'Gövde Kemikleri' : 'Trunk Bones' },
-    { id: 'face_bones', name: isTr ? 'Yüz Kemikleri' : 'Facial Bones' },
-    { id: 'upper_extremity_bones', name: isTr ? 'Üst Ekstremite Kemikleri' : 'Upper Extremity Bones' },
-    { id: 'upper_extremity_joints', name: isTr ? 'Üst Ekstremite Eklemleri' : 'Upper Extremity Joints' },
-    { id: 'lower_extremity_bones', name: isTr ? 'Alt Ekstremite Kemikleri' : 'Lower Extremity Bones' },
-    { id: 'lower_extremity_joints', name: isTr ? 'Alt Ekstremite Eklemleri' : 'Lower Extremity Joints' },
-    { id: 'spine_joints', name: isTr ? 'Omurga Eklemleri' : 'Spine Joints' },
-    { id: 'head_and_neck_joints', name: isTr ? 'Kafa ve Boyun Eklemleri' : 'Head & Neck Joints' },
-    { id: 'head_and_neck_muscles', name: isTr ? 'Baş ve Boyun Kasları' : 'Head & Neck Muscles' },
-    { id: 'trunk_muscles', name: isTr ? 'Gövde Kasları' : 'Trunk Muscles' },
-    { id: 'upper_extremity_muscles', name: isTr ? 'Üst Ekstremite Kasları' : 'Upper Extremity Muscles' },
-    { id: 'muscle_structures', name: isTr ? 'Kas ve Kasla İlişkili Yapılar' : 'Muscle Structures' },
-    { id: 'bone_structures', name: isTr ? 'Kemik / İskelet Yapıları' : 'Bone Structures' },
-    { id: 'movement_terms', name: isTr ? 'Hareket Terimleri' : 'Movement Terms' },
-    { id: 'anatomic_direction', name: isTr ? 'Anatomik Yön Terimleri' : 'Anatomical Directions' }
-  ];
+  const lang = isTr ? 'tr' : 'en';
 
   const totalTermsCount = terms.length || getInitialTermCount();
   const learnedCount = Object.values(progress).filter(p => p?.learned).length || stats.learnedTerms || 0;
   const generalPct = totalTermsCount > 0 ? Math.round((learnedCount / totalTermsCount) * 100) : 0;
 
   // Kategori hesaplamaları
-  const categoryStats = catList.map(cat => {
+  const categoryStats = REAL_CATEGORIES.map(cat => {
     const catTerms = terms.filter(t => t.category === cat.id || t.subcategory === cat.id);
     const catLearned = catTerms.filter(t => progress[t.id]?.learned).length;
     const catTotal = catTerms.length;
     const pct = catTotal > 0 ? Math.round((catLearned / catTotal) * 100) : 0;
-    return { ...cat, learned: catLearned, total: catTotal, pct };
+    return { id: cat.id, name: getCategoryLabel(cat, lang), learned: catLearned, total: catTotal, pct };
   });
 
   // Rozetler listesi

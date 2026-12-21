@@ -25,27 +25,9 @@ import { MORPHEME_DECKS, getMorphemeDeck } from '@/pages/MorphemeFlashcards';
 import { getGameTrialState, consumeGameTrial, getTrialRemainingText } from '@/utils/gameTrials';
 import { updateCanonicalUrl } from '@/utils/seo';
 import { getVisibleVizeQuizzes } from '@/utils/vizeAccess';
+import { REAL_CATEGORIES } from '@/data/categories';
 
 const GAMES_CATEGORY_KEY = 'healthlex_selected_game_category';
-
-const GAME_CATEGORIES = [
-  { id: 'skull_bones', key: 'skullBones', name: 'Kafatası Kemikleri' },
-  { id: 'face_bones', key: 'faceBones', name: 'Yüz Kemikleri' },
-  { id: 'trunk_bones', key: 'trunkBones', name: 'Gövde Kemikleri' },
-  { id: 'upper_extremity_bones', key: 'upperExtremityBones', name: 'Üst Ekstremite Kemikleri' },
-  { id: 'upper_extremity_joints', key: 'upperExtremityJoints', name: 'Üst Ekstremite Eklemleri' },
-  { id: 'lower_extremity_bones', key: 'lowerExtremityBones', name: 'Alt Ekstremite Kemikleri' },
-  { id: 'lower_extremity_joints', key: 'lowerExtremityJoints', name: 'Alt Ekstremite Eklemleri' },
-  { id: 'spine_joints', key: 'spineJoints', name: 'Omurga Eklemleri' },
-  { id: 'head_and_neck_joints', key: 'headAndNeckJoints', name: 'Kafa ve Boyun Eklemleri' },
-  { id: 'head_and_neck_muscles', key: 'headAndNeckMuscles', name: 'Baş ve Boyun Kasları' },
-  { id: 'trunk_muscles', key: 'trunkMuscles', name: 'Gövde Kasları' },
-  { id: 'upper_extremity_muscles', key: 'upperExtremityMuscles', name: 'Üst Ekstremite Kasları' },
-  { id: 'muscle_structures', key: 'muscleStructures', name: 'Kas ve Kasla İlişkili Yapılar' },
-  { id: 'bone_structures', key: 'boneStructures', name: 'Kemik / İskelet Yapıları' },
-  { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri' },
-  { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri' },
-];
 
 // Sayfa içinde (route değişmeden) render edilen Fable/Elmish oyunları
 const INLINE_GAMES = ['morpheme', 'quiz'];
@@ -280,7 +262,7 @@ export const Games = () => {
   }, [liveTerms]);
 
   const morphemeCategories = useMemo(() => {
-    return getEligibleMorphemeCategories(eligibleMorphemeTerms, GAME_CATEGORIES);
+    return getEligibleMorphemeCategories(eligibleMorphemeTerms, REAL_CATEGORIES);
   }, [eligibleMorphemeTerms]);
 
   const [morphemeCategory, setMorphemeCategory] = useState('all');
@@ -529,7 +511,7 @@ export const Games = () => {
                   <SelectContent>
                     <SelectItem value="all">{t('allCategories')}</SelectItem>
 
-                    {GAME_CATEGORIES.map((cat) => {
+                    {REAL_CATEGORIES.map((cat) => {
                       return (
                         <SelectItem key={cat.id} value={cat.id}>
                           {t(cat.key, cat.name)}

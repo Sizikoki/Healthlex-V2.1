@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getStats, getQuizScores, getMatchScores, getMorphemeScores, getFlashcardSessions, getUser, getStreak, getProgress, isLoggedIn, getUserTrialState } from '@/utils/storage';
 import { getAllTerms } from '@/data/medicalTerms';
+import { REAL_CATEGORIES } from '@/data/categories';
 import { useLanguage } from '@/context/LanguageContext';
 import { TrialDashboardView } from '@/components/TrialDashboardView';
 import { auth, db } from '@/firebase/config';
@@ -160,26 +161,7 @@ export const ProgressPage = () => {
     return { isToday, isActive };
   });
 
-  const catList = [
-    { id: 'skull_bones', key: 'skullBones', name: 'Kafatası Kemikleri' },
-    { id: 'trunk_bones', key: 'trunkBones', name: 'Gövde Kemikleri' },
-    { id: 'face_bones', key: 'faceBones', name: 'Yüz Kemikleri' },
-    { id: 'upper_extremity_bones', key: 'upperExtremityBones', name: 'Üst Ekstremite' },
-    { id: 'upper_extremity_joints', key: 'upperExtremityJoints', name: 'Üst Ekstremite Eklemleri' },
-    { id: 'lower_extremity_bones', key: 'lowerExtremityBones', name: 'Alt Ekstremite' },
-    { id: 'lower_extremity_joints', key: 'lowerExtremityJoints', name: 'Alt Ekstremite Eklemleri' },
-    { id: 'spine_joints', key: 'spineJoints', name: 'Omurga Eklemleri' },
-    { id: 'head_and_neck_joints', key: 'headAndNeckJoints', name: 'Kafa ve Boyun Eklemleri' },
-    { id: 'head_and_neck_muscles', key: 'headAndNeckMuscles', name: 'Baş ve Boyun Kasları' },
-    { id: 'trunk_muscles', key: 'trunkMuscles', name: 'Gövde Kasları' },
-    { id: 'upper_extremity_muscles', key: 'upperExtremityMuscles', name: 'Üst Ekstremite Kasları' },
-    { id: 'muscle_structures', key: 'muscleStructures', name: 'Kas ve Kasla İlişkili Yapılar' },
-    { id: 'bone_structures', key: 'boneStructures', name: 'Kemik / İskelet Yapıları' },
-    { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri' },
-    { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri' },
-  ];
-
-  const categoriesWithProgress = catList.map(cat => {
+  const categoriesWithProgress = REAL_CATEGORIES.map(cat => {
     const catTerms = terms.filter(t => t.category === cat.id || t.subcategory === cat.id);
     const learnedCatTerms = catTerms.filter(t => progress[t.id]?.learned);
     const learnedCount = learnedCatTerms.length;
@@ -667,7 +649,7 @@ export const ProgressPage = () => {
                 {flashcardSessions.length > 0 ? (
                   flashcardSessions.map((session, idx) => {
                     const pct = session.totalCount > 0 ? Math.round((session.completedCount / session.totalCount) * 100) : 0;
-                    const catObj = catList.find(c => c.id === session.categoryId);
+                    const catObj = REAL_CATEGORIES.find(c => c.id === session.categoryId);
                     const catName = catObj ? t(catObj.key, catObj.name) : (session.categoryId === 'all' ? t('allCategories', 'Tüm Kategoriler') : (session.categoryId || t('allCategories', 'Tüm Kategoriler')));
 
                     return (

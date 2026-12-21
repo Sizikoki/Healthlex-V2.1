@@ -27,6 +27,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { useLanguage } from '@/context/LanguageContext';
 import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/termCountService';
 import { getTermsByCategory } from '@/data/medicalTerms';
+import { REAL_CATEGORIES, getCategoryLabel } from '@/data/categories';
 import { TOTAL_MORPHEMES, PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
 import { PanelAnaKart } from '@/components/PanelAnaKart';
 
@@ -78,25 +79,6 @@ const resolveUserPlan = (userData, trialState, previewRole) => {
 
   return 'expired';
 };
-
-const FREE_DASHBOARD_CATEGORIES = [
-  { id: 'skull_bones', key: 'skullBones', name: 'Kafatası Kemikleri', enName: 'Skull Bones', defaultCount: 42 },
-  { id: 'face_bones', key: 'faceBones', name: 'Yüz Kemikleri', enName: 'Face Bones', defaultCount: 31 },
-  { id: 'trunk_bones', key: 'trunkBones', name: 'Gövde Kemikleri', enName: 'Trunk Bones', defaultCount: 38 },
-  { id: 'upper_extremity_bones', key: 'upperExtremityBones', name: 'Üst Ekstremite Kemikleri', enName: 'Upper Extremity Bones', defaultCount: 46 },
-  { id: 'upper_extremity_joints', key: 'upperExtremityJoints', name: 'Üst Ekstremite Eklemleri', enName: 'Upper Extremity Joints', defaultCount: 27 },
-  { id: 'lower_extremity_bones', key: 'lowerExtremityBones', name: 'Alt Ekstremite Kemikleri', enName: 'Lower Extremity Bones', defaultCount: 44 },
-  { id: 'lower_extremity_joints', key: 'lowerExtremityJoints', name: 'Alt Ekstremite Eklemleri', enName: 'Lower Extremity Joints', defaultCount: 29 },
-  { id: 'spine_joints', key: 'spineJoints', name: 'Omurga Eklemleri', enName: 'Spine Joints', defaultCount: 22 },
-  { id: 'head_and_neck_joints', key: 'headAndNeckJoints', name: 'Kafa ve Boyun Eklemleri', enName: 'Head and Neck Joints', defaultCount: 18 },
-  { id: 'head_and_neck_muscles', key: 'headAndNeckMuscles', name: 'Baş ve Boyun Kasları', enName: 'Head and Neck Muscles', defaultCount: 77 },
-  { id: 'trunk_muscles', key: 'trunkMuscles', name: 'Gövde Kasları', enName: 'Trunk Muscles', defaultCount: 64 },
-  { id: 'upper_extremity_muscles', key: 'upperExtremityMuscles', name: 'Üst Ekstremite Kasları', enName: 'Upper Extremity Muscles', defaultCount: 19 },
-  { id: 'muscle_structures', key: 'muscleStructures', name: 'Kas ve Kasla İlişkili Yapılar', enName: 'Muscles & Related Structures', defaultCount: 50 },
-  { id: 'bone_structures', key: 'boneStructures', name: 'Kemik / İskelet Yapıları', enName: 'Bone & Skeletal Structures', defaultCount: 35 },
-  { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri', enName: 'Movement Terms', defaultCount: 26 },
-  { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri', enName: 'Anatomical Direction', defaultCount: 24 }
-];
 
 const FREE_DASHBOARD_MORPHEMES = [
   // Ücretsiz hesapta açık olanlardan 5 örnek (planAccess.js > FREE_MORPHEME_ORDER)
@@ -175,12 +157,11 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
   // Dinamik Kategori Terim Sayıları
   const catCounts = useMemo(() => {
     const counts = {};
-    FREE_DASHBOARD_CATEGORIES.forEach((cat) => {
+    REAL_CATEGORIES.forEach((cat) => {
       try {
-        const terms = getTermsByCategory(cat.id);
-        counts[cat.id] = terms && terms.length > 0 ? terms.length : cat.defaultCount;
+        counts[cat.id] = getTermsByCategory(cat.id)?.length || 0;
       } catch (e) {
-        counts[cat.id] = cat.defaultCount;
+        counts[cat.id] = 0;
       }
     });
     return counts;
@@ -223,7 +204,7 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
     },
     {
       label: isTr ? 'KATEGORİ' : 'CATEGORIES',
-      v: `${FREE_DASHBOARD_CATEGORIES.length}`,
+      v: `${REAL_CATEGORIES.length}`,
       unit: isTr ? 'açık' : 'open',
       note: isTr ? 'Sınırsız gezinme, kilit yok' : 'Unlimited browsing, zero locks',
       borderClass: 'sm:border-l sm:border-[#eef1f6] dark:sm:border-border/60 sm:pl-6'
@@ -309,7 +290,7 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
           <div className="flex flex-col gap-3.5 text-left">
             <div className="flex justify-between items-baseline">
               <span className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-                {isTr ? `KATEGORİLER · ${FREE_DASHBOARD_CATEGORIES.length}` : `CATEGORIES · ${FREE_DASHBOARD_CATEGORIES.length}`}
+                {isTr ? `KATEGORİLER · ${REAL_CATEGORIES.length}` : `CATEGORIES · ${REAL_CATEGORIES.length}`}
               </span>
               <Link to="/study" className="font-bold text-[13px] text-[#2563eb] hover:underline">
                 {isTr ? 'Tümünü gör →' : 'View all →'}
@@ -317,9 +298,9 @@ const FreeUserDashboard = ({ userName, streak, termCount, isTr, todayFormatted }
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {FREE_DASHBOARD_CATEGORIES.map((cat) => {
-                const count = catCounts[cat.id] || cat.defaultCount;
-                const displayName = isTr ? cat.name : cat.enName;
+              {REAL_CATEGORIES.map((cat) => {
+                const count = catCounts[cat.id] ?? 0;
+                const displayName = getCategoryLabel(cat, isTr ? 'tr' : 'en');
                 return (
                   <Link
                     key={cat.id}
@@ -651,12 +632,11 @@ const ProUserDashboard = ({
   // Dinamik Kategori Terim Sayıları
   const catCounts = useMemo(() => {
     const counts = {};
-    FREE_DASHBOARD_CATEGORIES.forEach((cat) => {
+    REAL_CATEGORIES.forEach((cat) => {
       try {
-        const terms = getTermsByCategory(cat.id);
-        counts[cat.id] = terms && terms.length > 0 ? terms.length : cat.defaultCount;
+        counts[cat.id] = getTermsByCategory(cat.id)?.length || 0;
       } catch (e) {
-        counts[cat.id] = cat.defaultCount;
+        counts[cat.id] = 0;
       }
     });
     return counts;
@@ -1082,7 +1062,7 @@ const ProUserDashboard = ({
         <div className="flex flex-col gap-3.5 text-left">
           <div className="flex justify-between items-baseline">
             <span className="font-extrabold text-[11px] leading-none tracking-[0.14em] text-[#6b7a90] dark:text-muted-foreground uppercase">
-              {isTr ? `KATEGORİLER KÜTÜPHANESİ · ${FREE_DASHBOARD_CATEGORIES.length} AÇIK` : `CATEGORY LIBRARY · ${FREE_DASHBOARD_CATEGORIES.length} UNLOCKED`}
+              {isTr ? `KATEGORİLER KÜTÜPHANESİ · ${REAL_CATEGORIES.length} AÇIK` : `CATEGORY LIBRARY · ${REAL_CATEGORIES.length} UNLOCKED`}
             </span>
             <Link to="/study" className="font-bold text-[12px] text-[#2563eb] hover:underline">
               {isTr ? 'Tüm Kütüphaneyi Gör →' : 'View Full Library →'}
@@ -1090,9 +1070,9 @@ const ProUserDashboard = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-            {FREE_DASHBOARD_CATEGORIES.map((cat) => {
-              const count = catCounts[cat.id] || cat.defaultCount;
-              const displayName = isTr ? cat.name : cat.enName;
+            {REAL_CATEGORIES.map((cat) => {
+              const count = catCounts[cat.id] ?? 0;
+              const displayName = getCategoryLabel(cat, isTr ? 'tr' : 'en');
               return (
                 <Link
                   key={cat.id}

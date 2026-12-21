@@ -25,7 +25,7 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 - [ ] **Bölüm 3 (Kategori Sayısı)** ve **Bölüm 7 (Kategori Erişim Vaatleri)** tablolarını açın.
 - [ ] `frontend/src/data/medicalTerms.js` dosyasında yeni alt kategori anahtarını (`medicalTermsData`), `subcategoriesBySystem` ve gerekirse `categories` haritasını güncelleyin.
 - [ ] Oyunlarda kategori kısıtı yoktur (12e); erişim yalnızca oyun seviyesinde kontrol edilir (`isGameUnlocked`).
-- [ ] `frontend/src/utils/generateProgressPdf.js` içindeki `catList` (kategori listesi) dizisine yeni kategoriyi ekleyin.
+- [ ] Kategori listesi tek kaynak: `frontend/src/data/categories.js` (`CATEGORIES`). Yeni kategori yalnız buraya + `translations.js`'e (TR/EN key) eklenir.
 - [ ] Sabit "16 kategori" metinlerini yeni kategori sayısına göre güncelleyin:
   - `frontend/public/index.html` (`meta description`)
   - `frontend/src/components/TopInfoBar.jsx` (`16 KATEGORİ`, `16 CATEGORIES`)

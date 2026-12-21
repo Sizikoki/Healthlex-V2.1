@@ -8,6 +8,7 @@
  * =====================================================================
  */
 import { getAllTerms } from '@/data/medicalTerms';
+import { REAL_CATEGORIES } from '@/data/categories';
 import { DEFAULT_QUESTIONS } from '@/components/games/MorphemeGameFable';
 import { parseRootsToMorphemes } from '@/utils/termHelper';
 import {
@@ -421,24 +422,7 @@ export function matchWordsWithEntry(subWords, entry) {
   return true;
 }
 
-export const MORPHEME_GAME_CATEGORIES = [
-  { id: 'skull_bones', key: 'skullBones', name: 'Kafatası Kemikleri' },
-  { id: 'face_bones', key: 'faceBones', name: 'Yüz Kemikleri' },
-  { id: 'trunk_bones', key: 'trunkBones', name: 'Gövde Kemikleri' },
-  { id: 'upper_extremity_bones', key: 'upperExtremityBones', name: 'Üst Ekstremite Kemikleri' },
-  { id: 'upper_extremity_joints', key: 'upperExtremityJoints', name: 'Üst Ekstremite Eklemleri' },
-  { id: 'lower_extremity_bones', key: 'lowerExtremityBones', name: 'Alt Ekstremite Kemikleri' },
-  { id: 'lower_extremity_joints', key: 'lowerExtremityJoints', name: 'Alt Ekstremite Eklemleri' },
-  { id: 'spine_joints', key: 'spineJoints', name: 'Omurga Eklemleri' },
-  { id: 'head_and_neck_joints', key: 'headAndNeckJoints', name: 'Kafa ve Boyun Eklemleri' },
-  { id: 'head_and_neck_muscles', key: 'headAndNeckMuscles', name: 'Baş ve Boyun Kasları' },
-  { id: 'trunk_muscles', key: 'trunkMuscles', name: 'Gövde Kasları' },
-  { id: 'upper_extremity_muscles', key: 'upperExtremityMuscles', name: 'Üst Ekstremite Kasları' },
-  { id: 'muscle_structures', key: 'muscleStructures', name: 'Kas ve Kasla İlişkili Yapılar' },
-  { id: 'bone_structures', key: 'boneStructures', name: 'Kemik / İskelet Yapıları' },
-  { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri' },
-  { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri' },
-];
+export const MORPHEME_GAME_CATEGORIES = REAL_CATEGORIES;
 
 export const MORPHEME_MIN_CATEGORY_TERMS = 4;
 

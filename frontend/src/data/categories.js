@@ -1,3 +1,5 @@
+import { translations } from '@/i18n/translations';
+
 // Sabit kategori listesi (Tüm Terimler en başta)
 export const CATEGORIES = [
   { id: 'all', key: 'allCategories', name: 'Tüm Terimler', nameEn: 'All Terms' },
@@ -18,3 +20,14 @@ export const CATEGORIES = [
   { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri', category: 'movement_terms' },
   { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri', system: 'movement', subcategory: 'anatomic_direction' },
 ];
+
+export const REAL_CATEGORIES = CATEGORIES.filter((c) => c.id !== 'all');
+
+export const getCategoryLabel = (catOrId, lang = 'tr') => {
+  if (!catOrId) return '';
+  const cat = typeof catOrId === 'string'
+    ? CATEGORIES.find((c) => c.id === catOrId)
+    : catOrId;
+  if (!cat) return typeof catOrId === 'string' ? catOrId : '';
+  return translations?.[lang]?.[cat.key] || (lang === 'en' && cat.nameEn ? cat.nameEn : cat.name) || '';
+};
