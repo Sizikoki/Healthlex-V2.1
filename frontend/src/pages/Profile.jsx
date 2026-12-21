@@ -543,7 +543,7 @@ export const Profile = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--line)]">
                 <div>
                   <div className="eyebrow text-[0.72rem] font-bold text-[var(--teal)] uppercase tracking-wider mb-1">
-                    {isTr ? 'Abonelik & Tarife' : 'Subscription & Plan'}
+                    {isTr ? 'ABONELİK & TARİFE' : 'Subscription & Plan'}
                   </div>
                   <h2 className="font-serif font-semibold text-[1.28rem] text-[var(--ink)] m-0">
                     {isTr ? 'Üyelik Durumun' : 'Your Membership Plan'}

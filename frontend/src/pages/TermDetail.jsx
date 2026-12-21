@@ -334,7 +334,7 @@ export const TermDetail = () => {
           {term.roots && (
             <div className="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/20">
               <div className="text-xs font-bold text-primary uppercase tracking-wider mb-2.5">
-                {isTr ? 'Morfem ve Köken Analizi' : <span lang="en">Morpheme & Etymological Breakdown</span>}
+                {isTr ? 'MORFEM VE KÖKEN ANALİZİ' : <span lang="en">Morpheme & Etymological Breakdown</span>}
               </div>
 
               {parsedRoots.length > 0 ? (
@@ -383,7 +383,7 @@ export const TermDetail = () => {
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                   <span>{isTr ? '🇹🇷' : '🇬🇧'}</span>
-                  <span>{isTr ? 'Anatomik Tanım & Fonksiyonel Açıklama' : <span lang="en">Anatomical Definition & Function</span>}</span>
+                  <span>{isTr ? 'ANATOMİK TANIM & FONKSİYONEL AÇIKLAMA' : <span lang="en">Anatomical Definition & Function</span>}</span>
                 </div>
                 <p className="text-sm sm:text-base text-foreground leading-relaxed font-sans">
                   {primaryDefinition}
@@ -396,7 +396,7 @@ export const TermDetail = () => {
                     <span>{isTr ? '🇬🇧' : '🇹🇷'}</span>
                     <span>
                       {isTr ? (
-                        <>İngilizce Tanım (<span lang="en">English Definition</span>)</>
+                        <>İNGİLİZCE TANIM (<span lang="en">English Definition</span>)</>
                       ) : (
                         <span lang="en">Turkish Definition & Context</span>
                       )}
@@ -480,7 +480,7 @@ export const TermDetail = () => {
         {/* Conversion & Call to Action (CTA) Banner */}
         <div data-nosnippet className="p-5 sm:p-8 rounded-2xl gradient-hero border border-primary/20 shadow-md text-center space-y-4">
           <Badge className="gradient-primary text-xs px-3 py-1 font-semibold uppercase tracking-wider">
-            {isTr ? '3 Günlük Ücretsiz Deneme' : <span lang="en">3-Day Free Access</span>}
+            {isTr ? '3 GÜNLÜK ÜCRETSİZ DENEME' : <span lang="en">3-Day Free Access</span>}
           </Badge>
           <h3 className="text-2xl font-bold text-foreground max-w-lg mx-auto">
             {isTr

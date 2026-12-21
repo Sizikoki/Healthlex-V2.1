@@ -21,7 +21,7 @@ export const Favorites = () => {
   const navigate = useNavigate();
   const { currentLanguage } = useLanguage();
   const isTr = currentLanguage !== 'en';
-  const { loaded, cards, count, isPaid, dueTodayCount, removeFromMistakes } = useReview();
+  const { loaded, planKnown, cards, count, isPaid, dueTodayCount, removeFromMistakes } = useReview();
   // Sekme: 'all' | 'fav' | 'mistake'
   const [tab, setTab] = useState('all');
   const [removingId, setRemovingId] = useState(null);
@@ -65,7 +65,7 @@ export const Favorites = () => {
     { key: 'mistake', label: isTr ? 'Hata defteri' : 'Mistakes', n: mistakeCount },
   ];
 
-  const overLimit = !isPaid && count > FREE_REVIEW_LIMIT;
+  const overLimit = planKnown && !isPaid && count > FREE_REVIEW_LIMIT;
 
   if (!loaded) {
     return (
@@ -106,19 +106,21 @@ export const Favorites = () => {
             <span className="font-extrabold text-[28px] leading-none text-[#0f1b33] dark:text-foreground">
               {dueTodayCount} <span className="text-[14px] font-semibold text-[#6b7a90]">{isTr ? 'terim' : 'terms'}</span>
             </span>
-            <span className="text-[12px] text-[#6b7a90] dark:text-muted-foreground">
-              {isPaid
-                ? (isTr
-                    ? `${favCount} favori · ${mistakeCount} hata defterinde`
-                    : `${favCount} favorites · ${mistakeCount} in mistake notebook`)
-                : (isTr
-                    ? (mistakeCount > 0
-                        ? `${count} / ${FREE_REVIEW_LIMIT} terim (${mistakeCount} tanesi hata defterinden) · Pro ile sınırsız`
-                        : `${count} / ${FREE_REVIEW_LIMIT} terim · Pro ile sınırsız`)
-                    : (mistakeCount > 0
-                        ? `${count} / ${FREE_REVIEW_LIMIT} terms (${mistakeCount} from mistake notebook) · Unlimited with Pro`
-                        : `${count} / ${FREE_REVIEW_LIMIT} terms · Unlimited with Pro`))}
-            </span>
+            {planKnown && (
+              <span className="text-[12px] text-[#6b7a90] dark:text-muted-foreground">
+                {isPaid
+                  ? (isTr
+                      ? `${favCount} favori · ${mistakeCount} hata defterinde`
+                      : `${favCount} favorites · ${mistakeCount} in mistake notebook`)
+                  : (isTr
+                      ? (mistakeCount > 0
+                          ? `${count} / ${FREE_REVIEW_LIMIT} terim (${mistakeCount} tanesi hata defterinden) · Pro ile sınırsız`
+                          : `${count} / ${FREE_REVIEW_LIMIT} terim · Pro ile sınırsız`)
+                      : (mistakeCount > 0
+                          ? `${count} / ${FREE_REVIEW_LIMIT} terms (${mistakeCount} from mistake notebook) · Unlimited with Pro`
+                          : `${count} / ${FREE_REVIEW_LIMIT} terms · Unlimited with Pro`))}
+              </span>
+            )}
           </div>
           <button
             type="button"

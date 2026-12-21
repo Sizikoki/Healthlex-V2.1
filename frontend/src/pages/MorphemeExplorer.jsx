@@ -37,35 +37,7 @@ import { isMorphemeUnlocked, checkIsPro, getPreviewRole, MAX_GUEST_MORPHEMES, MA
 import { updateCanonicalUrl } from '@/utils/seo';
 import { scoreAndRankMorphemes, normalizeSearchText } from '@/utils/searchHelper';
 import { toast } from 'sonner';
-
-// Kategori & Sistem İsim Eşleştirmeleri (TR & EN)
-const CATEGORY_NAMES = {
-  // Roots Systems
-  musculoskeletal: { tr: 'Kas-İskelet Sistemi', en: 'Musculoskeletal System' },
-  cardiovascular: { tr: 'Dolaşım ve Hematoloji', en: 'Cardiovascular & Blood' },
-  digestive: { tr: 'Sindirim Sistemi', en: 'Digestive System' },
-  respiratory: { tr: 'Solunum Sistemi', en: 'Respiratory System' },
-  nervous_endocrine: { tr: 'Sinir & Endokrin Sistemi', en: 'Nervous & Endocrine' },
-  genitourinary: { tr: 'Ürogenital Sistem', en: 'Genitourinary System' },
-  special_senses: { tr: 'Duyu Organları (Göz & Kulak)', en: 'Special Senses (Eye & Ear)' },
-  integumentary: { tr: 'Deri ve Örtü Sistemi', en: 'Integumentary System' },
-  general: { tr: 'Genel & Hücresel', en: 'General & Cellular' },
-  position: { tr: 'Yön ve Konum', en: 'Position & Direction' },
-
-  // Prefix Categories
-  numbers_quantities: { tr: 'Sayısal & Nicel', en: 'Numbers & Quantities' },
-  position_direction: { tr: 'Yön, Konum & Zaman', en: 'Position, Direction & Time' },
-  negation_absence: { tr: 'Yokluk & Karşıtlık', en: 'Negation & Absence' },
-  size_degree: { tr: 'Büyüklük & Derece', en: 'Size & Degree' },
-  colors: { tr: 'Renkler', en: 'Colors' },
-  specialty: { tr: 'Özel & Çeşitli', en: 'Specialty & Misc' },
-
-  // Suffix Types
-  surgical: { tr: 'Cerrahi Son Ekler', en: 'Surgical Suffixes' },
-  diagnostic: { tr: 'Teşhis & Patolojik', en: 'Diagnostic & Pathological' },
-  adjective: { tr: 'Sıfatlaştıran & İlişkin', en: 'Adjective & Relational' },
-  noun: { tr: 'İsim, Küçültme & Özel', en: 'Noun & Specialty' },
-};
+import { CATEGORY_NAMES } from '@/utils/morphemeHelper';
 
 
 export const MorphemeExplorer = () => {

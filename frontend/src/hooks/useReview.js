@@ -80,6 +80,7 @@ function useReviewInternal() {
 
   const isPaid = isLifetime === true || checkIsPro(userData);
   const loaded = uid ? snapshotLoaded : true;
+  const planKnown = !uid || (userData?.uid === uid);
 
   const libraryIds = useMemo(() => {
     const map = getTermMap();
@@ -291,6 +292,7 @@ function useReviewInternal() {
 
   return {
     loaded,
+    planKnown,
     loggedIn,
     isPaid,
     cards,

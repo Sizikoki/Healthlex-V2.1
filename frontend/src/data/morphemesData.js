@@ -1,14 +1,14 @@
 /**
  * =====================================================================
  *  HealthLexMed — Kapsamlı Tıbbi Morfem Veritabanı (morphemesData.js)
- *  Tıbbi Ön Ekler (Prefixes - 95 adet),
+ *  Tıbbi Ön Ekler (Prefixes - 96 adet),
  *  Kelime Kökleri / Birleştirme Formları (Combining Forms / Roots - 315 adet),
- *  Son Ekler (Suffixes - 137 adet).
+ *  Son Ekler (Suffixes - 138 adet).
  * =====================================================================
  */
 
 // =====================================================================
-// 1. ÖN EKLER (PREFIXES - 95 Adet)
+// 1. ÖN EKLER (PREFIXES - 96 Adet)
 // =====================================================================
 export const PREFIXES = [
   // 1. Sayısal ve Nicel Ön Ekler (Numbers & Quantities)
@@ -1325,7 +1325,7 @@ export const ROOTS = [
 ];
 
 // =====================================================================
-// 3. SON EKLER (SUFFIXES - 137 Adet)
+// 3. SON EKLER (SUFFIXES - 138 Adet)
 // =====================================================================
 export const SUFFIXES = [
   // 1. Cerrahi Son Ekler (Surgical Suffixes)

@@ -44,7 +44,7 @@ const TermCard = React.memo(({
           lang={currentLanguage === 'en' ? 'en' : 'tr'}
           className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wide bg-muted text-muted-foreground border border-border/50"
         >
-          {categoryBadgeText}
+          {categoryBadgeText.toLocaleUpperCase(currentLanguage === 'en' ? 'en-US' : 'tr-TR')}
         </span>
       </div>
 

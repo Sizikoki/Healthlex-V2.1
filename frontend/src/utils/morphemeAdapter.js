@@ -3,8 +3,8 @@
  *  HealthLexMed — Morfem Soru Adaptörü (morphemeAdapter.js)
  *  Converts medical terms (medicalTerms.js / Firestore) into
  *  dynamic Fable/Elmish Morpheme Question objects with Latin affix parsing.
- *  Powered by the comprehensive morphemesData database (95 prefixes,
- *  315 roots, 137 suffixes).
+ *  Powered by the comprehensive morphemesData database (96 prefixes,
+ *  315 roots, 138 suffixes).
  * =====================================================================
  */
 import { getAllTerms } from '@/data/medicalTerms';
@@ -213,7 +213,7 @@ export function getPrimaryLatinTerm(rawTerm) {
 
 /**
  * Kelimeyi ön ek, kök ve son ek parçalarına ayırır.
- * morphemesData.js içindeki 95 prefix, 315 root ve 137 suffix'i kullanır.
+ * morphemesData.js içindeki 96 prefix, 315 root ve 138 suffix'i kullanır.
  */
 export function decomposeWord(wordText, parentMeaningMap = {}) {
   let lower = wordText.toLowerCase().replace(/^[^\w\u00C0-\u017F]+|[^\w\u00C0-\u017F]+$/g, '');

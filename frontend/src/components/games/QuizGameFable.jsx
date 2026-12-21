@@ -525,9 +525,10 @@ export default function QuizGameFable({
                   lang={language === 'en' ? 'en' : 'tr'}
                   className="text-xs font-semibold uppercase tracking-wider text-primary mb-2.5 sm:mb-3"
                 >
-                  {currentQuestion.direction === QUIZ_DIRECTIONS.TERM_TO_MEANING
+                  {(currentQuestion.direction === QUIZ_DIRECTIONS.TERM_TO_MEANING
                     ? tx('quizPromptTerm', L.promptTermToMeaning)
-                    : tx('quizPromptMeaning', L.promptMeaningToTerm)}
+                    : tx('quizPromptMeaning', L.promptMeaningToTerm)
+                  ).toLocaleUpperCase(language === 'en' ? 'en-US' : 'tr-TR')}
                 </p>
                 {currentQuestion.direction === QUIZ_DIRECTIONS.TERM_TO_MEANING ? (
                   <h2 className="font-serif italic text-xl sm:text-2xl md:text-3xl font-bold text-foreground break-words hyphens-auto">

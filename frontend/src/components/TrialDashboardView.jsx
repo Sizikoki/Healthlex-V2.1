@@ -18,9 +18,8 @@ const TRANSLATIONS = {
     dayStreak: 'gün seri',
     nextBadgeMilestone: 'Sonraki rozet: 30 gün seri',
     learnedTermsLabel: 'Öğrenilen terim',
-    trialQuotaLabel: 'Deneme kotası',
+    totalTermsNote: 'Sitedeki tüm terimler içinde',
     dailyStreakLabel: 'Günlük seri',
-    duringTrialLabel: 'Deneme boyunca',
     avgSessionLabel: 'Ortalama çalışma süresi',
     recentSessionsLabel: 'Son 3 günde 5 kez çalışıldı',
     accuracyLabel: 'Genel doğruluk',
@@ -78,9 +77,8 @@ const TRANSLATIONS = {
     dayStreak: 'day streak',
     nextBadgeMilestone: 'Next badge: 30-day streak',
     learnedTermsLabel: 'Terms mastered',
-    trialQuotaLabel: 'Trial quota',
+    totalTermsNote: 'Out of all terms on the site',
     dailyStreakLabel: 'Daily streak',
-    duringTrialLabel: 'During trial',
     avgSessionLabel: 'Average study time',
     recentSessionsLabel: 'Studied 5 times in last 3 days',
     accuracyLabel: 'Overall accuracy',
@@ -226,11 +224,11 @@ export const TrialDashboardView = ({ user: propUser, userData: propUserData }) =
 
   // Zayıf Terimler Listesi
   const weakTerms = [
-    { term: 'Osteomalacia', tr: 'Kemik yumuşaması', en: 'Bone softening', pct: 42, isLow: true },
-    { term: 'Arthroplasty', tr: 'Eklem onarımı', en: 'Joint repair', pct: 50, isLow: false },
-    { term: 'Myasthenia', tr: 'Kas güçsüzlüğü', en: 'Muscle weakness', pct: 55, isLow: false },
-    { term: 'Costochondritis', tr: 'Kaburga kıkırdak iltihabı', en: 'Rib cartilage inflammation', pct: 58, isLow: false },
-    { term: 'Sphenoid', tr: 'Kama şeklinde kemik', en: 'Wedge-shaped cranial bone', pct: 60, isLow: false }
+    { term: 'Os Sphenoideum', tr: 'Kama kemiği', en: 'Sphenoid bone', pct: 42, isLow: true },
+    { term: 'Os Zygomaticum', tr: 'Elmacık kemiği', en: 'Zygomatic bone', pct: 50, isLow: false },
+    { term: 'Articulatio Humeri', tr: 'Omuz eklemi', en: 'Shoulder joint', pct: 55, isLow: false },
+    { term: 'Os Hyoideum', tr: 'Dil kemiği', en: 'Hyoid bone', pct: 58, isLow: false },
+    { term: 'Clavicula', tr: 'Köprücük kemiği', en: 'Clavicle', pct: 60, isLow: false }
   ];
 
   // Kategori Listesi
@@ -425,7 +423,7 @@ export const TrialDashboardView = ({ user: propUser, userData: propUserData }) =
                 </div>
               </div>
               <div className="font-normal text-xs text-[#9aa6b8] dark:text-muted-foreground/80 mt-4">
-                {t.trialQuotaLabel}
+                {t.totalTermsNote}
               </div>
             </div>
 
@@ -443,7 +441,7 @@ export const TrialDashboardView = ({ user: propUser, userData: propUserData }) =
                 </div>
               </div>
               <div className="font-normal text-xs text-[#9aa6b8] dark:text-muted-foreground/80 mt-4">
-                {t.duringTrialLabel}
+                {t.longestStreak}: {longestStreak} {isTr ? 'gün' : 'days'}
               </div>
             </div>
 

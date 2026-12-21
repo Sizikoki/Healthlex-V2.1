@@ -35,7 +35,7 @@ export const GuideHeader = () => {
           </div>
 
           <span className="font-extrabold text-[11px] sm:text-[12px] leading-none uppercase tracking-[0.14em] text-[#1d4ed8]">
-            Başlangıç rehberi · 8 bölüm
+            BAŞLANGIÇ REHBERİ · 8 BÖLÜM
           </span>
 
           <h1 className="m-0 font-['Lora',serif] font-bold text-[32px] sm:text-[44px] desktop:text-[54px] leading-[1.12] desktop:leading-[1.08] text-[#0f1b33] tracking-[-0.01em]">
@@ -68,7 +68,7 @@ export const GuideHeader = () => {
         {/* Sağ Kolon / Mobil Kartı: Bir Terimi Parçala */}
         <div className="w-full desktop:w-auto bg-white border border-[#e3e8f1] rounded-[14px] sm:rounded-[16px] p-[18px] sm:p-[28px] flex flex-col gap-[12px] sm:gap-[18px] shadow-[0_1px_2px_rgba(15,27,51,0.05),0_12px_32px_rgba(15,27,51,0.07)] wide:w-[440px]">
           <span className="font-extrabold text-[11px] sm:text-[12px] leading-none uppercase tracking-[0.14em] text-[#5b6b82]">
-            Bir terimi parçala
+            BİR TERİMİ PARÇALA
           </span>
 
           <div className="font-['Lora',serif] italic font-bold text-[22px] sm:text-[28px] desktop:text-[30px] leading-[1.2] text-[#0f1b33]">

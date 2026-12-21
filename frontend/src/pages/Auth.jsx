@@ -131,8 +131,8 @@ const Divider = ({ isTr, withEmail }) => (
     <div className="relative flex justify-center text-xs uppercase">
       <span className="bg-card px-3 text-muted-foreground font-medium">
         {withEmail
-          ? (isTr ? 'veya e-posta ile' : 'or with email')
-          : (isTr ? 'veya' : 'or')}
+          ? (isTr ? 'VEYA E-POSTA İLE' : 'or with email')
+          : (isTr ? 'VEYA' : 'or')}
       </span>
     </div>
   </div>

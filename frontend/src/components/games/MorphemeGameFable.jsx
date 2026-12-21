@@ -747,7 +747,7 @@ export default function MorphemeGameFable({
       <div className="mb-3 sm:mb-4 rounded-2xl border border-border bg-muted/40 p-3 sm:p-4">
         <div className="flex items-center justify-between gap-2 mb-1">
           <p className="text-[10px] sm:text-[11px] uppercase tracking-widest text-primary font-semibold">
-            {tr("targetTerm")}
+            {tr("targetTerm").toLocaleUpperCase(language === "en" ? "en-US" : "tr-TR")}
           </p>
           {q.englishTerm && q.englishTerm.toLowerCase() !== q.targetLatinTerm.toLowerCase() && (
             <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[11px] sm:text-xs font-medium text-primary shadow-xs">
@@ -778,7 +778,7 @@ export default function MorphemeGameFable({
       >
         <div className="flex items-center justify-between mb-1.5">
           <p className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground font-semibold">
-            {tr("builtTerm")}
+            {tr("builtTerm").toLocaleUpperCase(language === "en" ? "en-US" : "tr-TR")}
           </p>
           {model.selectedSequence.length > 0 && isPlaying && (
             <span className="text-[10px] text-muted-foreground/70">

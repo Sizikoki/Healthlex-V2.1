@@ -83,7 +83,7 @@ export const Section6Synonyms = () => {
             Organ
           </span>
           <span className="font-extrabold text-[12px] leading-none uppercase tracking-[0.14em] text-[#475569]">
-            Latince kök
+            LATİNCE KÖK
           </span>
           <span className="font-extrabold text-[12px] leading-none uppercase tracking-[0.14em] text-[#475569]">
             Grekçe kök
@@ -149,7 +149,7 @@ export const Section6Synonyms = () => {
                 {/* Latince */}
                 <div className="flex flex-col gap-[6px] items-start">
                   <span className="font-extrabold text-[11px] leading-none uppercase tracking-[0.14em] text-[#5b6b82]">
-                    Latince
+                    LATİNCE
                   </span>
                   <MorphemeBadge text={item.latin.badge} type="root" />
                   <span className="font-semibold text-[14px] text-[#475569]">

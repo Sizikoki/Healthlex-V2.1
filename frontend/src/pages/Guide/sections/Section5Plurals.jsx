@@ -112,7 +112,7 @@ export const Section5Plurals = () => {
           <thead>
             <tr>
               <th className="p-[14px_18px] text-left font-extrabold text-[12px] leading-[1.2] uppercase tracking-[0.08em] text-[#475569] bg-[#f8fafc] border-b border-[#e3e8f1] w-[120px]">
-                Tekil
+                TEKİL
               </th>
               <th className="p-[14px_18px] text-left font-extrabold text-[12px] leading-[1.2] uppercase tracking-[0.08em] text-[#475569] bg-[#f8fafc] border-b border-[#e3e8f1] w-[120px]">
                 Çoğul

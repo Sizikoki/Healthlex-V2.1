@@ -1,5 +1,5 @@
-import { getAllTerms, categories, bodySystems, subcategoriesBySystem } from '@/data/medicalTerms';
-import { findMorphemeBySlug, matchRootPartToMorpheme } from '@/utils/morphemeHelper';
+import { getAllTerms } from '@/data/medicalTerms';
+import { matchRootPartToMorpheme } from '@/utils/morphemeHelper';
 
 /**
  * Converts a medical term string (e.g. "Os Frontale") into an SEO-friendly URL slug (e.g. "os-frontale").

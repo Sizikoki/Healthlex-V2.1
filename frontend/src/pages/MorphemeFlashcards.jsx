@@ -625,7 +625,7 @@ export const MorphemeFlashcards = () => {
               {(currentCard.example || currentCard.breakdown) && (
                 <div className="pt-3 border-t border-border/50 max-w-md w-full text-center">
                   <div className="mb-1.5 text-[10px] sm:text-[11px] font-bold text-foreground/90 tracking-wide uppercase">
-                    {isTr ? 'Örnek terim' : 'Example term'}
+                    {isTr ? 'ÖRNEK TERİM' : 'Example term'}
                   </div>
                   {currentCard.example && (
                     <div className="text-base sm:text-lg font-semibold font-serif text-foreground break-words">

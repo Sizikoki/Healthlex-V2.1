@@ -111,11 +111,11 @@ export const generateProgressPdf = async ({
           <div style="font-weight: 600; color: #334155; margin-top: 2px; word-break: break-all;">${user?.email || '-'}</div>
         </div>
         <div>
-          <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'Aktif Paket' : 'Plan'}</div>
+          <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'AKTİF PAKET' : 'Plan'}</div>
           <div style="font-weight: 700; color: #0f766e; margin-top: 2px;">${displayPlanName}</div>
         </div>
         <div>
-          <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'Kayıt Tarihi' : 'Member Since'}</div>
+          <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600;">${isTr ? 'KAYIT TARİHİ' : 'Member Since'}</div>
           <div style="font-weight: 600; color: #334155; margin-top: 2px;">${user?.joinDate ? new Date(user.joinDate).toLocaleDateString(isTr ? 'tr-TR' : 'en-US') : '-'}</div>
         </div>
       </div>
@@ -151,7 +151,7 @@ export const generateProgressPdf = async ({
       <div style="margin-bottom: 22px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
           <h2 style="font-size: 13px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; margin: 0;">
-            ${isTr ? `${categoryStats.length} Anatomik Kategoride İlerleme Dağılımı` : `Progress Across ${categoryStats.length} Anatomical Categories`}
+            ${isTr ? `${categoryStats.length} ANATOMİK KATEGORİDE İLERLEME DAĞILIMI` : `Progress Across ${categoryStats.length} Anatomical Categories`}
           </h2>
           <span style="font-size: 11px; color: #64748b;">${totalTermsCount} ${isTr ? 'toplam medikal terim' : 'total terms'}</span>
         </div>
