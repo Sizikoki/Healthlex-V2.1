@@ -14,9 +14,7 @@ const ICON_PATHS = {
   star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
   trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
   flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
-  circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+  circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
 };
 
 const icon = (name, size, color) =>
@@ -226,7 +224,7 @@ export const generateProgressPdf = async ({
                 ${icon(b.icon, 16, b.unlocked ? '#0f766e' : '#94a3b8')}
                 <div style="min-width: 0;">
                   <div style="font-size: 10px; line-height: 14px; font-weight: 700; color: #1e293b;">${b.name}</div>
-                  <div style="font-size: 9px; line-height: 13px; color: ${b.unlocked ? '#0f766e' : '#94a3b8'}; font-weight: 600; display: flex; align-items: center; gap: 3px;">${icon(b.unlocked ? 'check' : 'lock', 9, b.unlocked ? '#0f766e' : '#94a3b8')}<span>${b.unlocked ? (isTr ? 'Kazanıldı' : 'Unlocked') : (isTr ? 'Kilitli' : 'Locked')}</span></div>
+                  <div style="font-size: 9px; line-height: 13px; color: ${b.unlocked ? '#0f766e' : '#94a3b8'}; font-weight: 600;">${b.unlocked ? (isTr ? 'Kazanıldı' : 'Unlocked') : (isTr ? 'Kilitli' : 'Locked')}</div>
                 </div>
               </div>
             `).join('')}
