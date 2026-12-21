@@ -5,10 +5,6 @@ import { REAL_CATEGORIES, getCategoryLabel } from '@/data/categories';
 
 // Tek renkli çizgi ikonlar (marka kuralı: emoji yok). Yollar lucide ikon setinden.
 const ICON_PATHS = {
-  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
-  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
-  puzzle: '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
   flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   star: '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
@@ -17,8 +13,11 @@ const ICON_PATHS = {
   circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
 };
 
-const icon = (name, size, color) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex-shrink: 0;">${ICON_PATHS[name]}</svg>`;
+// html2canvas satır içi <svg>'yi yanlış konuma çizdiği için ikon resim (img) olarak eklenir
+const icon = (name, size, color) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size * 4}" height="${size * 4}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name]}</svg>`;
+  return `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" alt="" width="${size}" height="${size}" style="width: ${size}px; height: ${size}px; display: block; flex-shrink: 0;" />`;
+};
 
 export const generateProgressPdf = async ({
   user,
@@ -194,20 +193,20 @@ export const generateProgressPdf = async ({
             ${isTr ? 'Oyun & Çalışma Modları' : 'Game & Study Modes'}
           </h3>
           <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span style="display: flex; align-items: center; gap: 6px;">${icon('layers', 13, '#0f766e')}<strong>${isTr ? 'Flashcard Kartları' : 'Flashcards'}:</strong></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; line-height: 14px; border-bottom: 1px dashed #e2e8f0;">
+              <strong>${isTr ? 'Flashcard Kartları' : 'Flashcards'}:</strong>
               <span style="font-weight: 600; color: #0f766e;">${stats.totalReviews || 0} ${isTr ? 'kart çalışıldı' : 'reviews'}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span style="display: flex; align-items: center; gap: 6px;">${icon('link', 13, '#0f766e')}<strong>${isTr ? 'Kelime Eşleştirme' : 'Matching Game'}:</strong></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; line-height: 14px; border-bottom: 1px dashed #e2e8f0;">
+              <strong>${isTr ? 'Kelime Eşleştirme' : 'Matching Game'}:</strong>
               <span style="font-weight: 600; color: #0f766e;">${stats.matchGamesPlayed || matchScores.length || 0} ${isTr ? 'oyun tamamlandı' : 'played'}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #e2e8f0;">
-              <span style="display: flex; align-items: center; gap: 6px;">${icon('help', 13, '#0f766e')}<strong>${isTr ? 'Anatomi Quiz' : 'Anatomy Quiz'}:</strong></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; line-height: 14px; border-bottom: 1px dashed #e2e8f0;">
+              <strong>${isTr ? 'Anatomi Quiz' : 'Anatomy Quiz'}:</strong>
               <span style="font-weight: 600; color: #0f766e;">${stats.quizzesTaken || quizScores.length || 0} ${isTr ? 'test çözüldü' : 'taken'}</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0;">
-              <span style="display: flex; align-items: center; gap: 6px;">${icon('puzzle', 13, '#0f766e')}<strong>${isTr ? 'Morfem Yapıcı' : 'Morpheme Builder'}:</strong></span>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; line-height: 14px;">
+              <strong>${isTr ? 'Morfem Yapıcı' : 'Morpheme Builder'}:</strong>
               <span style="font-weight: 600; color: #0f766e;">${morphemeScores.length || 0} ${isTr ? 'oturum' : 'sessions'}</span>
             </div>
           </div>
