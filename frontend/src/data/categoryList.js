@@ -16,6 +16,7 @@ export const CATEGORIES = [
   { id: 'lower_extremity_muscles', key: 'lowerExtremityMuscles', name: 'Alt Ekstremite Kasları', system: 'movement', subcategory: 'lower_extremity_muscles' },
   { id: 'muscle_structures', key: 'muscleStructures', name: 'Kas ve Kasla İlişkili Yapılar', system: 'movement', subcategory: 'muscle_structures' },
   { id: 'bone_structures', key: 'boneStructures', name: 'Kemik / İskelet Yapıları', system: 'movement', subcategory: 'bone_structures' },
+  { id: 'joint_structures', key: 'jointStructures', name: 'Eklem Yapıları ve Tipleri', system: 'movement', subcategory: 'joint_structures' },
   { id: 'movement_terms', key: 'movementTerms', name: 'Hareket Terimleri', category: 'movement_terms' },
   { id: 'anatomic_direction', key: 'anatomicDirection', name: 'Anatomik Yön Terimleri', system: 'movement', subcategory: 'anatomic_direction' },
 ];

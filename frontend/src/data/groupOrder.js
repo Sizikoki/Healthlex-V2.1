@@ -49,7 +49,8 @@ export const CATEGORY_GROUP_ORDER = {
     'Fasya, Geçit ve Kiriş Yapıları'
   ],
   lower_extremity_joints: ['Pelvis', 'Kalça', 'Diz', 'Tibia ve Fibula', 'Ayak Bileği', 'Ayak'],
-  upper_extremity_joints: ['Omuz Kuşağı', 'Omuz', 'Dirsek', 'Önkol', 'El Bileği', 'El', 'Genel Eklem Yapıları']
+  upper_extremity_joints: ['Omuz Kuşağı', 'Omuz', 'Dirsek', 'Önkol', 'El Bileği', 'El'],
+  joint_structures: ['Genel Kavramlar', 'Fibröz Eklemler', 'Kıkırdak ve Kemik Birleşmeleri', 'Sinovyal Eklem Tipleri', 'Sinovyal Eklem Yapıları']
 };
 
 /** Genel başlık terimleri: listede ve kendi gruplarında ID sırasından bağımsız olarak en üstte gösterilir. */
