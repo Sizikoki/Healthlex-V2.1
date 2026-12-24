@@ -47,8 +47,25 @@ export const CATEGORY_GROUP_ORDER = {
     'Bacak Arka Grup Kasları',
     'Ayak Kasları',
     'Fasya, Geçit ve Kiriş Yapıları'
-  ]
+  ],
+  lower_extremity_joints: ['Pelvis', 'Kalça', 'Diz', 'Tibia ve Fibula', 'Ayak Bileği', 'Ayak']
 };
+
+/** Genel başlık terimleri: listede ve kendi gruplarında ID sırasından bağımsız olarak en üstte gösterilir. */
+export const CATEGORY_LEAD_IDS = {
+  lower_extremity_joints: [1490, 1491, 1492, 1415, 1447],
+  spine_joints: [1493]
+};
+
+export function sortLeadTerms(terms, categoryId) {
+  const lead = CATEGORY_LEAD_IDS[categoryId];
+  if (!lead) return terms;
+  const rank = (t) => {
+    const i = lead.indexOf(Number(t.id));
+    return i === -1 ? lead.length : i;
+  };
+  return [...terms].sort((a, b) => rank(a) - rank(b) || Number(a.id) - Number(b.id));
+}
 
 /**
  * Builds and sorts term groups based on category group order or minId fallback.

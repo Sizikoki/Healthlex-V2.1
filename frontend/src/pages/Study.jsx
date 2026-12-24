@@ -12,7 +12,7 @@ import { auth, db } from '@/firebase/config';
 import { collection, getDocs, query, where, doc, onSnapshot } from 'firebase/firestore';
 import { getAllTerms } from '@/data/medicalTerms';
 import { CATEGORIES, REAL_CATEGORIES } from '@/data/categories';
-import { buildTermGroups } from '@/data/groupOrder';
+import { buildTermGroups, sortLeadTerms } from '@/data/groupOrder';
 import { formatMedicalTerm } from '@/utils/format';
 import { useLanguage } from '@/context/LanguageContext';
 import { getTermSlug, parseRootsToMorphemes } from '@/utils/termHelper';
@@ -364,7 +364,7 @@ export const Study = () => {
 
   const categoryTerms = useMemo(() => {
     if (selectedCategoryId === 'all') return allTerms;
-    return allTerms.filter(t => {
+    const filtered = allTerms.filter(t => {
       if (selectedCategory.category) {
         return t.category === selectedCategory.category;
       }
@@ -373,6 +373,7 @@ export const Study = () => {
       }
       return true;
     });
+    return sortLeadTerms(filtered, selectedCategoryId);
   }, [allTerms, selectedCategoryId, selectedCategory]);
 
   // Akıllı Arama & Alaka Sıralaması

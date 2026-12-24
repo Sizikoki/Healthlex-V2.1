@@ -6153,42 +6153,6 @@ export const medicalTermsData = {
             }
         },
         {
-            "id": 165,
-            "term": "Articulatio Sacroiliaca",
-            "english": "Sacroiliac Joint",
-            "roots": "articulatio (eklem) + sacrum (kuyruk sokumu üstü kemik) + ilium (kalça kemiği üst kısmı)",
-            "turkishDefinition": "Sakroiliak eklem; os sacrum ile os ilium arasındaki güçlü, sınırlı hareketli sinovyal eklem. Gövde ağırlığını pelvise aktarır; klinik olarak sık ağrı kaynağıdır.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "spine_joints",
-            "turkishShort": "Sakroiliak eklem",
-            "turkish": "Sacroiliac Joint",
-            "definition": "Sakroiliak eklem; os sacrum ile os ilium arasındaki güçlü, sınırlı hareketli sinovyal eklem. Gövde ağırlığını pelvise aktarır; klinik olarak sık ağrı kaynağıdır.",
-            "englishDefinition": "A strong synovial joint with limited mobility between the sacrum and the ilium that transmits the weight of the trunk to the pelvis.",
-            "updatedAt": {
-                "_seconds": 1789114584,
-                "_nanoseconds": 451000000
-            }
-        },
-        {
-            "id": 166,
-            "term": "Symphysis Pubica",
-            "english": "Pubic Symphysis",
-            "roots": "symphysis (birleşme, kaynaşma) + pubica (pubise ait)",
-            "turkishDefinition": "Pubik simfiz; iki os pubis arasında, fibrokartilaj bir disk aracılığıyla oluşan sekonder kıkırdak eklem. Pelvis stabilitesini sağlar, gebelikte hafifçe gevşer.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "spine_joints",
-            "turkishShort": "Pubik simfiz",
-            "turkish": "Pubic Symphysis",
-            "definition": "Pubik simfiz; iki os pubis arasında, fibrokartilaj bir disk aracılığıyla oluşan sekonder kıkırdak eklem. Pelvis stabilitesini sağlar, gebelikte hafifçe gevşer.",
-            "englishDefinition": "A secondary cartilaginous joint formed by a fibrocartilaginous disc between the two pubic bones, stabilizing the pelvis and slightly relaxing during pregnancy.",
-            "updatedAt": {
-                "_seconds": 1789114584,
-                "_nanoseconds": 451000000
-            }
-        },
-        {
             "id": 167,
             "term": "Articulatio Sacrococcygea",
             "english": "Sacrococcygeal Joint",
@@ -6205,6 +6169,240 @@ export const medicalTermsData = {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
             }
+        }
+    ,
+        {
+            "id": 1382,
+            "term": "Syndesmoses Columnae Vertebralis",
+            "english": "Syndesmoses of Vertebral Column",
+            "turkishDefinition": "Omurga sindesmozları; omurları bağ dokusu ile birbirine bağlayan fibröz eklemlerin ortak adı.",
+            "turkishShort": "Omurga sindesmozları",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + columna (sütun) + vertebra (omur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The fibrous joints in which the vertebrae are united by ligaments.",
+            "ta2Term": "Juncturae Fibrosae Columnae Vertebralis"
+        },
+        {
+            "id": 1383,
+            "term": "Ligamenta Intertransversaria",
+            "english": "Intertransverse Ligaments",
+            "turkishDefinition": "Enine çıkıntılar arası bağlar; komşu omurların processus transversus'ları arasında uzanır, karşı tarafa yana eğilmeyi sınırlar.",
+            "turkishShort": "Enine çıkıntılar arası bağlar",
+            "roots": "ligamentum (bağ) + inter- (arasında) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "Ligaments joining adjacent transverse processes; they limit lateral flexion to the opposite side."
+        },
+        {
+            "id": 1384,
+            "term": "Ligamentum Nuchae",
+            "english": "Nuchal Ligament",
+            "turkishDefinition": "Ense bağı; protuberantia occipitalis externa'dan C7 processus spinosus'una uzanan, orta hattaki güçlü fibroelastik bağ; başın öne düşmesine karşı destek olur.",
+            "turkishShort": "Ense bağı",
+            "roots": "ligamentum (bağ) + nucha (ense)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "A strong midline ligament from the external occipital protuberance to the C7 spinous process that supports the head."
+        },
+        {
+            "id": 1385,
+            "term": "Juncturae Cartilagineae Columnae Vertebralis",
+            "english": "Cartilaginous Joints of Vertebral Column",
+            "turkishDefinition": "Omurganın kıkırdak eklemleri; omurga yapılarının kıkırdak dokuyla birleştiği eklemlerin ortak adı; simfizler de bu gruba girer.",
+            "turkishShort": "Omurganın kıkırdak eklemleri",
+            "roots": "junctura (eklem) + cartilago (kıkırdak) + columna (sütun) + vertebra (omur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The cartilaginous joints of the vertebral column, including the intervertebral symphyses."
+        },
+        {
+            "id": 1386,
+            "term": "Symphysis Intervertebralis",
+            "english": "Intervertebral Symphysis",
+            "turkishDefinition": "Omurlar arası simfiz; iki komşu omur gövdesinin discus intervertebralis aracılığıyla yaptığı, sınırlı hareketli kıkırdak eklem.",
+            "turkishShort": "Omurlar arası simfiz",
+            "roots": "syn- (birlikte) + physis (büyüme) + inter- (arasında) + vertebra (omur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "A slightly movable cartilaginous joint between adjacent vertebral bodies through the intervertebral disc."
+        },
+        {
+            "id": 1387,
+            "term": "Articulationes Columnae Vertebralis",
+            "english": "Vertebral Synovial Joints",
+            "turkishDefinition": "Omurganın sinovyal eklemleri; omurgada eklem kapsülü ve sinovyal sıvı bulunan hareketli eklemlerin ortak adı.",
+            "turkishShort": "Omurganın sinovyal eklemleri",
+            "roots": "articulatio (eklem) + columna (sütun) + vertebra (omur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The synovial joints of the vertebral column."
+        },
+        {
+            "id": 1388,
+            "term": "Articulatio Atlantoaxialis Mediana",
+            "english": "Median Atlanto-axial Joint",
+            "turkishDefinition": "Orta atlantoaksiyal eklem; dens axis ile atlasın ön yayı ve enine bağı arasındaki pivot eklem; başın sağa sola dönmesini sağlar.",
+            "turkishShort": "Orta atlantoaksiyal eklem",
+            "roots": "articulatio (eklem) + atlas (birinci boyun omuru) + axis (ikinci boyun omuru) + medianus (ortada)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The pivot joint between the dens and the anterior arch and transverse ligament of the atlas, allowing head rotation."
+        },
+        {
+            "id": 1389,
+            "term": "Ligamenta Alaria",
+            "english": "Alar Ligaments",
+            "turkishDefinition": "Kanat bağları; dens axis'ten oksipital kondillerin iç yüzüne uzanan iki güçlü bağ; başın aşırı dönmesini sınırlar.",
+            "turkishShort": "Kanat bağları",
+            "roots": "ligamentum (bağ) + ala (kanat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "Paired strong ligaments from the dens to the occipital condyles that limit head rotation."
+        },
+        {
+            "id": 1390,
+            "term": "Ligamentum Apicis Dentis",
+            "english": "Apical Ligament of Dens",
+            "turkishDefinition": "Dens tepe bağı; dens axis'in tepesinden foramen magnum'un ön kenarına uzanan ince bağ.",
+            "turkishShort": "Dens tepe bağı",
+            "roots": "ligamentum (bağ) + apex (tepe) + dens (diş)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "A thin ligament from the tip of the dens to the anterior margin of the foramen magnum."
+        },
+        {
+            "id": 1391,
+            "term": "Ligamentum Cruciforme Atlantis",
+            "english": "Cruciate Ligament of Atlas",
+            "turkishDefinition": "Atlasın haç bağı; enine bağ ile uzunlamasına demetlerin oluşturduğu haç biçimli yapı; dens axis'i yerinde tutar.",
+            "turkishShort": "Atlasın haç bağı",
+            "roots": "ligamentum (bağ) + crux (haç) + forma (biçim) + atlas (birinci boyun omuru)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "A cross-shaped complex of the transverse ligament and longitudinal bands that holds the dens in place.",
+            "ta2Term": "Ligamentum Cruciforme"
+        },
+        {
+            "id": 1392,
+            "term": "Fasciculi Longitudinales",
+            "english": "Longitudinal Bands",
+            "turkishDefinition": "Uzunlamasına demetler; atlasın haç bağında enine bağdan yukarı oksipital kemiğe ve aşağı axis gövdesine uzanan demetler.",
+            "turkishShort": "Uzunlamasına demetler",
+            "roots": "fasciculus (demetçik) + longitudo (uzunluk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The upward and downward bands of the cruciate ligament of the atlas, reaching the occipital bone and the body of the axis.",
+            "ta2Term": "Fasciculi Longitudinales Ligamenti Cruciformis"
+        },
+        {
+            "id": 1393,
+            "term": "Membrana Tectoria",
+            "english": "Tectorial Membrane",
+            "turkishDefinition": "Örtücü zar; ligamentum longitudinale posterius'un yukarı devamı; axis gövdesinden oksipital kemiğe uzanarak dens ve bağlarını arkadan örter.",
+            "turkishShort": "Örtücü zar",
+            "roots": "membrana (zar) + tectum (örtü, çatı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The upward continuation of the posterior longitudinal ligament, covering the dens and its ligaments from behind.",
+            "ta2Term": "Membrana Tectoria Columnae Vertebralis Cervicalis"
+        },
+        {
+            "id": 1394,
+            "term": "Articulatio Atlantoaxialis Lateralis",
+            "english": "Lateral Atlanto-axial Joint",
+            "turkishDefinition": "Yan atlantoaksiyal eklem; atlas ile axis'in eklem yüzeyleri arasında iki yanda bulunan düz tip sinovyal eklem.",
+            "turkishShort": "Yan atlantoaksiyal eklem",
+            "roots": "articulatio (eklem) + atlas (birinci boyun omuru) + axis (ikinci boyun omuru) + lateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The paired plane synovial joints between the articular facets of the atlas and axis."
+        },
+        {
+            "id": 1395,
+            "term": "Articulatio Lumbosacralis",
+            "english": "Lumbosacral Joint",
+            "turkishDefinition": "Lumbosakral eklem; L5 omuru ile sakrum arasındaki eklem; gövdeler arasında diskli bir simfiz, arkada iki faset eklemi bulunur.",
+            "turkishShort": "Lumbosakral eklem",
+            "roots": "articulatio (eklem) + lumbus (bel) + sacrum (kuyruk sokumu üstü kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The joint between the fifth lumbar vertebra and the sacrum, consisting of a disc symphysis between the bodies and two facet joints posteriorly.",
+            "ta2Term": "Symphysis Lumbosacralis"
+        },
+        {
+            "id": 1396,
+            "term": "Ligamentum Sacrococcygeum Posterius Superficiale",
+            "english": "Superficial Posterior Sacrococcygeal Ligament",
+            "turkishDefinition": "Yüzeyel arka sakrokoksigeal bağ; sakrumdan koksikse arkadan uzanan ve hiatus sacralis'i örten yüzeyel bağ.",
+            "turkishShort": "Yüzeyel arka sakrokoksigeal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + coccyx (kuyruk sokumu) + posterior (arka) + superficies (yüzey)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The superficial posterior band from the sacrum to the coccyx, covering the sacral hiatus."
+        },
+        {
+            "id": 1397,
+            "term": "Ligamentum Sacrococcygeum Posterius Profundum",
+            "english": "Deep Posterior Sacrococcygeal Ligament",
+            "turkishDefinition": "Derin arka sakrokoksigeal bağ; ligamentum longitudinale posterius'un devamı niteliğinde, sakrum ile koksiks gövdelerini arkadan bağlar.",
+            "turkishShort": "Derin arka sakrokoksigeal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + coccyx (kuyruk sokumu) + posterior (arka) + profundus (derin)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The deep posterior band joining the sacrum and coccyx, continuing the posterior longitudinal ligament."
+        },
+        {
+            "id": 1398,
+            "term": "Ligamentum Sacrococcygeum Anterius",
+            "english": "Anterior Sacrococcygeal Ligament",
+            "turkishDefinition": "Ön sakrokoksigeal bağ; ligamentum longitudinale anterius'un devamı niteliğinde, sakrum ile koksiksi önden bağlar.",
+            "turkishShort": "Ön sakrokoksigeal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + coccyx (kuyruk sokumu) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The anterior band joining the sacrum and coccyx, continuing the anterior longitudinal ligament."
+        },
+        {
+            "id": 1399,
+            "term": "Ligamentum Sacrococcygeum Laterale",
+            "english": "Lateral Sacrococcygeal Ligament",
+            "turkishDefinition": "Yan sakrokoksigeal bağ; sakrumun alt yan köşesinden koksiksin enine çıkıntısına uzanır.",
+            "turkishShort": "Yan sakrokoksigeal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + coccyx (kuyruk sokumu) + lateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "A band from the inferolateral angle of the sacrum to the transverse process of the coccyx."
+        },
+        {
+            "id": 1493,
+            "term": "Juncturae Columnae Vertebralis",
+            "english": "Joints of Vertebral Column",
+            "turkishDefinition": "Omurga eklemleri; omurganın fibröz, kıkırdak ve sinovyal bütün eklemlerinin ortak adı.",
+            "turkishShort": "Omurga eklemleri",
+            "roots": "junctura (eklem) + columna (sütun) + vertebra (omur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "englishDefinition": "The collective name for all fibrous, cartilaginous and synovial joints of the vertebral column."
         }
     ],
     "trunk_bones": [
@@ -10597,6 +10795,8 @@ export const medicalTermsData = {
         }
     ],
     "lower_extremity_joints": [
+        
+    
         {
             "id": 127,
             "term": "Articulatio Coxae",
@@ -10613,7 +10813,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kalça"
         },
         {
             "id": 129,
@@ -10631,7 +10832,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kalça"
         },
         {
             "id": 130,
@@ -10649,7 +10851,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kalça"
         },
         {
             "id": 131,
@@ -10667,7 +10870,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 132,
@@ -10685,7 +10889,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 133,
@@ -10703,7 +10908,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 134,
@@ -10721,7 +10927,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 135,
@@ -10739,7 +10946,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 136,
@@ -10757,7 +10965,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 137,
@@ -10775,7 +10984,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 138,
@@ -10793,7 +11003,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 139,
@@ -10811,7 +11022,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 140,
@@ -10829,7 +11041,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Diz"
         },
         {
             "id": 141,
@@ -10847,7 +11060,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Tibia ve Fibula"
         },
         {
             "id": 142,
@@ -10865,7 +11079,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak Bileği"
         },
         {
             "id": 143,
@@ -10883,7 +11098,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 144,
@@ -10901,7 +11117,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 145,
@@ -10919,7 +11136,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 146,
@@ -10937,7 +11155,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 147,
@@ -10955,7 +11174,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 148,
@@ -10973,7 +11193,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Ayak"
         },
         {
             "id": 149,
@@ -10991,7 +11212,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Pelvis"
         },
         {
             "id": 150,
@@ -11009,7 +11231,1283 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Tibia ve Fibula"
+        },
+        {
+            "id": 165,
+            "term": "Articulatio Sacroiliaca",
+            "english": "Sacroiliac Joint",
+            "roots": "articulatio (eklem) + sacrum (kuyruk sokumu üstü kemik) + ilium (kalça kemiği üst kısmı)",
+            "turkishDefinition": "Sakroiliak eklem; os sacrum ile os ilium arasındaki güçlü, sınırlı hareketli sinovyal eklem. Gövde ağırlığını pelvise aktarır; klinik olarak sık ağrı kaynağıdır.",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "turkishShort": "Sakroiliak eklem",
+            "turkish": "Sacroiliac Joint",
+            "definition": "Sakroiliak eklem; os sacrum ile os ilium arasındaki güçlü, sınırlı hareketli sinovyal eklem. Gövde ağırlığını pelvise aktarır; klinik olarak sık ağrı kaynağıdır.",
+            "englishDefinition": "A strong synovial joint with limited mobility between the sacrum and the ilium that transmits the weight of the trunk to the pelvis.",
+            "updatedAt": {
+                "_seconds": 1789114584,
+                "_nanoseconds": 451000000
+            },
+            "group": "Pelvis"
+        },
+        {
+            "id": 166,
+            "term": "Symphysis Pubica",
+            "english": "Pubic Symphysis",
+            "roots": "symphysis (birleşme, kaynaşma) + pubica (pubise ait)",
+            "turkishDefinition": "Pubik simfiz; iki os pubis arasında, fibrokartilaj bir disk aracılığıyla oluşan sekonder kıkırdak eklem. Pelvis stabilitesini sağlar, gebelikte hafifçe gevşer.",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "turkishShort": "Pubik simfiz",
+            "turkish": "Pubic Symphysis",
+            "definition": "Pubik simfiz; iki os pubis arasında, fibrokartilaj bir disk aracılığıyla oluşan sekonder kıkırdak eklem. Pelvis stabilitesini sağlar, gebelikte hafifçe gevşer.",
+            "englishDefinition": "A secondary cartilaginous joint formed by a fibrocartilaginous disc between the two pubic bones, stabilizing the pelvis and slightly relaxing during pregnancy.",
+            "updatedAt": {
+                "_seconds": 1789114584,
+                "_nanoseconds": 451000000
+            },
+            "group": "Pelvis"
+        },
+        {
+            "id": 1400,
+            "term": "Syndesmoses Cinguli Pelvici",
+            "english": "Syndesmoses of Pelvic Girdle",
+            "turkishDefinition": "Pelvis kuşağı sindesmozları; pelvis kuşağında kemikleri bağ dokusuyla birleştiren fibröz bağlantıların ortak adı; obturator zar bu gruptadır.",
+            "turkishShort": "Pelvis kuşağı sindesmozları",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + cingulum (kuşak) + pelvis (leğen, havza)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The fibrous joints of the pelvic girdle, including the obturator membrane.",
+            "ta2Term": "Juncturae Fibrosae Cinguli Pelvici"
+        },
+        {
+            "id": 1401,
+            "term": "Membrana Obturatoria",
+            "english": "Obturator Membrane",
+            "turkishDefinition": "Obturator zar; foramen obturatum'u üstteki küçük bir açıklık dışında kapatan fibröz zar; iki yüzünden obturator kaslar başlar.",
+            "turkishShort": "Obturator zar",
+            "roots": "membrana (zar) + obturatorius (kapatıcı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A fibrous membrane closing the obturator foramen except for a small gap above; the obturator muscles arise from its two surfaces."
+        },
+        {
+            "id": 1402,
+            "term": "Canalis Obturatorius",
+            "english": "Obturator Canal",
+            "turkishDefinition": "Obturator kanal; foramen obturatum'un üst bölümünde, obturator zarın kapatmadığı geçit; obturator sinir ve damarlar buradan uyluğa geçer.",
+            "turkishShort": "Obturator kanal",
+            "roots": "canalis (kanal) + obturatorius (kapatıcı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The opening above the obturator membrane through which the obturator nerve and vessels pass into the thigh."
+        },
+        {
+            "id": 1403,
+            "term": "Discus Interpubicus",
+            "english": "Interpubic Disc",
+            "turkishDefinition": "Pubisler arası disk; symphysis pubica'da iki pubis kemiği arasında bulunan fibrokartilaj disk.",
+            "turkishShort": "Pubisler arası disk",
+            "roots": "discus (disk) + inter- (arasında) + pubis (ergenlik, kasık)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The fibrocartilaginous disc between the two pubic bones at the pubic symphysis."
+        },
+        {
+            "id": 1404,
+            "term": "Ligamentum Pubicum Superius",
+            "english": "Superior Pubic Ligament",
+            "turkishDefinition": "Üst pubik bağ; iki pubis kemiğini üstten birbirine bağlayan, symphysis pubica'yı güçlendiren bağ.",
+            "turkishShort": "Üst pubik bağ",
+            "roots": "ligamentum (bağ) + pubis (ergenlik, kasık) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A ligament joining the two pubic bones above and strengthening the pubic symphysis."
+        },
+        {
+            "id": 1405,
+            "term": "Ligamentum Pubicum Inferius",
+            "english": "Inferior Pubic Ligament",
+            "turkishDefinition": "Alt pubik bağ; symphysis pubica'nın altında, iki alt pubis kolu arasında uzanan kemer biçimli kalın bağ.",
+            "turkishShort": "Alt pubik bağ",
+            "roots": "ligamentum (bağ) + pubis (ergenlik, kasık) + inferior (alt)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A thick arched ligament below the pubic symphysis, connecting the inferior pubic rami."
+        },
+        {
+            "id": 1406,
+            "term": "Ligamentum Sacroiliacum Anterius",
+            "english": "Anterior Sacroiliac Ligament",
+            "turkishDefinition": "Ön sakroiliak bağ; sakroiliak eklem kapsülünün önündeki kalınlaşma; sakrum ile iliumu önden bağlar.",
+            "turkishShort": "Ön sakroiliak bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + ilium (kalça yanı) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The anterior thickening of the sacroiliac joint capsule, joining the sacrum and ilium in front."
+        },
+        {
+            "id": 1407,
+            "term": "Ligamentum Sacroiliacum Interosseum",
+            "english": "Interosseous Sacroiliac Ligament",
+            "turkishDefinition": "Kemikler arası sakroiliak bağ; sakrum ile iliumun pürtüklü yüzeyleri arasını dolduran, sakroiliak eklemin en güçlü bağı.",
+            "turkishShort": "Kemikler arası sakroiliak bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + ilium (kalça yanı) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The strongest ligament of the sacroiliac joint, filling the space between the tuberosities of the sacrum and ilium."
+        },
+        {
+            "id": 1408,
+            "term": "Ligamentum Sacroiliacum Posterius",
+            "english": "Posterior Sacroiliac Ligament",
+            "turkishDefinition": "Arka sakroiliak bağ; kemikler arası sakroiliak bağı arkadan örten, iliumun arka bölümünden sakruma uzanan bağ.",
+            "turkishShort": "Arka sakroiliak bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + ilium (kalça yanı) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A ligament covering the interosseous ligament from behind, running from the posterior ilium to the sacrum."
+        },
+        {
+            "id": 1409,
+            "term": "Ligamentum Sacrotuberale",
+            "english": "Sacrotuberous Ligament",
+            "turkishDefinition": "Sakrotuberal bağ; sakrum ve koksiksten tuber ischiadicum'a uzanan güçlü bağ; sakrumun alt ucunun geriye ve yukarı dönmesini sınırlar.",
+            "turkishShort": "Sakrotuberal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + tuber (yumru)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A strong ligament from the sacrum and coccyx to the ischial tuberosity that resists backward and upward rotation of the lower sacrum."
+        },
+        {
+            "id": 1410,
+            "term": "Processus Falciformis",
+            "english": "Falciform Process",
+            "turkishDefinition": "Orak biçimli uzantı; sakrotuberal bağın, tuber ischiadicum'dan ischium kolu boyunca öne uzanan ince bölümü.",
+            "turkishShort": "Orak biçimli uzantı",
+            "roots": "processus (çıkıntı) + falx (orak) + forma (biçim)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A thin extension of the sacrotuberous ligament running forward along the ramus of the ischium."
+        },
+        {
+            "id": 1411,
+            "term": "Ligamentum Sacrospinale",
+            "english": "Sacrospinous Ligament",
+            "turkishDefinition": "Sakrospinal bağ; sakrum ve koksiksin yan kenarından spina ischiadica'ya uzanan bağ; büyük ve küçük siyatik delikleri birbirinden ayırır.",
+            "turkishShort": "Sakrospinal bağ",
+            "roots": "ligamentum (bağ) + sacrum (kuyruk sokumu üstü kemik) + spina (diken)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A ligament from the lateral border of the sacrum and coccyx to the ischial spine, separating the greater and lesser sciatic foramina."
+        },
+        {
+            "id": 1412,
+            "term": "Foramen Ischiadicum Majus",
+            "english": "Greater Sciatic Foramen",
+            "turkishDefinition": "Büyük siyatik delik; incisura ischiadica major ile sakrospinal ve sakrotuberal bağların sınırladığı geçit; musculus piriformis ve nervus ischiadicus buradan pelvisten çıkar.",
+            "turkishShort": "Büyük siyatik delik",
+            "roots": "foramen (delik) + ischiadicus (oturga kemiğine ait) + major (büyük)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The opening bounded by the greater sciatic notch and the sacrospinous and sacrotuberous ligaments; the piriformis muscle and sciatic nerve leave the pelvis through it."
+        },
+        {
+            "id": 1413,
+            "term": "Foramen Ischiadicum Minus",
+            "english": "Lesser Sciatic Foramen",
+            "turkishDefinition": "Küçük siyatik delik; incisura ischiadica minor ile sakrospinal ve sakrotuberal bağların sınırladığı geçit; musculus obturatorius internus'un kirişi ve nervus pudendus buradan geçer.",
+            "turkishShort": "Küçük siyatik delik",
+            "roots": "foramen (delik) + ischiadicus (oturga kemiğine ait) + minor (küçük)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The opening bounded by the lesser sciatic notch and the sacrospinous and sacrotuberous ligaments; it transmits the obturator internus tendon and the pudendal nerve."
+        },
+        {
+            "id": 1414,
+            "term": "Ligamentum Iliolumbale",
+            "english": "Iliolumbar Ligament",
+            "turkishDefinition": "İliolumbal bağ; L5 omurunun enine çıkıntısından, bazen L4 ile de bağlantı göstererek, crista iliaca'ya uzanan güçlü bağ; bel ile pelvis arasındaki geçişi destekler.",
+            "turkishShort": "İliolumbal bağ",
+            "roots": "ligamentum (bağ) + ilium (kalça yanı) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "A strong ligament from the transverse process of L5, sometimes also connected to L4, to the iliac crest that stabilizes the lumbosacral junction."
+        },
+        {
+            "id": 1415,
+            "term": "Articulationes Membri Inferioris Liberi",
+            "english": "Synovial Joints of Free Lower Limb",
+            "turkishDefinition": "Serbest alt ekstremitenin sinovyal eklemleri; kalça ekleminden ayak parmaklarına kadar uzanan sinovyal eklemlerin ortak adı.",
+            "turkishShort": "Serbest alt ekstremitenin sinovyal eklemleri",
+            "roots": "articulatio (eklem) + membrum (uzuv) + inferior (alt) + liber (serbest)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "The synovial joints of the lower limb from the hip joint to the toes.",
+            "ta2Term": "Articulationes Partis Liberae Membri Inferioris"
+        },
+        {
+            "id": 1416,
+            "term": "Zona Orbicularis",
+            "english": "Zona Orbicularis",
+            "turkishDefinition": "Halkasal kuşak; kalça eklemi kapsülünde femur boynunu halka gibi saran lifler.",
+            "turkishShort": "Halkasal kuşak",
+            "roots": "zona (kuşak) + orbiculus (küçük halka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "Circular fibers of the hip joint capsule that encircle the neck of the femur."
+        },
+        {
+            "id": 1417,
+            "term": "Ligamentum Iliofemorale",
+            "english": "Iliofemoral Ligament",
+            "turkishDefinition": "İliofemoral bağ; spina iliaca anterior inferior'dan linea intertrochanterica'ya uzanan ters Y biçimli bağ; kalçanın aşırı ekstansiyonunu sınırlar.",
+            "turkishShort": "İliofemoral bağ",
+            "roots": "ligamentum (bağ) + ilium (kalça yanı) + femur (uyluk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "An inverted Y-shaped ligament from the anterior inferior iliac spine to the intertrochanteric line that limits hip extension."
+        },
+        {
+            "id": 1418,
+            "term": "Pars Transversa (Ligamentum Iliofemorale)",
+            "english": "Transverse Part of Iliofemoral Ligament",
+            "turkishDefinition": "İliofemoral bağın enine bölümü; bağın, linea intertrochanterica'nın üst ucuna doğru uzanan üst demeti.",
+            "turkishShort": "İliofemoral bağın enine bölümü",
+            "roots": "pars (bölüm) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "The upper band of the iliofemoral ligament, running to the upper end of the intertrochanteric line.",
+            "ta2Term": "Pars Transversa Ligamenti Iliofemoralis"
+        },
+        {
+            "id": 1419,
+            "term": "Pars Descendens (Ligamentum Iliofemorale)",
+            "english": "Descending Part of Iliofemoral Ligament",
+            "turkishDefinition": "İliofemoral bağın inen bölümü; bağın, linea intertrochanterica'nın alt bölümüne doğru dikey inen alt demeti.",
+            "turkishShort": "İliofemoral bağın inen bölümü",
+            "roots": "pars (bölüm) + descendens (inen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "The lower band of the iliofemoral ligament, descending to the lower part of the intertrochanteric line.",
+            "ta2Term": "Pars Descendens Ligamenti Iliofemoralis"
+        },
+        {
+            "id": 1420,
+            "term": "Ligamentum Ischiofemorale",
+            "english": "Ischiofemoral Ligament",
+            "turkishDefinition": "İskiofemoral bağ; acetabulum kenarının ischium bölümünden femur boynuna spiral biçimde uzanan arka bağ; kalçanın iç rotasyonunu sınırlar.",
+            "turkishShort": "İskiofemoral bağ",
+            "roots": "ligamentum (bağ) + ischium (oturga, kalça) + femur (uyluk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "A posterior ligament spiraling from the ischial part of the acetabular rim to the femoral neck that limits medial rotation of the hip."
+        },
+        {
+            "id": 1421,
+            "term": "Ligamentum Pubofemorale",
+            "english": "Pubofemoral Ligament",
+            "turkishDefinition": "Pubofemoral bağ; pubisin üst kolundan kalça eklemi kapsülünün alt ön bölümüne uzanan bağ; kalçanın aşırı abdüksiyonunu sınırlar.",
+            "turkishShort": "Pubofemoral bağ",
+            "roots": "ligamentum (bağ) + pubis (ergenlik, kasık) + femur (uyluk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "A ligament from the superior pubic ramus to the lower anterior hip capsule that limits hip abduction."
+        },
+        {
+            "id": 1422,
+            "term": "Ligamentum Transversum Acetabuli",
+            "english": "Transverse Acetabular Ligament",
+            "turkishDefinition": "Asetabulumun enine bağı; incisura acetabuli'yi köprü gibi geçerek acetabulum kenarındaki halkayı tamamlayan bağ.",
+            "turkishShort": "Asetabulumun enine bağı",
+            "roots": "ligamentum (bağ) + transversus (enine) + acetabulum (sirke kabı - şekil benzetmesi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "A ligament bridging the acetabular notch and completing the ring of the acetabular rim."
+        },
+        {
+            "id": 1423,
+            "term": "Ligamentum Meniscofemorale Anterius",
+            "english": "Anterior Meniscofemoral Ligament",
+            "turkishDefinition": "Ön meniskofemoral bağ; dış menisküsün arka boynuzundan femurun iç kondiline, arka çapraz bağın önünden uzanan bağ (Humphrey bağı).",
+            "turkishShort": "Ön meniskofemoral bağ",
+            "roots": "ligamentum (bağ) + meniscus (hilal şeklinde yapı) + femur (uyluk) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A ligament from the posterior horn of the lateral meniscus to the medial femoral condyle, passing in front of the posterior cruciate ligament (ligament of Humphrey)."
+        },
+        {
+            "id": 1424,
+            "term": "Ligamentum Meniscofemorale Posterius",
+            "english": "Posterior Meniscofemoral Ligament",
+            "turkishDefinition": "Arka meniskofemoral bağ; dış menisküsün arka boynuzundan femurun iç kondiline, arka çapraz bağın arkasından uzanan bağ (Wrisberg bağı).",
+            "turkishShort": "Arka meniskofemoral bağ",
+            "roots": "ligamentum (bağ) + meniscus (hilal şeklinde yapı) + femur (uyluk) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A ligament from the posterior horn of the lateral meniscus to the medial femoral condyle, passing behind the posterior cruciate ligament (ligament of Wrisberg)."
+        },
+        {
+            "id": 1425,
+            "term": "Ligamentum Transversum Genus",
+            "english": "Transverse Ligament of Knee",
+            "turkishDefinition": "Dizin enine bağı; iç ve dış menisküsün ön kenarlarını birbirine bağlayan bağ.",
+            "turkishShort": "Dizin enine bağı",
+            "roots": "ligamentum (bağ) + transversus (enine) + genu (diz)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A ligament connecting the anterior margins of the medial and lateral menisci."
+        },
+        {
+            "id": 1426,
+            "term": "Plica Synovialis Infrapatellaris",
+            "english": "Infrapatellar Synovial Fold",
+            "turkishDefinition": "Diz kapağı altı sinovyal kıvrım; infrapatellar yağ yastığından fossa intercondylaris'e uzanan sinovyal zar kıvrımı.",
+            "turkishShort": "Diz kapağı altı sinovyal kıvrım",
+            "roots": "plica (kıvrım) + synovialis (sinovyal) + infra- (altında) + patella (diz kapağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A synovial fold from the infrapatellar fat pad to the intercondylar fossa."
+        },
+        {
+            "id": 1427,
+            "term": "Plicae Alares",
+            "english": "Alar Folds",
+            "turkishDefinition": "Kanat kıvrımları; infrapatellar yağ yastığının iki yanından diz eklemi boşluğuna uzanan sinovyal kıvrımlar.",
+            "turkishShort": "Kanat kıvrımları",
+            "roots": "plica (kıvrım) + ala (kanat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "Synovial folds projecting into the knee joint from either side of the infrapatellar fat pad."
+        },
+        {
+            "id": 1428,
+            "term": "Ligamentum Popliteum Obliquum",
+            "english": "Oblique Popliteal Ligament",
+            "turkishDefinition": "Diz ardının eğik bağı; musculus semimembranosus kirişinden ayrılıp femurun dış kondiline doğru yukarı uzanan bağ; diz kapsülünü arkadan güçlendirir.",
+            "turkishShort": "Diz ardının eğik bağı",
+            "roots": "ligamentum (bağ) + poples (diz ardı) + obliquus (eğik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "An expansion of the semimembranosus tendon running upward to the lateral femoral condyle and reinforcing the knee capsule posteriorly."
+        },
+        {
+            "id": 1429,
+            "term": "Ligamentum Popliteum Arcuatum",
+            "english": "Arcuate Popliteal Ligament",
+            "turkishDefinition": "Diz ardının kavisli bağı; fibula başından başlayıp musculus popliteus kirişinin üzerinden kemer gibi geçen bağ; diz kapsülünün arka dış bölümünü destekler.",
+            "turkishShort": "Diz ardının kavisli bağı",
+            "roots": "ligamentum (bağ) + poples (diz ardı) + arcuatus (kavisli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A ligament from the fibular head that arches over the popliteus tendon and supports the posterolateral knee capsule."
+        },
+        {
+            "id": 1430,
+            "term": "Retinaculum Patellae Mediale",
+            "english": "Medial Patellar Retinaculum",
+            "turkishDefinition": "Diz kapağının iç tutucu bağı; musculus vastus medialis'in kirişinden patellanın iç kenarı boyunca tibiaya uzanan bağ; patellayı iç yandan destekler.",
+            "turkishShort": "Diz kapağının iç tutucu bağı",
+            "roots": "retinaculum (tutucu bağ) + patella (diz kapağı) + medialis (iç yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A fibrous expansion from the vastus medialis tendon along the medial border of the patella to the tibia.",
+            "ta2Term": "Retinaculum Mediale Patellae"
+        },
+        {
+            "id": 1431,
+            "term": "Retinaculum Patellae Laterale",
+            "english": "Lateral Patellar Retinaculum",
+            "turkishDefinition": "Diz kapağının dış tutucu bağı; musculus vastus lateralis'in kirişinden patellanın dış kenarı boyunca tibiaya uzanan bağ; patellayı dış yandan destekler.",
+            "turkishShort": "Diz kapağının dış tutucu bağı",
+            "roots": "retinaculum (tutucu bağ) + patella (diz kapağı) + lateralis (dış yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "A fibrous expansion from the vastus lateralis tendon along the lateral border of the patella to the tibia.",
+            "ta2Term": "Retinaculum Laterale Patellae"
+        },
+        {
+            "id": 1432,
+            "term": "Corpus Adiposum Infrapatellare",
+            "english": "Infrapatellar Fat Pad",
+            "turkishDefinition": "Diz kapağı altı yağ yastığı; patellanın altında, ligamentum patellae'nin arkasında bulunan yağ dokusu (Hoffa yağ yastığı).",
+            "turkishShort": "Diz kapağı altı yağ yastığı",
+            "roots": "corpus (gövde) + adiposus (yağlı) + infra- (altında) + patella (diz kapağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Diz",
+            "englishDefinition": "The fat pad below the patella and behind the patellar ligament (Hoffa's fat pad)."
+        },
+        {
+            "id": 1433,
+            "term": "Ligamentum Capitis Fibulae Anterius",
+            "english": "Anterior Ligament of Fibular Head",
+            "turkishDefinition": "Fibula başının ön bağı; fibula başını tibianın dış kondiline önden bağlayan bağ.",
+            "turkishShort": "Fibula başının ön bağı",
+            "roots": "ligamentum (bağ) + caput (baş) + fibula (kamış kemiği) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Tibia ve Fibula",
+            "englishDefinition": "A ligament joining the front of the fibular head to the lateral tibial condyle.",
+            "ta2Term": "Ligamentum Anterius Capitis Fibulae"
+        },
+        {
+            "id": 1434,
+            "term": "Ligamentum Capitis Fibulae Posterius",
+            "english": "Posterior Ligament of Fibular Head",
+            "turkishDefinition": "Fibula başının arka bağı; fibula başını tibianın dış kondiline arkadan bağlayan bağ.",
+            "turkishShort": "Fibula başının arka bağı",
+            "roots": "ligamentum (bağ) + caput (baş) + fibula (kamış kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Tibia ve Fibula",
+            "englishDefinition": "A ligament joining the back of the fibular head to the lateral tibial condyle.",
+            "ta2Term": "Ligamentum Posterius Capitis Fibulae"
+        },
+        {
+            "id": 1435,
+            "term": "Syndesmosis Tibiofibularis",
+            "english": "Tibiofibular Syndesmosis",
+            "turkishDefinition": "Tibiofibular sindesmoz; tibia ile fibulanın alt uçlarını bağlarla birleştiren fibröz eklem; ayak bileği çatalını bir arada tutar.",
+            "turkishShort": "Tibiofibular sindesmoz",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + tibia (kaval kemiği) + fibula (kamış kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Tibia ve Fibula",
+            "englishDefinition": "The fibrous joint uniting the distal ends of the tibia and fibula and stabilizing the ankle mortise."
+        },
+        {
+            "id": 1436,
+            "term": "Ligamentum Tibiofibulare Anterius",
+            "english": "Anterior Tibiofibular Ligament",
+            "turkishDefinition": "Ön tibiofibular bağ; tibianın alt ucunu dış malleole önden bağlayan bağ; yüksek ayak bileği burkulmalarında zedelenebilir.",
+            "turkishShort": "Ön tibiofibular bağ",
+            "roots": "ligamentum (bağ) + tibia (kaval kemiği) + fibula (kamış kemiği) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Tibia ve Fibula",
+            "englishDefinition": "A ligament joining the distal tibia to the lateral malleolus in front; it may be injured in high ankle sprains."
+        },
+        {
+            "id": 1437,
+            "term": "Ligamentum Tibiofibulare Posterius",
+            "english": "Posterior Tibiofibular Ligament",
+            "turkishDefinition": "Arka tibiofibular bağ; tibianın alt ucunu dış malleole arkadan bağlayan güçlü bağ.",
+            "turkishShort": "Arka tibiofibular bağ",
+            "roots": "ligamentum (bağ) + tibia (kaval kemiği) + fibula (kamış kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Tibia ve Fibula",
+            "englishDefinition": "A strong ligament joining the distal tibia to the lateral malleolus behind."
+        },
+        {
+            "id": 1438,
+            "term": "Ligamentum Deltoideum",
+            "english": "Deltoid Ligament (Medial Ligament of Ankle)",
+            "turkishDefinition": "Deltoid bağ; iç malleolden naviculare, talus ve calcaneus'a yayılan üçgen biçimli güçlü bağ; ayak bileğinin aşırı eversiyonunu sınırlar.",
+            "turkishShort": "Deltoid bağ",
+            "roots": "ligamentum (bağ) + deltoideus (delta harfi şeklinde, üçgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "A strong triangular ligament from the medial malleolus to the navicular, talus and calcaneus that limits eversion.",
+            "ta2Term": "Ligamentum Collaterale Mediale Articulationis Talocruralis"
+        },
+        {
+            "id": 1439,
+            "term": "Pars Tibionavicularis (Ligamentum Deltoideum)",
+            "english": "Tibionavicular Part of Deltoid Ligament",
+            "turkishDefinition": "Deltoid bağın tibionaviküler bölümü; iç malleolden os naviculare'nin pürtüğüne uzanan ön demet.",
+            "turkishShort": "Deltoid bağın tibionaviküler bölümü",
+            "roots": "pars (bölüm) + tibia (kaval kemiği) + naviculare (kayık biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "The anterior band from the medial malleolus to the tuberosity of the navicular.",
+            "ta2Term": "Ligamentum Tibionaviculare"
+        },
+        {
+            "id": 1440,
+            "term": "Pars Tibiocalcanea (Ligamentum Deltoideum)",
+            "english": "Tibiocalcaneal Part of Deltoid Ligament",
+            "turkishDefinition": "Deltoid bağın tibiokalkaneal bölümü; iç malleolden calcaneus'un sustentaculum tali'sine inen demet.",
+            "turkishShort": "Deltoid bağın tibiokalkaneal bölümü",
+            "roots": "pars (bölüm) + tibia (kaval kemiği) + calcaneus (topuk kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "The band from the medial malleolus to the sustentaculum tali of the calcaneus.",
+            "ta2Term": "Ligamentum Calcaneotibiale"
+        },
+        {
+            "id": 1441,
+            "term": "Pars Tibiotalaris Anterior (Ligamentum Deltoideum)",
+            "english": "Anterior Tibiotalar Part of Deltoid Ligament",
+            "turkishDefinition": "Deltoid bağın ön tibiotalar bölümü; iç malleolden talusun iç yüzünün ön bölümüne uzanan demet.",
+            "turkishShort": "Deltoid bağın ön tibiotalar bölümü",
+            "roots": "pars (bölüm) + tibia (kaval kemiği) + talus (aşık kemiği) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "The band from the medial malleolus to the anterior part of the medial surface of the talus.",
+            "ta2Term": "Ligamentum Talotibiale Anterius"
+        },
+        {
+            "id": 1442,
+            "term": "Pars Tibiotalaris Posterior (Ligamentum Deltoideum)",
+            "english": "Posterior Tibiotalar Part of Deltoid Ligament",
+            "turkishDefinition": "Deltoid bağın arka tibiotalar bölümü; iç malleolden talusun iç yüzünün arka bölümüne uzanan kalın demet.",
+            "turkishShort": "Deltoid bağın arka tibiotalar bölümü",
+            "roots": "pars (bölüm) + tibia (kaval kemiği) + talus (aşık kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "The thick band from the medial malleolus to the posterior part of the medial surface of the talus.",
+            "ta2Term": "Ligamentum Talotibiale Posterius"
+        },
+        {
+            "id": 1443,
+            "term": "Ligamentum Collaterale Laterale (Articulatio Talocruralis)",
+            "english": "Lateral Ligament of Ankle",
+            "turkishDefinition": "Ayak bileğinin dış yan bağı; dış malleolden talus ve calcaneus'a uzanan üç bağın ortak adı: ligamentum talofibulare anterius, talofibulare posterius ve calcaneofibulare.",
+            "turkishShort": "Ayak bileğinin dış yan bağı",
+            "roots": "ligamentum (bağ) + collateralis (yan) + lateralis (dış yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "The collective name for the three ligaments from the lateral malleolus to the talus and calcaneus: anterior talofibular, posterior talofibular and calcaneofibular.",
+            "ta2Term": "Ligamentum Collaterale Laterale Articulationis Talocruralis"
+        },
+        {
+            "id": 1444,
+            "term": "Ligamentum Talofibulare Anterius",
+            "english": "Anterior Talofibular Ligament (ATFL)",
+            "turkishDefinition": "Ön talofibular bağ; dış malleolden öne, talus boynuna uzanan bağ; ayak bileği burkulmalarında en sık yaralanan bağdır.",
+            "turkishShort": "Ön talofibular bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + fibula (kamış kemiği) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "A ligament from the lateral malleolus forward to the neck of the talus; the ligament most often injured in ankle sprains."
+        },
+        {
+            "id": 1445,
+            "term": "Ligamentum Talofibulare Posterius",
+            "english": "Posterior Talofibular Ligament (PTFL)",
+            "turkishDefinition": "Arka talofibular bağ; dış malleolden talusun arka çıkıntısına uzanan bağ; dış yan bağların en güçlüsüdür.",
+            "turkishShort": "Arka talofibular bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + fibula (kamış kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "A ligament from the lateral malleolus to the posterior process of the talus; the strongest of the lateral ligaments."
+        },
+        {
+            "id": 1446,
+            "term": "Ligamentum Calcaneofibulare",
+            "english": "Calcaneofibular Ligament (CFL)",
+            "turkishDefinition": "Kalkaneofibular bağ; dış malleolden calcaneus'un dış yüzüne inen bağ; hem talokrural hem subtalar eklemi çaprazlar.",
+            "turkishShort": "Kalkaneofibular bağ",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + fibula (kamış kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak Bileği",
+            "englishDefinition": "A ligament from the lateral malleolus down to the lateral surface of the calcaneus, crossing both the ankle and subtalar joints."
+        },
+        {
+            "id": 1447,
+            "term": "Articulationes Pedis",
+            "english": "Joints of Foot",
+            "turkishDefinition": "Ayak eklemleri; ayak kemikleri arasındaki eklemlerin ortak adı.",
+            "turkishShort": "Ayak eklemleri",
+            "roots": "articulatio (eklem) + pes (ayak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The collective name for the joints between the bones of the foot."
+        },
+        {
+            "id": 1448,
+            "term": "Ligamentum Talocalcaneum Laterale",
+            "english": "Lateral Talocalcaneal Ligament",
+            "turkishDefinition": "Dış talokalkaneal bağ; talusun dış çıkıntısından calcaneus'un dış yüzüne uzanan kısa bağ.",
+            "turkishShort": "Dış talokalkaneal bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + calcaneus (topuk kemiği) + lateralis (dış yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A short ligament from the lateral process of the talus to the lateral surface of the calcaneus."
+        },
+        {
+            "id": 1449,
+            "term": "Ligamentum Talocalcaneum Mediale",
+            "english": "Medial Talocalcaneal Ligament",
+            "turkishDefinition": "İç talokalkaneal bağ; talusun arka çıkıntısındaki iç tümsekten calcaneus'un sustentaculum tali'sine uzanan bağ.",
+            "turkishShort": "İç talokalkaneal bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + calcaneus (topuk kemiği) + medialis (iç yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament from the medial tubercle of the talus to the sustentaculum tali of the calcaneus."
+        },
+        {
+            "id": 1450,
+            "term": "Ligamentum Talocalcaneum Posterius",
+            "english": "Posterior Talocalcaneal Ligament",
+            "turkishDefinition": "Arka talokalkaneal bağ; talusun arka çıkıntısını calcaneus'un üst yüzüne bağlayan kısa bağ.",
+            "turkishShort": "Arka talokalkaneal bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + calcaneus (topuk kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A short ligament joining the posterior process of the talus to the upper surface of the calcaneus."
+        },
+        {
+            "id": 1451,
+            "term": "Articulatio Tarsi Transversa",
+            "english": "Transverse Tarsal Joint (Chopart Joint)",
+            "turkishDefinition": "Enine tarsal eklem; talus-naviculare ve calcaneus-cuboideum eklemlerinin birlikte oluşturduğu eklem hattı (Chopart eklemi).",
+            "turkishShort": "Enine tarsal eklem",
+            "roots": "articulatio (eklem) + tarsus (ayak bileği kemikleri) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The combined talonavicular and calcaneocuboid joints, acting as one joint line (Chopart joint).",
+            "ta2Term": "Articulatio Transversa Tarsi"
+        },
+        {
+            "id": 1452,
+            "term": "Ligamentum Calcaneonaviculare Plantare",
+            "english": "Plantar Calcaneonavicular Ligament (Spring Ligament)",
+            "turkishDefinition": "Taban kalkaneonaviküler bağı; calcaneus'un sustentaculum tali'sinden os naviculare'ye uzanan bağ (spring ligament); talus başını ve iç uzunlamasına ayak kavisini destekler.",
+            "turkishShort": "Taban kalkaneonaviküler bağı",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + naviculare (kayık biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament from the sustentaculum tali to the navicular that supports the head of the talus and the medial longitudinal arch."
+        },
+        {
+            "id": 1453,
+            "term": "Articulatio Cuneonavicularis",
+            "english": "Cuneonavicular Joint",
+            "turkishDefinition": "Kuneonaviküler eklem; os naviculare ile üç kama kemiği (ossa cuneiformia) arasındaki eklem.",
+            "turkishShort": "Kuneonaviküler eklem",
+            "roots": "articulatio (eklem) + cuneiforme (kama biçimli) + naviculare (kayık biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The joint between the navicular and the three cuneiform bones."
+        },
+        {
+            "id": 1454,
+            "term": "Articulationes Intercuneiformes",
+            "english": "Intercuneiform Joints",
+            "turkishDefinition": "Kama kemikleri arası eklemler; komşu ossa cuneiformia arasındaki eklemler.",
+            "turkishShort": "Kama kemikleri arası eklemler",
+            "roots": "articulatio (eklem) + inter- (arasında) + cuneiforme (kama biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The joints between adjacent cuneiform bones."
+        },
+        {
+            "id": 1455,
+            "term": "Ligamenta Tarsi",
+            "english": "Tarsal Ligaments",
+            "turkishDefinition": "Tarsal bağlar; ayak bileği kemiklerini (ossa tarsi) birbirine bağlayan bağların ortak adı.",
+            "turkishShort": "Tarsal bağlar",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The collective name for the ligaments connecting the tarsal bones."
+        },
+        {
+            "id": 1456,
+            "term": "Ligamenta Tarsi Interossea",
+            "english": "Tarsal Interosseous Ligaments",
+            "turkishDefinition": "Kemikler arası tarsal bağlar; tarsal kemiklerin karşılıklı yüzleri arasında uzanan bağların ortak adı.",
+            "turkishShort": "Kemikler arası tarsal bağlar",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The ligaments running between the facing surfaces of the tarsal bones."
+        },
+        {
+            "id": 1457,
+            "term": "Ligamentum Talocalcaneum Interosseum",
+            "english": "Talocalcaneal Interosseous Ligament",
+            "turkishDefinition": "Kemikler arası talokalkaneal bağ; canalis tarsi bölgesinde talus ile calcaneus'u birbirine bağlayan güçlü bağ.",
+            "turkishShort": "Kemikler arası talokalkaneal bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + calcaneus (topuk kemiği) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A strong ligament in the region of the tarsal canal joining the talus and calcaneus."
+        },
+        {
+            "id": 1458,
+            "term": "Ligamentum Cuneocuboideum Interosseum",
+            "english": "Cuneocuboid Interosseous Ligament",
+            "turkishDefinition": "Kemikler arası kuneokuboid bağ; os cuneiforme laterale ile os cuboideum'un karşılıklı yüzlerini bağlayan bağ.",
+            "turkishShort": "Kemikler arası kuneokuboid bağ",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + cuboideum (küp biçimli) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the facing surfaces of the lateral cuneiform and the cuboid."
+        },
+        {
+            "id": 1459,
+            "term": "Ligamenta Intercuneiformia Interossea",
+            "english": "Intercuneiform Interosseous Ligaments",
+            "turkishDefinition": "Kama kemiklerini içten bağlayan bağlar; komşu ossa cuneiformia'nın karşılıklı yüzleri arasında uzanan bağlar.",
+            "turkishShort": "Kama kemiklerini içten bağlayan bağlar",
+            "roots": "ligamentum (bağ) + inter- (arasında) + cuneiforme (kama biçimli) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments between the facing surfaces of adjacent cuneiform bones."
+        },
+        {
+            "id": 1460,
+            "term": "Ligamenta Tarsi Dorsalia",
+            "english": "Dorsal Tarsal Ligaments",
+            "turkishDefinition": "Sırt tarsal bağları; tarsal kemikleri ayak sırtı tarafında birbirine bağlayan bağların ortak adı.",
+            "turkishShort": "Sırt tarsal bağları",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The ligaments connecting the tarsal bones on the dorsal side of the foot."
+        },
+        {
+            "id": 1461,
+            "term": "Ligamentum Talonaviculare",
+            "english": "Talonavicular Ligament",
+            "turkishDefinition": "Talonaviküler bağ; talus boynundan os naviculare'nin sırt yüzüne uzanan geniş, ince bağ.",
+            "turkishShort": "Talonaviküler bağ",
+            "roots": "ligamentum (bağ) + talus (aşık kemiği) + naviculare (kayık biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A broad, thin ligament from the neck of the talus to the dorsal surface of the navicular."
+        },
+        {
+            "id": 1462,
+            "term": "Ligamenta Intercuneiformia Dorsalia",
+            "english": "Dorsal Intercuneiform Ligaments",
+            "turkishDefinition": "Kama kemikleri arası sırt bağları; komşu ossa cuneiformia'yı ayak sırtı tarafında bağlayan bağlar.",
+            "turkishShort": "Kama kemikleri arası sırt bağları",
+            "roots": "ligamentum (bağ) + inter- (arasında) + cuneiforme (kama biçimli) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining adjacent cuneiform bones on the dorsal side."
+        },
+        {
+            "id": 1463,
+            "term": "Ligamentum Cuneocuboideum Dorsale",
+            "english": "Dorsal Cuneocuboid Ligament",
+            "turkishDefinition": "Sırt kuneokuboid bağı; os cuneiforme laterale ile os cuboideum'u ayak sırtı tarafında bağlayan bağ.",
+            "turkishShort": "Sırt kuneokuboid bağı",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + cuboideum (küp biçimli) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the lateral cuneiform and the cuboid on the dorsal side."
+        },
+        {
+            "id": 1464,
+            "term": "Ligamentum Cuboideonaviculare Dorsale",
+            "english": "Dorsal Cuboideonavicular Ligament",
+            "turkishDefinition": "Sırt kuboideonaviküler bağı; os cuboideum ile os naviculare'yi ayak sırtı tarafında bağlayan bağ.",
+            "turkishShort": "Sırt kuboideonaviküler bağı",
+            "roots": "ligamentum (bağ) + cuboideum (küp biçimli) + naviculare (kayık biçimli) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the cuboid and the navicular on the dorsal side."
+        },
+        {
+            "id": 1465,
+            "term": "Ligamentum Bifurcatum",
+            "english": "Bifurcate Ligament",
+            "turkishDefinition": "Çatallı bağ; calcaneus'un üst yüzünden başlayıp Y biçiminde os naviculare ve os cuboideum'a ayrılan bağ.",
+            "turkishShort": "Çatallı bağ",
+            "roots": "ligamentum (bağ) + bi- (iki) + furca (çatal)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A Y-shaped ligament from the upper surface of the calcaneus dividing toward the navicular and the cuboid."
+        },
+        {
+            "id": 1466,
+            "term": "Ligamentum Calcaneonaviculare",
+            "english": "Calcaneonavicular Ligament",
+            "turkishDefinition": "Kalkaneonaviküler bağ; çatallı bağın (ligamentum bifurcatum) os naviculare'ye uzanan iç kolu.",
+            "turkishShort": "Kalkaneonaviküler bağ",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + naviculare (kayık biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The medial limb of the bifurcate ligament, reaching the navicular."
+        },
+        {
+            "id": 1467,
+            "term": "Ligamentum Calcaneocuboideum",
+            "english": "Calcaneocuboid Ligament",
+            "turkishDefinition": "Kalkaneokuboid bağ; çatallı bağın (ligamentum bifurcatum) os cuboideum'a uzanan dış kolu.",
+            "turkishShort": "Kalkaneokuboid bağ",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + cuboideum (küp biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The lateral limb of the bifurcate ligament, reaching the cuboid."
+        },
+        {
+            "id": 1468,
+            "term": "Ligamenta Cuneonavicularia Dorsalia",
+            "english": "Dorsal Cuneonavicular Ligaments",
+            "turkishDefinition": "Sırt kuneonaviküler bağları; os naviculare'yi üç kama kemiğine ayak sırtı tarafında bağlayan bağlar.",
+            "turkishShort": "Sırt kuneonaviküler bağları",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + naviculare (kayık biçimli) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the navicular to the three cuneiform bones on the dorsal side."
+        },
+        {
+            "id": 1469,
+            "term": "Ligamentum Calcaneocuboideum Dorsale",
+            "english": "Dorsal Calcaneocuboid Ligament",
+            "turkishDefinition": "Sırt kalkaneokuboid bağı; calcaneus ile os cuboideum'u ayak sırtı tarafında bağlayan bağ.",
+            "turkishShort": "Sırt kalkaneokuboid bağı",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + cuboideum (küp biçimli) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the calcaneus and the cuboid on the dorsal side."
+        },
+        {
+            "id": 1470,
+            "term": "Ligamenta Tarsi Plantaria",
+            "english": "Plantar Tarsal Ligaments",
+            "turkishDefinition": "Taban tarsal bağları; tarsal kemikleri ayak tabanı tarafında birbirine bağlayan bağların ortak adı.",
+            "turkishShort": "Taban tarsal bağları",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The ligaments connecting the tarsal bones on the plantar side of the foot."
+        },
+        {
+            "id": 1471,
+            "term": "Ligamentum Plantare Longum",
+            "english": "Long Plantar Ligament",
+            "turkishDefinition": "Uzun taban bağı; calcaneus'un alt yüzünden os cuboideum'a ve metatars tabanlarına uzanan bağ; dış uzunlamasına ayak kavisini destekler.",
+            "turkishShort": "Uzun taban bağı",
+            "roots": "ligamentum (bağ) + planta (ayak tabanı) + longus (uzun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament from the plantar surface of the calcaneus to the cuboid and the metatarsal bases that supports the lateral longitudinal arch."
+        },
+        {
+            "id": 1472,
+            "term": "Ligamentum Calcaneocuboideum Plantare",
+            "english": "Plantar Calcaneocuboid Ligament (Short Plantar Ligament)",
+            "turkishDefinition": "Taban kalkaneokuboid bağı; calcaneus ile os cuboideum'u tabanda bağlayan kısa, güçlü bağ (kısa taban bağı); uzun taban bağının derininde yer alır.",
+            "turkishShort": "Taban kalkaneokuboid bağı",
+            "roots": "ligamentum (bağ) + calcaneus (topuk kemiği) + cuboideum (küp biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A short, strong ligament joining the calcaneus and the cuboid, lying deep to the long plantar ligament."
+        },
+        {
+            "id": 1473,
+            "term": "Ligamenta Cuneonavicularia Plantaria",
+            "english": "Plantar Cuneonavicular Ligaments",
+            "turkishDefinition": "Taban kuneonaviküler bağları; os naviculare'yi üç kama kemiğine ayak tabanı tarafında bağlayan bağlar.",
+            "turkishShort": "Taban kuneonaviküler bağları",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + naviculare (kayık biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the navicular to the three cuneiform bones on the plantar side."
+        },
+        {
+            "id": 1474,
+            "term": "Ligamentum Cuboideonaviculare Plantare",
+            "english": "Plantar Cuboideonavicular Ligament",
+            "turkishDefinition": "Taban kuboideonaviküler bağı; os cuboideum ile os naviculare'yi ayak tabanı tarafında bağlayan bağ.",
+            "turkishShort": "Taban kuboideonaviküler bağı",
+            "roots": "ligamentum (bağ) + cuboideum (küp biçimli) + naviculare (kayık biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the cuboid and the navicular on the plantar side."
+        },
+        {
+            "id": 1475,
+            "term": "Ligamenta Intercuneiformia Plantaria",
+            "english": "Plantar Intercuneiform Ligaments",
+            "turkishDefinition": "Kama kemikleri arası taban bağları; komşu ossa cuneiformia'yı ayak tabanı tarafında bağlayan bağlar.",
+            "turkishShort": "Kama kemikleri arası taban bağları",
+            "roots": "ligamentum (bağ) + inter- (arasında) + cuneiforme (kama biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining adjacent cuneiform bones on the plantar side."
+        },
+        {
+            "id": 1476,
+            "term": "Ligamentum Cuneocuboideum Plantare",
+            "english": "Plantar Cuneocuboid Ligament",
+            "turkishDefinition": "Taban kuneokuboid bağı; os cuneiforme laterale ile os cuboideum'u ayak tabanı tarafında bağlayan bağ.",
+            "turkishShort": "Taban kuneokuboid bağı",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + cuboideum (küp biçimli) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A ligament joining the lateral cuneiform and the cuboid on the plantar side."
+        },
+        {
+            "id": 1477,
+            "term": "Ligamenta Tarsometatarsalia Dorsalia",
+            "english": "Dorsal Tarsometatarsal Ligaments",
+            "turkishDefinition": "Sırt tarsometatarsal bağları; ossa cuneiformia ve os cuboideum'u metatars tabanlarına ayak sırtı tarafında bağlayan bağlar.",
+            "turkishShort": "Sırt tarsometatarsal bağları",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri) + metatarsus (ayak tarağı) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the cuneiforms and cuboid to the metatarsal bases on the dorsal side.",
+            "ta2Term": "Ligamenta Tarsometatarsea Dorsalia"
+        },
+        {
+            "id": 1478,
+            "term": "Ligamenta Tarsometatarsalia Plantaria",
+            "english": "Plantar Tarsometatarsal Ligaments",
+            "turkishDefinition": "Taban tarsometatarsal bağları; ossa cuneiformia ve os cuboideum'u metatars tabanlarına ayak tabanı tarafında bağlayan bağlar.",
+            "turkishShort": "Taban tarsometatarsal bağları",
+            "roots": "ligamentum (bağ) + tarsus (ayak bileği kemikleri) + metatarsus (ayak tarağı) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the cuneiforms and cuboid to the metatarsal bases on the plantar side.",
+            "ta2Term": "Ligamenta Tarsometatarsea Plantaria"
+        },
+        {
+            "id": 1479,
+            "term": "Ligamenta Cuneometatarsalia Interossea",
+            "english": "Cuneometatarsal Interosseous Ligaments",
+            "turkishDefinition": "Kemikler arası kuneometatarsal bağlar; ossa cuneiformia ile metatars tabanları arasında uzanan bağlar; os cuneiforme mediale ile 2. metatars arasındaki güçlü bağ Lisfranc bağı olarak bilinir.",
+            "turkishShort": "Kemikler arası kuneometatarsal bağlar",
+            "roots": "ligamentum (bağ) + cuneiforme (kama biçimli) + metatarsus (ayak tarağı) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments between the cuneiforms and the metatarsal bases; the strong one from the medial cuneiform to the second metatarsal is known as the Lisfranc ligament.",
+            "ta2Term": "Ligamenta Cuneometatarsea Interossea"
+        },
+        {
+            "id": 1480,
+            "term": "Articulationes Intermetatarsales",
+            "english": "Intermetatarsal Joints",
+            "turkishDefinition": "Metatarslar arası eklemler; komşu metatars kemiklerinin tabanları arasındaki eklemler.",
+            "turkishShort": "Metatarslar arası eklemler",
+            "roots": "articulatio (eklem) + inter- (arasında) + metatarsus (ayak tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The joints between the bases of adjacent metatarsal bones.",
+            "ta2Term": "Articulationes Intermetatarseae"
+        },
+        {
+            "id": 1481,
+            "term": "Ligamenta Metatarsalia Interossea",
+            "english": "Metatarsal Interosseous Ligaments",
+            "turkishDefinition": "Kemikler arası metatarsal bağlar; metatars tabanlarının karşılıklı yüzleri arasında uzanan bağlar.",
+            "turkishShort": "Kemikler arası metatarsal bağlar",
+            "roots": "ligamentum (bağ) + metatarsus (ayak tarağı) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments between the facing surfaces of the metatarsal bases.",
+            "ta2Term": "Ligamenta Metatarsea Interossea"
+        },
+        {
+            "id": 1482,
+            "term": "Ligamenta Metatarsalia Dorsalia",
+            "english": "Dorsal Metatarsal Ligaments",
+            "turkishDefinition": "Sırt metatarsal bağları; metatars tabanlarını ayak sırtı tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Sırt metatarsal bağları",
+            "roots": "ligamentum (bağ) + metatarsus (ayak tarağı) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the metatarsal bases on the dorsal side.",
+            "ta2Term": "Ligamenta Metatarsea Dorsalia"
+        },
+        {
+            "id": 1483,
+            "term": "Ligamenta Metatarsalia Plantaria",
+            "english": "Plantar Metatarsal Ligaments",
+            "turkishDefinition": "Taban metatarsal bağları; metatars tabanlarını ayak tabanı tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Taban metatarsal bağları",
+            "roots": "ligamentum (bağ) + metatarsus (ayak tarağı) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining the metatarsal bases on the plantar side.",
+            "ta2Term": "Ligamenta Metatarsea Plantaria"
+        },
+        {
+            "id": 1484,
+            "term": "Spatia Interossea Metatarsi",
+            "english": "Intermetatarsal Spaces",
+            "turkishDefinition": "Metatarslar arası boşluklar; komşu metatars kemiklerinin gövdeleri arasındaki dört aralık; musculi interossei burada yer alır.",
+            "turkishShort": "Metatarslar arası boşluklar",
+            "roots": "spatium (aralık, boşluk) + interosseus (kemikler arası) + metatarsus (ayak tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "The four spaces between the shafts of adjacent metatarsal bones, occupied by the interosseous muscles."
+        },
+        {
+            "id": 1485,
+            "term": "Ligamenta Collateralia (Articulationes Metatarsophalangeales)",
+            "english": "Collateral Ligaments of Metatarsophalangeal Joints",
+            "turkishDefinition": "Metatarsofalangeal eklemlerin yan bağları; metatars başlarını proksimal falanksların tabanlarına iki yandan bağlayan güçlü bağlar.",
+            "turkishShort": "Metatarsofalangeal eklemlerin yan bağları",
+            "roots": "ligamentum (bağ) + collateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Strong ligaments on both sides of each metatarsophalangeal joint, from the metatarsal head to the base of the proximal phalanx.",
+            "ta2Term": "Ligamenta Metatarsophalangea Collateralia"
+        },
+        {
+            "id": 1486,
+            "term": "Ligamenta Plantaria (Articulationes Metatarsophalangeales)",
+            "english": "Plantar Ligaments of Metatarsophalangeal Joints",
+            "turkishDefinition": "Metatarsofalangeal eklemlerin taban bağları; bu eklemleri taban tarafında destekleyen kalın, fibrokartilaj yapılı bağlar (plantar plak).",
+            "turkishShort": "Metatarsofalangeal eklemlerin taban bağları",
+            "roots": "ligamentum (bağ) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Thick fibrocartilaginous ligaments supporting the plantar side of the metatarsophalangeal joints (plantar plates).",
+            "ta2Term": "Ligamenta Metatarsophalangea Plantaria"
+        },
+        {
+            "id": 1487,
+            "term": "Ligamentum Metatarsale Transversum Profundum",
+            "english": "Deep Transverse Metatarsal Ligament",
+            "turkishDefinition": "Derin enine metatarsal bağ; beş metatars başını, taban bağları aracılığıyla birbirine bağlayan enine bağ.",
+            "turkishShort": "Derin enine metatarsal bağ",
+            "roots": "ligamentum (bağ) + metatarsus (ayak tarağı) + transversus (enine) + profundus (derin)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "A transverse ligament connecting the heads of all five metatarsals through the plantar ligaments.",
+            "ta2Term": "Ligamentum Metatarseum Transversum Profundum"
+        },
+        {
+            "id": 1488,
+            "term": "Ligamenta Collateralia (Articulationes Interphalangeales Pedis)",
+            "english": "Collateral Ligaments of Interphalangeal Joints of Foot",
+            "turkishDefinition": "Ayak interfalangeal eklemlerinin yan bağları; ayak parmaklarında komşu falanksları iki yandan bağlayan bağlar.",
+            "turkishShort": "Ayak interfalangeal eklemlerinin yan bağları",
+            "roots": "ligamentum (bağ) + collateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Ligaments joining adjacent phalanges of the toes on both sides.",
+            "ta2Term": "Ligamenta Interphalangea Collateralia Pedis"
+        },
+        {
+            "id": 1489,
+            "term": "Ligamenta Plantaria (Articulationes Interphalangeales Pedis)",
+            "english": "Plantar Ligaments of Interphalangeal Joints of Foot",
+            "turkishDefinition": "Ayak interfalangeal eklemlerinin taban bağları; ayak parmaklarında falankslar arası eklemleri taban tarafında destekleyen kalın bağlar.",
+            "turkishShort": "Ayak interfalangeal eklemlerinin taban bağları",
+            "roots": "ligamentum (bağ) + planta (ayak tabanı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Ayak",
+            "englishDefinition": "Thick ligaments supporting the plantar side of the interphalangeal joints of the toes.",
+            "ta2Term": "Ligamenta Interphalangea Plantaria"
+        },
+        {
+            "id": 1490,
+            "term": "Juncturae Membri Inferioris",
+            "english": "Joints of Lower Limb",
+            "turkishDefinition": "Alt ekstremite eklemleri; pelvis kuşağının ve serbest alt ekstremitenin bütün eklemlerinin ortak adı.",
+            "turkishShort": "Alt ekstremite eklemleri",
+            "roots": "junctura (eklem) + membrum (uzuv) + inferior (alt)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The collective name for all joints of the pelvic girdle and the free lower limb."
+        },
+        {
+            "id": 1491,
+            "term": "Juncturae Cinguli Pelvici",
+            "english": "Joints of Pelvic Girdle",
+            "turkishDefinition": "Pelvis kuşağı eklemleri; symphysis pubica, sakroiliak eklem ve pelvis kuşağındaki fibröz bağlantıların ortak adı.",
+            "turkishShort": "Pelvis kuşağı eklemleri",
+            "roots": "junctura (eklem) + cingulum (kuşak) + pelvis (leğen, havza)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Pelvis",
+            "englishDefinition": "The collective name for the pubic symphysis, the sacroiliac joint and the fibrous joints of the pelvic girdle."
+        },
+        {
+            "id": 1492,
+            "term": "Juncturae Membri Inferioris Liberi",
+            "english": "Joints of Free Lower Limb",
+            "turkishDefinition": "Serbest alt ekstremite eklemleri; kalçadan ayak parmaklarına kadar bütün eklemlerin ortak adı; sinovyal eklemlerin yanında tibiofibular sindesmoz gibi fibröz eklemleri de kapsar.",
+            "turkishShort": "Serbest alt ekstremite eklemleri",
+            "roots": "junctura (eklem) + membrum (uzuv) + inferior (alt) + liber (serbest)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "lower_extremity_joints",
+            "group": "Kalça",
+            "englishDefinition": "The collective name for all joints from the hip to the toes, including fibrous joints such as the tibiofibular syndesmosis.",
+            "ta2Term": "Juncturae Partis Liberae Membri Inferioris"
         }
     ],
     "head_and_neck_joints": [
