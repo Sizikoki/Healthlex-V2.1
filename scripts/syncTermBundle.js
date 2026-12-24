@@ -18,9 +18,12 @@ function formatTerms(terms) {
  * Merges terms into medicalTerms.js and updates termCount.json.
  * @param {Array<Object>|string} termsOrFilePath - Array of term objects or path to a JSON file
  * @param {number} [totalCount] - Optional total count from Firestore
+ * @param {{ medicalTermsPath?: string, termCountPath?: string }} [paths] - Optional file overrides (dry runs)
  * @returns {{ added: number, totalInBundle: number }}
  */
-function syncTermsToBundle(termsOrFilePath, totalCount = null) {
+function syncTermsToBundle(termsOrFilePath, totalCount = null, paths = {}) {
+  const medicalTermsPath = paths.medicalTermsPath || MEDICAL_TERMS_PATH;
+  const termCountPath = paths.termCountPath || TERM_COUNT_PATH;
   let terms = [];
   if (typeof termsOrFilePath === 'string') {
     const fullPath = path.isAbsolute(termsOrFilePath) ? termsOrFilePath : path.resolve(process.cwd(), termsOrFilePath);
@@ -39,7 +42,7 @@ function syncTermsToBundle(termsOrFilePath, totalCount = null) {
     return { added: 0, totalInBundle: 0 };
   }
 
-  let content = fs.readFileSync(MEDICAL_TERMS_PATH, 'utf8');
+  let content = fs.readFileSync(medicalTermsPath, 'utf8');
 
   // Extract all existing IDs from medicalTerms.js
   const existingIds = new Set();
@@ -70,16 +73,16 @@ function syncTermsToBundle(termsOrFilePath, totalCount = null) {
       let startIdx = content.indexOf(keyPattern);
       if (startIdx === -1) {
         // Automatically create new subcategory array in medicalTermsData
-        const objEndPattern = '};\n\n// Get all terms';
-        const objEndIdx = content.indexOf(objEndPattern);
-        if (objEndIdx !== -1) {
+        // (line endings may be LF or CRLF)
+        const objEnd = /\](\s*\};\r?\n\r?\n\/\/ Get all terms)/.exec(content);
+        if (objEnd) {
+          const insertAt = objEnd.index + 1;
           const insertSubcat = `,\n    "${subcat}": [\n    ]`;
-          content = content.slice(0, objEndIdx) + insertSubcat + content.slice(objEndIdx);
+          content = content.slice(0, insertAt) + insertSubcat + content.slice(insertAt);
           startIdx = content.indexOf(keyPattern);
           console.log(`✨ [syncTermBundle] Created new subcategory array "${subcat}" in medicalTermsData.`);
         } else {
-          console.warn(`⚠️ [syncTermBundle] Subcategory "${subcat}" not found in medicalTerms.js! Skipping ${subcatTerms.length} terms.`);
-          continue;
+          throw new Error(`[syncTermBundle] Subcategory "${subcat}" could not be created in medicalTerms.js; nothing was written.`);
         }
       }
 
@@ -98,8 +101,7 @@ function syncTermsToBundle(termsOrFilePath, totalCount = null) {
       }
 
       if (endIdx === -1) {
-        console.warn(`⚠️ [syncTermBundle] Could not locate closing bracket for subcategory "${subcat}"!`);
-        continue;
+        throw new Error(`[syncTermBundle] Could not locate closing bracket for subcategory "${subcat}"; nothing was written.`);
       }
 
       // Check if array has elements before the closing bracket
@@ -110,7 +112,7 @@ function syncTermsToBundle(termsOrFilePath, totalCount = null) {
       content = content.slice(0, endIdx) + formatted + content.slice(endIdx);
     }
 
-    fs.writeFileSync(MEDICAL_TERMS_PATH, content, 'utf8');
+    fs.writeFileSync(medicalTermsPath, content, 'utf8');
     console.log(`✅ [syncTermBundle] Successfully merged ${termsToAdd.length} terms into medicalTerms.js!`);
   }
 
@@ -125,7 +127,7 @@ function syncTermsToBundle(termsOrFilePath, totalCount = null) {
     totalTerms: countToSave,
     lastUpdated: new Date().toISOString()
   };
-  fs.writeFileSync(TERM_COUNT_PATH, JSON.stringify(countData, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(termCountPath, JSON.stringify(countData, null, 2) + '\n', 'utf8');
   console.log(`⚡ [syncTermBundle] termCount.json updated -> totalTerms: ${countToSave}`);
 
   return { added: termsToAdd.length, totalInBundle };

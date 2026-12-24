@@ -37,6 +37,16 @@ export const CATEGORY_GROUP_ORDER = {
     'Tibia',
     'Fibula',
     'Ossa Pedis'
+  ],
+  lower_extremity_muscles: [
+    'Kalça Kasları',
+    'Uyluk Ön Grup Kasları',
+    'Uyluk İç Grup Kasları',
+    'Uyluk Arka Grup Kasları',
+    'Bacak Ön ve Dış Grup Kasları',
+    'Bacak Arka Grup Kasları',
+    'Ayak Kasları',
+    'Fasya, Geçit ve Kiriş Yapıları'
   ]
 };
 
