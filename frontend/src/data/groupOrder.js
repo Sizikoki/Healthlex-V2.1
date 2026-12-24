@@ -50,14 +50,17 @@ export const CATEGORY_GROUP_ORDER = {
   ],
   lower_extremity_joints: ['Pelvis', 'Kalça', 'Diz', 'Tibia ve Fibula', 'Ayak Bileği', 'Ayak'],
   upper_extremity_joints: ['Omuz Kuşağı', 'Omuz', 'Dirsek', 'Önkol', 'El Bileği', 'El'],
-  joint_structures: ['Genel Kavramlar', 'Fibröz Eklemler', 'Kıkırdak ve Kemik Birleşmeleri', 'Sinovyal Eklem Tipleri', 'Sinovyal Eklem Yapıları']
+  joint_structures: ['Genel Kavramlar', 'Fibröz Eklemler', 'Kıkırdak ve Kemik Birleşmeleri', 'Sinovyal Eklem Tipleri', 'Sinovyal Eklem Yapıları'],
+  spine_joints: ['Omurga', 'Göğüs Kafesi Geneli', 'Kaburga ve Omur', 'Sternum ve Kaburga'],
+  trunk_muscles: ['Göğüs', 'Diyafram', 'Karın', 'Karın Fasyaları', 'Sırt', 'Pelvis Tabanı', 'Perine']
 };
 
 /** Genel başlık terimleri: listede ve kendi gruplarında ID sırasından bağımsız olarak en üstte gösterilir. */
 export const CATEGORY_LEAD_IDS = {
   lower_extremity_joints: [1490, 1491, 1492, 1415, 1447],
   upper_extremity_joints: [1494, 1495, 1509, 1510, 1523],
-  spine_joints: [1493]
+  spine_joints: [1493, 1600],
+  trunk_muscles: [1625, 1638, 1651, 1664, 1709]
 };
 
 export function sortLeadTerms(terms, categoryId) {

@@ -31,7 +31,7 @@ export const translations = {
 
     // Kategori Etiketleri
     movementSystem: "Hareket Sistemi",
-    spineJoints: "Omurga Eklemleri",
+    spineJoints: "Omurga ve Göğüs Kafesi Eklemleri",
     lowerExtremityJoints: "Alt Ekstremite Eklemleri",
     headAndNeckJoints: "Kafa ve Boyun Eklemleri",
     headAndNeckMuscles: "Baş ve Boyun Kasları",
@@ -420,7 +420,7 @@ export const translations = {
 
     // Kategori Etiketleri
     movementSystem: "Movement System",
-    spineJoints: "Spine Joints",
+    spineJoints: "Spine and Thoracic Joints",
     lowerExtremityJoints: "Lower Extremity Joints",
     headAndNeckJoints: "Head and Neck Joints",
     headAndNeckMuscles: "Head and Neck Muscles",

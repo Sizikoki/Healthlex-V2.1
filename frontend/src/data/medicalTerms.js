@@ -5952,7 +5952,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 153,
@@ -5970,7 +5971,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 154,
@@ -5988,7 +5990,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 155,
@@ -6006,7 +6009,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 156,
@@ -6024,7 +6028,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 157,
@@ -6042,7 +6047,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 158,
@@ -6060,7 +6066,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 159,
@@ -6078,7 +6085,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 160,
@@ -6096,7 +6104,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 161,
@@ -6114,7 +6123,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 162,
@@ -6132,7 +6142,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 164,
@@ -6150,7 +6161,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         },
         {
             "id": 167,
@@ -6168,7 +6180,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omurga"
         }
     ,
         {
@@ -6182,7 +6195,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "spine_joints",
             "englishDefinition": "The fibrous joints in which the vertebrae are united by ligaments.",
-            "ta2Term": "Juncturae Fibrosae Columnae Vertebralis"
+            "ta2Term": "Juncturae Fibrosae Columnae Vertebralis",
+            "group": "Omurga"
         },
         {
             "id": 1383,
@@ -6194,7 +6208,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "Ligaments joining adjacent transverse processes; they limit lateral flexion to the opposite side."
+            "englishDefinition": "Ligaments joining adjacent transverse processes; they limit lateral flexion to the opposite side.",
+            "group": "Omurga"
         },
         {
             "id": 1384,
@@ -6206,7 +6221,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "A strong midline ligament from the external occipital protuberance to the C7 spinous process that supports the head."
+            "englishDefinition": "A strong midline ligament from the external occipital protuberance to the C7 spinous process that supports the head.",
+            "group": "Omurga"
         },
         {
             "id": 1385,
@@ -6218,7 +6234,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The cartilaginous joints of the vertebral column, including the intervertebral symphyses."
+            "englishDefinition": "The cartilaginous joints of the vertebral column, including the intervertebral symphyses.",
+            "group": "Omurga"
         },
         {
             "id": 1386,
@@ -6230,7 +6247,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "A slightly movable cartilaginous joint between adjacent vertebral bodies through the intervertebral disc."
+            "englishDefinition": "A slightly movable cartilaginous joint between adjacent vertebral bodies through the intervertebral disc.",
+            "group": "Omurga"
         },
         {
             "id": 1387,
@@ -6242,7 +6260,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The synovial joints of the vertebral column."
+            "englishDefinition": "The synovial joints of the vertebral column.",
+            "group": "Omurga"
         },
         {
             "id": 1388,
@@ -6254,7 +6273,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The pivot joint between the dens and the anterior arch and transverse ligament of the atlas, allowing head rotation."
+            "englishDefinition": "The pivot joint between the dens and the anterior arch and transverse ligament of the atlas, allowing head rotation.",
+            "group": "Omurga"
         },
         {
             "id": 1389,
@@ -6266,7 +6286,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "Paired strong ligaments from the dens to the occipital condyles that limit head rotation."
+            "englishDefinition": "Paired strong ligaments from the dens to the occipital condyles that limit head rotation.",
+            "group": "Omurga"
         },
         {
             "id": 1390,
@@ -6278,7 +6299,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "A thin ligament from the tip of the dens to the anterior margin of the foramen magnum."
+            "englishDefinition": "A thin ligament from the tip of the dens to the anterior margin of the foramen magnum.",
+            "group": "Omurga"
         },
         {
             "id": 1391,
@@ -6291,7 +6313,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "spine_joints",
             "englishDefinition": "A cross-shaped complex of the transverse ligament and longitudinal bands that holds the dens in place.",
-            "ta2Term": "Ligamentum Cruciforme"
+            "ta2Term": "Ligamentum Cruciforme",
+            "group": "Omurga"
         },
         {
             "id": 1392,
@@ -6304,7 +6327,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "spine_joints",
             "englishDefinition": "The upward and downward bands of the cruciate ligament of the atlas, reaching the occipital bone and the body of the axis.",
-            "ta2Term": "Fasciculi Longitudinales Ligamenti Cruciformis"
+            "ta2Term": "Fasciculi Longitudinales Ligamenti Cruciformis",
+            "group": "Omurga"
         },
         {
             "id": 1393,
@@ -6317,7 +6341,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "spine_joints",
             "englishDefinition": "The upward continuation of the posterior longitudinal ligament, covering the dens and its ligaments from behind.",
-            "ta2Term": "Membrana Tectoria Columnae Vertebralis Cervicalis"
+            "ta2Term": "Membrana Tectoria Columnae Vertebralis Cervicalis",
+            "group": "Omurga"
         },
         {
             "id": 1394,
@@ -6329,7 +6354,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The paired plane synovial joints between the articular facets of the atlas and axis."
+            "englishDefinition": "The paired plane synovial joints between the articular facets of the atlas and axis.",
+            "group": "Omurga"
         },
         {
             "id": 1395,
@@ -6342,7 +6368,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "spine_joints",
             "englishDefinition": "The joint between the fifth lumbar vertebra and the sacrum, consisting of a disc symphysis between the bodies and two facet joints posteriorly.",
-            "ta2Term": "Symphysis Lumbosacralis"
+            "ta2Term": "Symphysis Lumbosacralis",
+            "group": "Omurga"
         },
         {
             "id": 1396,
@@ -6354,7 +6381,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The superficial posterior band from the sacrum to the coccyx, covering the sacral hiatus."
+            "englishDefinition": "The superficial posterior band from the sacrum to the coccyx, covering the sacral hiatus.",
+            "group": "Omurga"
         },
         {
             "id": 1397,
@@ -6366,7 +6394,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The deep posterior band joining the sacrum and coccyx, continuing the posterior longitudinal ligament."
+            "englishDefinition": "The deep posterior band joining the sacrum and coccyx, continuing the posterior longitudinal ligament.",
+            "group": "Omurga"
         },
         {
             "id": 1398,
@@ -6378,7 +6407,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The anterior band joining the sacrum and coccyx, continuing the anterior longitudinal ligament."
+            "englishDefinition": "The anterior band joining the sacrum and coccyx, continuing the anterior longitudinal ligament.",
+            "group": "Omurga"
         },
         {
             "id": 1399,
@@ -6390,7 +6420,8 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "A band from the inferolateral angle of the sacrum to the transverse process of the coccyx."
+            "englishDefinition": "A band from the inferolateral angle of the sacrum to the transverse process of the coccyx.",
+            "group": "Omurga"
         },
         {
             "id": 1493,
@@ -6402,7 +6433,380 @@ export const medicalTermsData = {
             "category": "anatomy",
             "system": "movement",
             "subcategory": "spine_joints",
-            "englishDefinition": "The collective name for all fibrous, cartilaginous and synovial joints of the vertebral column."
+            "englishDefinition": "The collective name for all fibrous, cartilaginous and synovial joints of the vertebral column.",
+            "group": "Omurga"
+        }
+    ,
+        {
+            "id": 181,
+            "term": "Articulationes Costovertebrales",
+            "english": "Costovertebral Joints",
+            "roots": "articulatio (eklem) + costa (kaburga) + vertebra (omur)",
+            "turkishDefinition": "Kostovertebral eklemler; kaburgaların torakal omurlarla yaptığı sinovyal eklemlerin ortak adı. Kaburga başı eklemini (articulatio capitis costae) ve kostotransvers eklemi (articulatio costotransversaria) kapsar; solunum sırasında kaburgaların hareketine izin verir.",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "turkishShort": "Kostovertebral eklemler",
+            "turkish": "Costovertebral Joints",
+            "definition": "Kostovertebral eklemler; kaburgaların torakal omurlarla yaptığı sinovyal eklemlerin ortak adı. Kaburga başı eklemini (articulatio capitis costae) ve kostotransvers eklemi (articulatio costotransversaria) kapsar; solunum sırasında kaburgaların hareketine izin verir.",
+            "englishDefinition": "The synovial joints between the ribs and the thoracic vertebrae, comprising the joint of the head of the rib and the costotransverse joint; they allow rib movement during respiration.",
+            "updatedAt": {
+                "_seconds": 1789114584,
+                "_nanoseconds": 451000000
+            },
+            "group": "Kaburga ve Omur"
+        },
+        {
+            "id": 182,
+            "term": "Articulationes Sternocostales",
+            "english": "Sternocostal Joints",
+            "roots": "articulatio (eklem) + sternum (göğüs kemiği) + costa (kaburga)",
+            "turkishDefinition": "Sternokostal eklemler; kaburga kıkırdaklarının (cartilago costalis) sternum ile birleştiği eklemler. 1. kosta kıkırdağı sternumla sinkondroz, diğerleri genelde sinovyal eklem oluşturur.",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "turkishShort": "Sternokostal eklemler",
+            "turkish": "Sternocostal Joints",
+            "definition": "Sternokostal eklemler; kaburga kıkırdaklarının (cartilago costalis) sternum ile birleştiği eklemler. 1. kosta kıkırdağı sternumla sinkondroz, diğerleri genelde sinovyal eklem oluşturur.",
+            "englishDefinition": "The joints where the costal cartilages attach to the sternum, mostly synovial except for the first, which is a synchondrosis.",
+            "updatedAt": {
+                "_seconds": 1789114584,
+                "_nanoseconds": 451000000
+            },
+            "group": "Sternum ve Kaburga",
+            "ta2Term": "Articulationes Sternochondrales"
+        },
+        {
+            "id": 1600,
+            "term": "Juncturae Thoracis",
+            "english": "Thoracic Joints",
+            "turkishDefinition": "Göğüs kafesi eklemleri; kaburgaların omurgayla, sternumla ve kendi kıkırdaklarıyla, kaburga kıkırdaklarının birbiriyle ve sternum bölümlerinin kendi arasında yaptığı bütün birleşmelerin ortak adı.",
+            "turkishShort": "Göğüs kafesi eklemleri",
+            "roots": "junctura (eklem) + thorax (göğüs kafesi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The collective name for the joints of the ribs with the vertebral column, the sternum and their own cartilages, of the costal cartilages with one another, and between the parts of the sternum."
+        },
+        {
+            "id": 1601,
+            "term": "Syndesmoses Thoracis",
+            "english": "Syndesmoses of Thorax",
+            "turkishDefinition": "Göğüs kafesi sindesmozları; kaburgalar arasındaki fibröz birleşmelerin ortak adı; membrana intercostalis externa ve interna bu gruba girer.",
+            "turkishShort": "Göğüs kafesi sindesmozları",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + thorax (göğüs kafesi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The fibrous connections between the ribs, including the external and internal intercostal membranes.",
+            "ta2Term": "Juncturae Fibrosae Thoracis"
+        },
+        {
+            "id": 1602,
+            "term": "Membrana Intercostalis Externa",
+            "english": "External Intercostal Membrane",
+            "turkishDefinition": "Dış interkostal zar; kaburga aralığının ön bölümünde, kaburga kıkırdakları arasında dış interkostal kasın yerini alan ve sternuma kadar uzanan fibröz tabaka.",
+            "turkishShort": "Dış interkostal zar",
+            "roots": "membrana (zar) + inter- (arasında) + costa (kaburga) + externus (dış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The fibrous layer that replaces the external intercostal muscle between the costal cartilages, extending forward to the sternum."
+        },
+        {
+            "id": 1603,
+            "term": "Membrana Intercostalis Interna",
+            "english": "Internal Intercostal Membrane",
+            "turkishDefinition": "İç interkostal zar; kaburga aralığının arka bölümünde, kaburga açısından omurgaya kadar iç interkostal kasın yerini alan fibröz tabaka.",
+            "turkishShort": "İç interkostal zar",
+            "roots": "membrana (zar) + inter- (arasında) + costa (kaburga) + internus (iç)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The fibrous layer that replaces the internal intercostal muscle posteriorly, from the angle of the rib to the vertebral column."
+        },
+        {
+            "id": 1604,
+            "term": "Juncturae Cartilagineae Thoracis",
+            "english": "Cartilaginous Joints of Thorax",
+            "turkishDefinition": "Göğüs kafesinin kıkırdak eklemleri; göğüs kafesinde kemiklerin kıkırdakla birleştiği eklemlerin ortak adı; sinkondrozları ve symphysis manubriosternalis'i kapsar. Geleneksel adı synchondroses thoracis'tir.",
+            "turkishShort": "Göğüs kafesinin kıkırdak eklemleri",
+            "roots": "junctura (eklem) + cartilago (kıkırdak) + thorax (göğüs kafesi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The cartilaginous joints of the thorax, comprising the synchondroses and the manubriosternal symphysis; traditionally called synchondroses thoracis."
+        },
+        {
+            "id": 1605,
+            "term": "Synchondrosis Costae Primae",
+            "english": "Synchondrosis of First Rib",
+            "turkishDefinition": "Birinci kaburganın sinkondrozu; birinci kaburga kıkırdağının manubrium sterni ile eklem boşluğu olmadan, doğrudan birleştiği kıkırdak eklem.",
+            "turkishShort": "Birinci kaburganın sinkondrozu",
+            "roots": "syn- (birlikte) + chondr (kıkırdak) + -osis (durum) + costa (kaburga) + primus (birinci)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The cartilaginous joint uniting the first costal cartilage directly with the manubrium, without a joint cavity.",
+            "ta2Term": "Synchondrosis Sternochondralis Costae Primae"
+        },
+        {
+            "id": 1606,
+            "term": "Juncturae Cartilagineae Sterni",
+            "english": "Cartilaginous Joints of Sternum",
+            "turkishDefinition": "Sternumun kıkırdak eklemleri; sternumun manubrium, gövde ve ksifoid çıkıntısını birbirine bağlayan kıkırdak eklemlerin ortak adı. Geleneksel adı synchondroses sternales'tir.",
+            "turkishShort": "Sternumun kıkırdak eklemleri",
+            "roots": "junctura (eklem) + cartilago (kıkırdak) + sternum (göğüs kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The cartilaginous joints connecting the manubrium, body and xiphoid process; traditionally called synchondroses sternales."
+        },
+        {
+            "id": 1607,
+            "term": "Synchondrosis Xiphosternalis",
+            "english": "Xiphisternal Joint",
+            "turkishDefinition": "Ksifosternal eklem; sternum gövdesi ile processus xiphoideus arasındaki kıkırdak eklem; yaş ilerledikçe çoğunlukla kemikleşir. Geleneksel adı symphysis xiphosternalis'tir.",
+            "turkishShort": "Ksifosternal eklem",
+            "roots": "syn- (birlikte) + chondr (kıkırdak) + -osis (durum) + xiphos (kılıç) + sternum (göğüs kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The cartilaginous joint between the body of the sternum and the xiphoid process, which often ossifies with age; traditionally called symphysis xiphosternalis."
+        },
+        {
+            "id": 1608,
+            "term": "Symphysis Manubriosternalis",
+            "english": "Manubriosternal Joint",
+            "turkishDefinition": "Manubriosternal eklem; manubrium sterni ile sternum gövdesi arasındaki, angulus sterni düzeyinde yer alan kıkırdak eklem; solunum sırasında küçük bir açılanmaya izin verir.",
+            "turkishShort": "Manubriosternal eklem",
+            "roots": "syn- (birlikte) + physis (büyüme) + manubrium (sap, kulp) + sternum (göğüs kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The cartilaginous joint between the manubrium and body of the sternum at the sternal angle, allowing slight angulation during respiration."
+        },
+        {
+            "id": 1609,
+            "term": "Articulationes Thoracis",
+            "english": "Synovial Joints of Thorax",
+            "turkishDefinition": "Göğüs kafesinin sinovyal eklemleri; göğüs kafesinde eklem boşluğu bulunan eklemlerin ortak adı; kostovertebral, sternokostal ve kıkırdaklar arası eklemleri kapsar.",
+            "turkishShort": "Göğüs kafesinin sinovyal eklemleri",
+            "roots": "articulatio (eklem) + thorax (göğüs kafesi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Göğüs Kafesi Geneli",
+            "englishDefinition": "The synovial joints of the thorax: the costovertebral, sternocostal and interchondral joints."
+        },
+        {
+            "id": 1610,
+            "term": "Articulatio Capitis Costae",
+            "english": "Joint of Head of Rib",
+            "turkishDefinition": "Kaburga başı eklemi; kaburga başının torakal omur gövdeleriyle yaptığı sinovyal eklem; çoğu kaburga iki komşu omurla, 1., 11. ve 12. kaburgalar genellikle tek omurla eklemleşir.",
+            "turkishShort": "Kaburga başı eklemi",
+            "roots": "articulatio (eklem) + caput (baş) + costa (kaburga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "The synovial joint between the head of a rib and the thoracic vertebral bodies; most ribs articulate with two adjacent vertebrae, the first, eleventh and twelfth usually with one."
+        },
+        {
+            "id": 1611,
+            "term": "Ligamentum Capitis Costae Radiatum",
+            "english": "Radiate Ligament of Head of Rib",
+            "turkishDefinition": "Kaburga başının ışınsal bağı; kaburga başının ön yüzünden komşu omur gövdelerine ve aradaki diske yelpaze gibi açılan bağ.",
+            "turkishShort": "Kaburga başının ışınsal bağı",
+            "roots": "ligamentum (bağ) + caput (baş) + costa (kaburga) + radiatus (ışınsal)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "The fan-shaped ligament from the front of the head of a rib to the adjacent vertebral bodies and the disc between them.",
+            "ta2Term": "Ligamentum Radiatum Capitis Costae"
+        },
+        {
+            "id": 1612,
+            "term": "Ligamentum Capitis Costae Intraarticulare",
+            "english": "Intra-articular Ligament of Head of Rib",
+            "turkishDefinition": "Kaburga başının eklem içi bağı; kaburga başındaki çıkıntıyı omurlar arası diske bağlayıp eklem boşluğunu ikiye ayıran kısa bağ; tek omurla eklemleşen kaburgalarda bulunmaz.",
+            "turkishShort": "Kaburga başının eklem içi bağı",
+            "roots": "ligamentum (bağ) + caput (baş) + costa (kaburga) + intra- (içinde) + articularis (ekleme ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "A short ligament joining the crest of the head of a rib to the intervertebral disc and dividing the joint cavity; absent where the rib articulates with a single vertebra.",
+            "ta2Term": "Ligamentum Intraarticulare Capitis Costae"
+        },
+        {
+            "id": 1613,
+            "term": "Articulatio Costotransversaria",
+            "english": "Costotransverse Joint",
+            "turkishDefinition": "Kostotransvers eklem; kaburga tüberkülü ile aynı numaralı torakal omurun enine çıkıntısı arasındaki sinovyal eklem; 11. ve 12. kaburgalarda bulunmaz.",
+            "turkishShort": "Kostotransvers eklem",
+            "roots": "articulatio (eklem) + costa (kaburga) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "The synovial joint between the tubercle of a rib and the transverse process of the corresponding thoracic vertebra; absent at the eleventh and twelfth ribs."
+        },
+        {
+            "id": 1614,
+            "term": "Ligamentum Costotransversarium",
+            "english": "Costotransverse Ligament",
+            "turkishDefinition": "Kostotransvers bağ; kaburga boynunun arka yüzünü aynı numaralı omurun enine çıkıntısının ön yüzüne bağlayan kısa bağ.",
+            "turkishShort": "Kostotransvers bağ",
+            "roots": "ligamentum (bağ) + costa (kaburga) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "A short ligament joining the back of the neck of a rib to the front of the transverse process of the corresponding vertebra."
+        },
+        {
+            "id": 1615,
+            "term": "Ligamentum Costotransversarium Superius",
+            "english": "Superior Costotransverse Ligament",
+            "turkishDefinition": "Üst kostotransvers bağ; kaburga boynunun üst kenarını bir üstteki omurun enine çıkıntısına bağlayan bağ.",
+            "turkishShort": "Üst kostotransvers bağ",
+            "roots": "ligamentum (bağ) + costa (kaburga) + transversus (enine) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "The ligament joining the upper border of the neck of a rib to the transverse process of the vertebra above."
+        },
+        {
+            "id": 1616,
+            "term": "Ligamentum Costotransversarium Laterale",
+            "english": "Lateral Costotransverse Ligament",
+            "turkishDefinition": "Dış yan kostotransvers bağ; enine çıkıntının ucunu kaburga tüberkülünün eklem yapmayan bölümüne bağlayan kısa ve güçlü bağ.",
+            "turkishShort": "Dış yan kostotransvers bağ",
+            "roots": "ligamentum (bağ) + costa (kaburga) + transversus (enine) + lateralis (dış yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "A short, strong ligament joining the tip of the transverse process to the non-articular part of the tubercle of the rib."
+        },
+        {
+            "id": 1617,
+            "term": "Ligamentum Lumbocostale",
+            "english": "Lumbocostal Ligament",
+            "turkishDefinition": "Lumbokostal bağ; on ikinci kaburgayı birinci ve sıklıkla ikinci bel omurunun (L1, L2) enine çıkıntısına bağlayan güçlü bağ.",
+            "turkishShort": "Lumbokostal bağ",
+            "roots": "ligamentum (bağ) + lumbus (bel) + costa (kaburga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "A strong band joining the twelfth rib to the transverse process of the first and often the second lumbar vertebra (L1, L2)."
+        },
+        {
+            "id": 1618,
+            "term": "Foramen Costotransversarium",
+            "english": "Costotransverse Foramen",
+            "turkishDefinition": "Kostotransvers aralık; kaburga boynu ile enine çıkıntı arasındaki aralık; ligamentum costotransversarium bu aralığı doldurur.",
+            "turkishShort": "Kostotransvers aralık",
+            "roots": "foramen (delik) + costa (kaburga) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Kaburga ve Omur",
+            "englishDefinition": "The gap between the neck of a rib and the transverse process, filled by the costotransverse ligament."
+        },
+        {
+            "id": 1619,
+            "term": "Ligamentum Sternocostale Intraarticulare",
+            "english": "Intra-articular Sternocostal Ligament",
+            "turkishDefinition": "Eklem içi sternokostal bağ; sternokostal eklemin içinde kaburga kıkırdağını sternuma bağlayan bağ; en belirgin olarak ikinci kaburgada bulunur ve eklem boşluğunu ikiye ayırır.",
+            "turkishShort": "Eklem içi sternokostal bağ",
+            "roots": "ligamentum (bağ) + sternum (göğüs kemiği) + costa (kaburga) + intra- (içinde) + articularis (ekleme ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "A ligament within a sternocostal joint joining the costal cartilage to the sternum; most constant at the second rib, where it divides the joint cavity.",
+            "ta2Term": "Ligamentum Sternochondrale Intraarticulare"
+        },
+        {
+            "id": 1620,
+            "term": "Ligamenta Sternocostalia Radiata",
+            "english": "Radiate Sternocostal Ligaments",
+            "turkishDefinition": "Işınsal sternokostal bağlar; kaburga kıkırdaklarının sternuma yakın uçlarından sternumun ön ve arka yüzlerine yelpaze gibi yayılan bağlar.",
+            "turkishShort": "Işınsal sternokostal bağlar",
+            "roots": "ligamentum (bağ) + sternum (göğüs kemiği) + costa (kaburga) + radiatus (ışınsal)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "Ligaments fanning out from the sternal ends of the costal cartilages over the front and back of the sternum.",
+            "ta2Term": "Ligamenta Sternochondralia Radiata"
+        },
+        {
+            "id": 1621,
+            "term": "Membrana Sterni",
+            "english": "Sternal Membrane",
+            "turkishDefinition": "Sternum zarı; ışınsal sternokostal bağların, büyük göğüs kasının kiriş lifleriyle örülerek sternumun önünde oluşturduğu fibröz örtü.",
+            "turkishShort": "Sternum zarı",
+            "roots": "membrana (zar) + sternum (göğüs kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The fibrous covering in front of the sternum formed by the radiate sternocostal ligaments interwoven with tendinous fibres of pectoralis major."
+        },
+        {
+            "id": 1622,
+            "term": "Ligamenta Costoxiphoidea",
+            "english": "Costoxiphoid Ligaments",
+            "turkishDefinition": "Kostoksifoid bağlar; yedinci, bazen de altıncı kaburga kıkırdağını processus xiphoideus'a bağlayan bağlar.",
+            "turkishShort": "Kostoksifoid bağlar",
+            "roots": "ligamentum (bağ) + costa (kaburga) + xiphoideus (kılıç biçimli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "Ligaments joining the seventh, and sometimes the sixth, costal cartilage to the xiphoid process.",
+            "ta2Term": "Ligamenta Xiphochondralia"
+        },
+        {
+            "id": 1623,
+            "term": "Juncturae Costochondrales",
+            "english": "Costochondral Joints",
+            "turkishDefinition": "Kostokondral eklemler; kaburga kemiğinin ön ucu ile kendi kaburga kıkırdağı arasındaki, eklem boşluğu bulunmayan birleşmeler. Geleneksel adı articulationes costochondrales'tir.",
+            "turkishShort": "Kostokondral eklemler",
+            "roots": "junctura (eklem) + costa (kaburga) + chondr (kıkırdak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The unions between the anterior ends of the ribs and their costal cartilages, without a joint cavity; traditionally called articulationes costochondrales."
+        },
+        {
+            "id": 1624,
+            "term": "Articulationes Interchondrales",
+            "english": "Interchondral Joints",
+            "turkishDefinition": "Kıkırdaklar arası eklemler; komşu kaburga kıkırdakları arasındaki eklemler; genellikle 6. ile 9. kaburga kıkırdakları arasında bulunur ve çoğu sinovyaldir.",
+            "turkishShort": "Kıkırdaklar arası eklemler",
+            "roots": "articulatio (eklem) + inter- (arasında) + chondr (kıkırdak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "spine_joints",
+            "group": "Sternum ve Kaburga",
+            "englishDefinition": "The joints between adjacent costal cartilages, usually from the sixth to the ninth, most of them synovial."
         }
     ],
     "trunk_bones": [
@@ -13493,42 +13897,6 @@ export const medicalTermsData = {
             }
         },
         {
-            "id": 181,
-            "term": "Articulationes Costovertebrales",
-            "english": "Costovertebral Joints",
-            "roots": "articulatio (eklem) + costa (kaburga) + vertebra (omur)",
-            "turkishDefinition": "Kostovertebral eklemler; kaburgaların başı ile torasik vertebra korpusları arasındaki sinovyal eklemler. Solunum sırasında kaburgaların hareketine izin verir.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "head_and_neck_joints",
-            "turkishShort": "Kostovertebral eklemler",
-            "turkish": "Costovertebral Joints",
-            "definition": "Kostovertebral eklemler; kaburgaların başı ile torasik vertebra korpusları arasındaki sinovyal eklemler. Solunum sırasında kaburgaların hareketine izin verir.",
-            "englishDefinition": "The synovial joints between the heads of the ribs and the bodies of the thoracic vertebrae, allowing rib movement during respiration.",
-            "updatedAt": {
-                "_seconds": 1789114584,
-                "_nanoseconds": 451000000
-            }
-        },
-        {
-            "id": 182,
-            "term": "Articulationes Sternocostales",
-            "english": "Sternocostal Joints",
-            "roots": "articulatio (eklem) + sternum (göğüs kemiği) + costa (kaburga)",
-            "turkishDefinition": "Sternokostal eklemler; kaburga kıkırdaklarının (cartilago costalis) sternum ile birleştiği eklemler. 1. kosta kıkırdağı sternumla sinkondroz, diğerleri genelde sinovyal eklem oluşturur.",
-            "category": "anatomy",
-            "system": "movement",
-            "subcategory": "head_and_neck_joints",
-            "turkishShort": "Sternokostal eklemler",
-            "turkish": "Sternocostal Joints",
-            "definition": "Sternokostal eklemler; kaburga kıkırdaklarının (cartilago costalis) sternum ile birleştiği eklemler. 1. kosta kıkırdağı sternumla sinkondroz, diğerleri genelde sinovyal eklem oluşturur.",
-            "englishDefinition": "The joints where the costal cartilages attach to the sternum, mostly synovial except for the first, which is a synchondrosis.",
-            "updatedAt": {
-                "_seconds": 1789114584,
-                "_nanoseconds": 451000000
-            }
-        },
-        {
             "id": 456,
             "term": "Sutura Frontalis Persistens",
             "english": "Persistent Frontal Suture; Metopic Suture",
@@ -17289,7 +17657,7 @@ export const medicalTermsData = {
             "id": 905,
             "term": "Musculus Splenius Colli",
             "english": "Splenius Colli Muscle",
-            "turkishDefinition": "Boyun sargı kası; boyun omurgasını döndüren ve geriye uzatan ense kası. (TA2 resmi adı: Musculus Splenius Cervicis).",
+            "turkishDefinition": "Boyun sargı kası; boyun omurgasını döndüren ve geriye uzatan ense kası. Diğer adı musculus splenius cervicis'tir.",
             "turkishShort": "Boyun sargı kası",
             "roots": "splenius (sargı/bandaj) + collum (boyun)",
             "category": "anatomy",
@@ -17349,6 +17717,20 @@ export const medicalTermsData = {
             "englishDefinition": "The inferior part of the omohyoid muscle, extending toward the scapula.",
             "createdAt": {}
         }
+    ,
+        {
+            "id": 1675,
+            "term": "Musculus Splenius",
+            "english": "Splenius Muscles",
+            "turkishDefinition": "Splenius kasları; boynun arkasında yer alan musculus splenius capitis ve musculus splenius colli'nin ortak adı. Dikensi çıkıntılardan yukarı ve dışa uzanırlar; başı ve boynu geriye uzatır, kasıldıkları tarafa döndürürler.",
+            "turkishShort": "Splenius kasları",
+            "roots": "splenius (sargı/bandaj)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "head_and_neck_muscles",
+            "englishDefinition": "The group comprising splenius capitis and splenius colli at the back of the neck, passing upwards and laterally from the spinous processes; they extend the head and neck and rotate them to the same side.",
+            "ta2Term": "Musculi Splenii"
+        }
     ],
     "trunk_muscles": [
         {
@@ -17362,7 +17744,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The upper fibers of the trapezius muscle that elevate the scapula.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 957,
@@ -17375,7 +17758,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The middle fibers of the trapezius muscle that retract the scapula.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 958,
@@ -17388,7 +17772,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The lower fibers of the trapezius muscle that depress the scapula.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 959,
@@ -17401,7 +17786,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A back muscle that depresses the lower ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 960,
@@ -17414,7 +17800,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A back muscle that elevates the upper ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 961,
@@ -17427,7 +17814,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A large group of muscles that straighten and extend the vertebral column.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 962,
@@ -17440,7 +17828,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The most lateral part of the erector spinae, extending from the ilium to the ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 963,
@@ -17453,7 +17842,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The middle, longest part of the erector spinae.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 964,
@@ -17466,7 +17856,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The most medial part of the erector spinae, closest to the vertebral spinous processes.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 965,
@@ -17479,7 +17870,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Small, deep muscles that stabilize the vertebral column segment by segment.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 966,
@@ -17492,7 +17884,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A deep neck muscle that extends the head.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 967,
@@ -17505,7 +17898,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The deepest, shortest muscles of the back that rotate the vertebrae relative to each other.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 968,
@@ -17518,7 +17912,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A strong fascia enveloping the deep muscles of the back and lumbar region.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 969,
@@ -17531,7 +17926,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The upper fibers of the pectoralis major arising from the clavicle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 970,
@@ -17544,7 +17940,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The middle fibers of the pectoralis major arising from the sternum and costal cartilages.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 971,
@@ -17557,7 +17954,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The lower fibers of the pectoralis major arising from the abdominal fascia.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 972,
@@ -17570,7 +17968,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A small muscle that depresses and stabilizes the clavicle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 973,
@@ -17583,7 +17982,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Small muscles extending from the vertebrae to the ribs, elevating the ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 974,
@@ -17596,7 +17996,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The outermost layer of intercostal muscles that elevate the ribs during inspiration.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 975,
@@ -17609,7 +18010,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The middle layer of intercostal muscles that depress the ribs during expiration.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 976,
@@ -17622,7 +18024,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The deepest, innermost layer of the intercostal muscles.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 977,
@@ -17635,7 +18038,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Variable muscles on the inner posterior thoracic wall, spanning non-adjacent ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 978,
@@ -17648,7 +18052,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A thin muscle on the internal surface of the sternum extending to the ribs.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 979,
@@ -17661,7 +18066,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The thin fascial layer lining the inner surface of the thoracic wall.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Göğüs"
         },
         {
             "id": 980,
@@ -17674,7 +18080,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The dome-shaped muscle separating the thoracic and abdominal cavities, the primary muscle of respiration.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 981,
@@ -17687,7 +18094,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The posterior part of the diaphragm arising from the lumbar vertebrae.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 982,
@@ -17700,7 +18108,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The right, longer tendinous leg of the lumbar part of the diaphragm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 983,
@@ -17713,7 +18122,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The left, shorter tendinous leg of the lumbar part of the diaphragm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 984,
@@ -17726,7 +18136,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A fibrous arch connecting the two crura of the diaphragm anterior to the aorta.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 985,
@@ -17739,7 +18150,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A thickened fascial arch of the diaphragm passing over the psoas major muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 986,
@@ -17752,7 +18164,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A thickened fascial arch of the diaphragm passing over the quadratus lumborum muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 987,
@@ -17765,7 +18178,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The opening in the diaphragm through which the aorta, thoracic duct, and azygos vein pass.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 988,
@@ -17778,7 +18192,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The opening in the diaphragm through which the esophagus and vagus nerve pass.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 989,
@@ -17791,7 +18206,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The opening in the diaphragm through which the inferior vena cava passes.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 990,
@@ -17804,7 +18220,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The central, clover-leaf-shaped tendinous portion of the diaphragm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Diyafram"
         },
         {
             "id": 991,
@@ -17817,7 +18234,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A paired, long muscle of the anterior abdominal wall extending from the sternum to the pubis.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 992,
@@ -17830,7 +18248,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The sheath enclosing the rectus abdominis, formed by the aponeuroses of the other abdominal muscles.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 993,
@@ -17843,7 +18262,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A small, triangular muscle in front of the pubis.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 994,
@@ -17856,7 +18276,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The outermost muscle of the lateral abdominal wall, with fibers running obliquely.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 995,
@@ -17869,7 +18290,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A triangular opening in the aponeurosis of the external oblique muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 996,
@@ -17882,7 +18304,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The middle muscle of the lateral abdominal wall, with fibers running opposite to the external oblique.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 997,
@@ -17895,7 +18318,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Thin muscle fibers derived from the internal oblique that elevate the testis.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 998,
@@ -17908,7 +18332,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The deepest muscle of the lateral abdominal wall, with transversely running fibers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 999,
@@ -17921,7 +18346,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The fibrous band running down the midline of the anterior abdominal wall, separating the two rectus abdominis muscles.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 1000,
@@ -17934,7 +18360,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The opening in the linea alba where the umbilicus is located.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 1001,
@@ -17947,7 +18374,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "An oblique canal in the lower abdominal wall in the groin region.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 1002,
@@ -17960,7 +18388,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The opening in the transversalis fascia marking the beginning of the inguinal canal.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 1003,
@@ -17973,7 +18402,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A quadrangular muscle in the lumbar region extending between the ilium and the last rib.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın"
         },
         {
             "id": 1004,
@@ -17986,7 +18416,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The fascial layer lining the inner surface of the transversus abdominis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Karın Fasyaları"
         },
         {
             "id": 1005,
@@ -17999,7 +18430,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The fascia enveloping the organs and muscles of the pelvic cavity.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1006,
@@ -18012,7 +18444,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The muscular and fascial layer forming the floor of the pelvic cavity.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1007,
@@ -18025,7 +18458,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A broad muscle group forming the pelvic floor and supporting the anus.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1008,
@@ -18038,7 +18472,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A part of the levator ani extending from the pubis to the coccyx.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1009,
@@ -18051,7 +18486,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A muscle looping from the pubis around the rectum, forming the anorectal angle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1010,
@@ -18064,7 +18500,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A part of the levator ani extending from the ilium to the coccyx.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1011,
@@ -18077,7 +18514,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A muscle extending between the sacrum and ischium, supporting the pelvic floor.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1012,
@@ -18090,7 +18528,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The voluntary striated muscle that closes the anus.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Pelvis Tabanı"
         },
         {
             "id": 1013,
@@ -18103,7 +18542,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "A deep back muscle attaching to the spinous processes, extending the trunk.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1014,
@@ -18116,7 +18556,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Small muscles extending between the spinous processes of adjacent vertebrae.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1015,
@@ -18129,7 +18570,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "Small muscles extending between the transverse processes of adjacent vertebrae.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1066,
@@ -18142,7 +18584,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The lumbar segment of the iliocostalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1067,
@@ -18155,7 +18598,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The thoracic segment of the iliocostalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1068,
@@ -18168,7 +18612,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the iliocostalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1069,
@@ -18181,7 +18626,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The thoracic segment of the longissimus muscle, the largest part.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1070,
@@ -18194,7 +18640,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the longissimus muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1071,
@@ -18207,7 +18654,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cranial segment of the longissimus muscle, extending to the head.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1072,
@@ -18220,7 +18668,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The thoracic segment of the spinalis muscle, closest to the spinous processes.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1073,
@@ -18233,7 +18682,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the spinalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1074,
@@ -18246,7 +18696,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cranial segment of the spinalis muscle, often blended with the semispinalis capitis.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1075,
@@ -18259,7 +18710,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The thoracic segment of the semispinalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1076,
@@ -18272,7 +18724,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the semispinalis muscle.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1077,
@@ -18285,7 +18738,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The lumbar segment of the multifidus muscles, the most developed part.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1078,
@@ -18298,7 +18752,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the rotatores muscles.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1079,
@@ -18311,7 +18766,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The cervical segment of the interspinales muscles, the most developed part.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
         },
         {
             "id": 1080,
@@ -18324,7 +18780,1324 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "trunk_muscles",
             "englishDefinition": "The lumbar segment of the intertransversarii muscles.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Sırt"
+        }
+    ,
+        {
+            "id": 1625,
+            "term": "Musculi Thoracis",
+            "english": "Muscles of Thorax",
+            "turkishDefinition": "Göğüs kasları; göğüs duvarında yer alan kasların ortak adı; kaburgalar arası kaslar ile göğsün önündeki ve yanındaki kasları kapsar.",
+            "turkishShort": "Göğüs kasları",
+            "roots": "musculus (kas) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "The collective name for the muscles of the thoracic wall, including the intercostal muscles and the muscles of the front and side of the chest."
+        },
+        {
+            "id": 1626,
+            "term": "Musculus Sternalis",
+            "english": "Sternalis Muscle",
+            "turkishDefinition": "Sternalis kası; insanların küçük bir bölümünde bulunan, büyük göğüs kasının önünde sternuma paralel uzanan ince kas.",
+            "turkishShort": "Sternalis kası",
+            "roots": "sternalis (göğüs kemiğine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "A thin variant muscle present in a minority of people, running parallel to the sternum in front of pectoralis major."
+        },
+        {
+            "id": 1627,
+            "term": "Mm. Levatores Costarum Longi",
+            "english": "Levatores Costarum Longi",
+            "turkishDefinition": "Uzun kaburga kaldırıcı kaslar; enine çıkıntıdan başlayıp bir kaburgayı atlayarak iki alttaki kaburgaya uzanan kaslar; göğüs kafesinin alt bölümünde bulunur.",
+            "turkishShort": "Uzun kaburga kaldırıcı kaslar",
+            "roots": "levator (kaldırıcı) + costa (kaburga) + longus (uzun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "Muscles running from a transverse process past one rib to the second rib below; found in the lower thorax.",
+            "ta2Term": "Levatores Longi Costarum"
+        },
+        {
+            "id": 1628,
+            "term": "Mm. Levatores Costarum Breves",
+            "english": "Levatores Costarum Breves",
+            "turkishDefinition": "Kısa kaburga kaldırıcı kaslar; enine çıkıntıdan başlayıp hemen alttaki kaburgaya uzanan kaslar.",
+            "turkishShort": "Kısa kaburga kaldırıcı kaslar",
+            "roots": "levator (kaldırıcı) + costa (kaburga) + brevis (kısa)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "Muscles running from a transverse process to the rib immediately below.",
+            "ta2Term": "Levatores Breves Costarum"
+        },
+        {
+            "id": 1629,
+            "term": "Fascia Pectoralis",
+            "english": "Pectoral Fascia",
+            "turkishDefinition": "Pektoral fasya; büyük göğüs kasını örten ve yan tarafta koltuk altı fasyasıyla devam eden fasya.",
+            "turkishShort": "Pektoral fasya",
+            "roots": "fascia (bant/kılıf) + pectus (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "The fascia covering pectoralis major, continuous laterally with the axillary fascia."
+        },
+        {
+            "id": 1630,
+            "term": "Fascia Clavipectoralis",
+            "english": "Clavipectoral Fascia",
+            "turkishDefinition": "Klavipektoral fasya; büyük göğüs kasının altında, köprücük kemiğinden koltuk altına uzanan fasya; musculus subclavius ve musculus pectoralis minor'u sarar.",
+            "turkishShort": "Klavipektoral fasya",
+            "roots": "fascia (bant/kılıf) + clavicula (köprücük kemiği) + pectus (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "The fascia deep to pectoralis major, extending from the clavicle to the axilla and enclosing subclavius and pectoralis minor."
+        },
+        {
+            "id": 1631,
+            "term": "Fascia Thoracica",
+            "english": "Thoracic Fascia",
+            "turkishDefinition": "Torasik fasya; göğüs duvarını dıştan örten, kaburgaların ve interkostal kasların üzerindeki fasya.",
+            "turkishShort": "Torasik fasya",
+            "roots": "fascia (bant/kılıf) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Göğüs",
+            "englishDefinition": "The fascia covering the outer surface of the thoracic wall over the ribs and intercostal muscles."
+        },
+        {
+            "id": 1632,
+            "term": "Pars Costalis Diaphragmatis",
+            "english": "Costal Part of Diaphragm",
+            "turkishDefinition": "Diyaframın kaburga parçası; diyaframın alt altı kaburganın ve kıkırdaklarının iç yüzünden başlayan bölümü.",
+            "turkishShort": "Diyaframın kaburga parçası",
+            "roots": "pars (parça) + costalis (kaburgaya ait) + diaphragma (diyafram)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The part of the diaphragm arising from the inner surfaces of the lower six ribs and their cartilages."
+        },
+        {
+            "id": 1633,
+            "term": "Pars Sternalis Diaphragmatis",
+            "english": "Sternal Part of Diaphragm",
+            "turkishDefinition": "Diyaframın sternum parçası; diyaframın processus xiphoideus'un arka yüzünden başlayan küçük bölümü.",
+            "turkishShort": "Diyaframın sternum parçası",
+            "roots": "pars (parça) + sternalis (göğüs kemiğine ait) + diaphragma (diyafram)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The small part of the diaphragm arising from the back of the xiphoid process."
+        },
+        {
+            "id": 1634,
+            "term": "Ligamentum Phrenicooesophageale",
+            "english": "Phrenico-oesophageal Ligament",
+            "turkishDefinition": "Frenikoözofageal bağ; hiatus oesophageus'ta diyaframın üst ve alt yüz fasyalarından yemek borusu duvarına uzanan liflerin genel adı; üst ve alt olmak üzere iki bölümü vardır. Yemek borusunu geçitte tutarken solunum ve yutma sırasında hareketine izin verir.",
+            "turkishShort": "Frenikoözofageal bağ",
+            "roots": "ligamentum (bağ) + phren (diyafram) + oesophagus (yemek borusu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The general name for the fibres passing at the oesophageal hiatus from the fasciae on the upper and lower surfaces of the diaphragm to the wall of the oesophagus, forming superior and inferior parts; it anchors the oesophagus while allowing movement during breathing and swallowing.",
+            "ta2Term": "Ligamentum Phrenicooesophageum Superius; Ligamentum Phrenicooesophageum Inferius"
+        },
+        {
+            "id": 1635,
+            "term": "Trigonum Sternocostale",
+            "english": "Sternocostal Triangle",
+            "turkishDefinition": "Sternokostal üçgen; diyaframın sternum ve kaburga parçaları arasında kas lifi bulunmayan küçük üçgen aralık.",
+            "turkishShort": "Sternokostal üçgen",
+            "roots": "trigonum (üçgen) + sternum (göğüs kemiği) + costa (kaburga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The small triangular gap without muscle fibres between the sternal and costal parts of the diaphragm."
+        },
+        {
+            "id": 1636,
+            "term": "Trigonum Lumbocostale",
+            "english": "Lumbocostal Triangle",
+            "turkishDefinition": "Lumbokostal üçgen; diyaframın bel ve kaburga parçaları arasında, ligamentum arcuatum laterale'nin üstünde kas liflerinin zayıf olduğu ya da bulunmadığı üçgen alan.",
+            "turkishShort": "Lumbokostal üçgen",
+            "roots": "trigonum (üçgen) + lumbus (bel) + costa (kaburga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The triangular area between the lumbar and costal parts of the diaphragm, above the lateral arcuate ligament, where muscle fibres are sparse or absent."
+        },
+        {
+            "id": 1637,
+            "term": "Fascia Diaphragmatica",
+            "english": "Diaphragmatic Fascia",
+            "turkishDefinition": "Diyafram fasyası; diyaframın alt yüzünü döşeyen, karın iç duvar fasyasının devamı olan fasya.",
+            "turkishShort": "Diyafram fasyası",
+            "roots": "fascia (bant/kılıf) + diaphragma (diyafram)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Diyafram",
+            "englishDefinition": "The fascia lining the lower surface of the diaphragm, continuous with the parietal abdominal fascia."
+        },
+        {
+            "id": 1638,
+            "term": "Musculi Abdominis",
+            "english": "Muscles of Abdomen",
+            "turkishDefinition": "Karın kasları; karın duvarını oluşturan kasların ortak adı; gövdeyi büker ve döndürür, karın içi basıncını artırır ve soluk vermeye yardım eder.",
+            "turkishShort": "Karın kasları",
+            "roots": "musculus (kas) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The collective name for the muscles of the abdominal wall, which flex and rotate the trunk, raise intra-abdominal pressure and assist expiration."
+        },
+        {
+            "id": 1639,
+            "term": "Lamina Anterior (Vagina Musculi Recti Abdominis)",
+            "english": "Anterior Layer of Rectus Sheath",
+            "turkishDefinition": "Rektus kılıfının ön yaprağı; düz karın kasının önünü örten aponevroz yaprağı; linea arcuata'nın altında yan karın kaslarının üçünün aponevrozu da bu yaprağa katılır.",
+            "turkishShort": "Rektus kılıfının ön yaprağı",
+            "roots": "lamina (yaprak, tabaka) + anterior (ön) + vagina (kılıf) + musculus (kas) + rectus (düz) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The aponeurotic layer in front of rectus abdominis; below the arcuate line the aponeuroses of all three lateral abdominal muscles join it.",
+            "ta2Term": "Lamina Anterior Vaginae Musculi Recti"
+        },
+        {
+            "id": 1640,
+            "term": "Lamina Posterior (Vagina Musculi Recti Abdominis)",
+            "english": "Posterior Layer of Rectus Sheath",
+            "turkishDefinition": "Rektus kılıfının arka yaprağı; düz karın kasının arkasını örten aponevroz yaprağı; linea arcuata'da sonlanır, bu çizginin altında kasın arkasında fascia transversalis bulunur.",
+            "turkishShort": "Rektus kılıfının arka yaprağı",
+            "roots": "lamina (yaprak, tabaka) + posterior (arka) + vagina (kılıf) + musculus (kas) + rectus (düz) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The aponeurotic layer behind rectus abdominis; it ends at the arcuate line, below which the muscle lies on the transversalis fascia.",
+            "ta2Term": "Lamina Posterior Vaginae Musculi Recti"
+        },
+        {
+            "id": 1641,
+            "term": "Linea Arcuata (Vagina Musculi Recti Abdominis)",
+            "english": "Arcuate Line of Rectus Sheath",
+            "turkishDefinition": "Rektus kılıfının kavisli çizgisi; rektus kılıfının arka yaprağının göbeğin altında sonlandığı kavisli alt kenar. Kalça kemiğindeki linea arcuata ile karıştırılmamalıdır.",
+            "turkishShort": "Rektus kılıfının kavisli çizgisi",
+            "roots": "linea (çizgi) + arcuatus (kavisli) + vagina (kılıf) + musculus (kas) + rectus (düz) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The curved lower border of the posterior layer of the rectus sheath, below the umbilicus; not to be confused with the arcuate line of the ilium.",
+            "ta2Term": "Linea Arcuata Vaginae Musculi Recti"
+        },
+        {
+            "id": 1642,
+            "term": "Ligamentum Lacunare",
+            "english": "Lacunar Ligament",
+            "turkishDefinition": "Laküner bağ; ligamentum inguinale'nin iç ucundan pecten ossis pubis'e uzanan üçgen lif uzantısı; anulus femoralis'in iç kenarını oluşturur.",
+            "turkishShort": "Laküner bağ",
+            "roots": "ligamentum (bağ) + lacuna (boşluk, çukur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The triangular expansion from the medial end of the inguinal ligament to the pecten pubis, forming the medial border of the femoral ring."
+        },
+        {
+            "id": 1643,
+            "term": "Ligamentum Pectineum",
+            "english": "Pectineal Ligament",
+            "turkishDefinition": "Pektineal bağ; laküner bağın pecten ossis pubis boyunca dışa doğru devam eden güçlü lif bandı; Cooper bağı olarak da bilinir.",
+            "turkishShort": "Pektineal bağ",
+            "roots": "ligamentum (bağ) + pecten (tarak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The strong fibrous band continuing laterally from the lacunar ligament along the pecten pubis; also known as Cooper ligament."
+        },
+        {
+            "id": 1644,
+            "term": "Ligamentum Reflexum",
+            "english": "Reflected Inguinal Ligament",
+            "turkishDefinition": "Kıvrılan kasık bağı; ligamentum inguinale'nin iç ucundan ayrılıp yüzeysel kasık halkasının arkasından linea alba'ya doğru yükselen lif demeti.",
+            "turkishShort": "Kıvrılan kasık bağı",
+            "roots": "ligamentum (bağ) + reflexus (geriye kıvrılmış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "Fibres leaving the medial end of the inguinal ligament and ascending behind the superficial inguinal ring towards the linea alba.",
+            "ta2Term": "Ligamentum Inguinale Reflexum"
+        },
+        {
+            "id": 1645,
+            "term": "Crus Mediale (Anulus Inguinalis Superficialis)",
+            "english": "Medial Crus of Superficial Inguinal Ring",
+            "turkishDefinition": "Yüzeysel kasık halkasının iç bacağı; yüzeysel kasık halkasını iç yandan sınırlayan, symphysis pubica yakınında tutunan aponevroz lifleri.",
+            "turkishShort": "Yüzeysel kasık halkasının iç bacağı",
+            "roots": "crus (bacak) + medialis (iç yan) + anulus (halka) + inguen (kasık) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The aponeurotic fibres bounding the superficial inguinal ring medially, attached near the pubic symphysis.",
+            "ta2Term": "Crus Mediale Anuli Inguinalis Superficialis"
+        },
+        {
+            "id": 1646,
+            "term": "Crus Laterale (Anulus Inguinalis Superficialis)",
+            "english": "Lateral Crus of Superficial Inguinal Ring",
+            "turkishDefinition": "Yüzeysel kasık halkasının dış bacağı; yüzeysel kasık halkasını dış yandan sınırlayan, tuberculum pubicum'a tutunan aponevroz lifleri.",
+            "turkishShort": "Yüzeysel kasık halkasının dış bacağı",
+            "roots": "crus (bacak) + lateralis (dış yan) + anulus (halka) + inguen (kasık) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The aponeurotic fibres bounding the superficial inguinal ring laterally, attached to the pubic tubercle.",
+            "ta2Term": "Crus Laterale Anuli Inguinalis Superficialis"
+        },
+        {
+            "id": 1647,
+            "term": "Fibrae Intercrurales",
+            "english": "Intercrural Fibres",
+            "turkishDefinition": "Bacaklar arası lifler; yüzeysel kasık halkasının iç ve dış bacağını birbirine bağlayarak halkanın genişlemesini önleyen lifler.",
+            "turkishShort": "Bacaklar arası lifler",
+            "roots": "fibra (lif) + inter- (arasında) + crus (bacak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "Fibres joining the medial and lateral crura of the superficial inguinal ring and preventing them from spreading apart."
+        },
+        {
+            "id": 1648,
+            "term": "Falx Inguinalis",
+            "english": "Inguinal Falx",
+            "turkishDefinition": "Kasık orağı; iç eğik ve enine karın kaslarının alt liflerinin birleşerek pubis'e tutunduğu orak biçimli kiriş; kasık kanalının arka duvarını iç yanda destekler. Diğer adı tendo conjunctivus'tur.",
+            "turkishShort": "Kasık orağı",
+            "roots": "falx (orak) + inguen (kasık)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The sickle-shaped tendon formed by the lower fibres of the internal oblique and transversus abdominis, attached to the pubis and supporting the medial part of the posterior wall of the inguinal canal; also called the conjoint tendon."
+        },
+        {
+            "id": 1649,
+            "term": "Adminiculum Lineae Albae",
+            "english": "Posterior Attachment of Linea Alba",
+            "turkishDefinition": "Linea alba'nın arka desteği; linea alba'nın alt ucunda, düz karın kaslarının arkasında pubis'in üst kenarına yayılarak tutunan üçgen lif uzantısı.",
+            "turkishShort": "Linea alba'nın arka desteği",
+            "roots": "adminiculum (destek) + linea (çizgi) + albus (beyaz)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The triangular fibrous expansion at the lower end of the linea alba, spreading behind the rectus muscles to the upper border of the pubis."
+        },
+        {
+            "id": 1650,
+            "term": "Linea Semilunaris",
+            "english": "Linea Semilunaris",
+            "turkishDefinition": "Yarım ay çizgisi; düz karın kasının dış kenarı boyunca kaburga kemerinden tuberculum pubicum'a uzanan kavisli çizgi.",
+            "turkishShort": "Yarım ay çizgisi",
+            "roots": "linea (çizgi) + semi- (yarım) + luna (ay)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın",
+            "englishDefinition": "The curved line along the lateral border of rectus abdominis, from the costal margin to the pubic tubercle."
+        },
+        {
+            "id": 1651,
+            "term": "Fascia Abdominis",
+            "english": "Abdominal Fascia",
+            "turkishDefinition": "Karın fasyası; karın duvarını ve karın organlarını saran fasyaların ortak adı.",
+            "turkishShort": "Karın fasyası",
+            "roots": "fascia (bant/kılıf) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The collective name for the fasciae of the abdominal wall and abdominal organs.",
+            "ta2Term": "Fasciae Abdominis"
+        },
+        {
+            "id": 1652,
+            "term": "Fascia Abdominis Visceralis",
+            "english": "Visceral Abdominal Fascia",
+            "turkishDefinition": "Karnın organ fasyası; karın organlarını saran fasya tabakası.",
+            "turkishShort": "Karnın organ fasyası",
+            "roots": "fascia (bant/kılıf) + abdomen (karın) + viscera (iç organlar)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The fascial layer enclosing the abdominal organs."
+        },
+        {
+            "id": 1653,
+            "term": "Fascia Abdominis Parietalis",
+            "english": "Parietal Abdominal Fascia",
+            "turkishDefinition": "Karnın duvar fasyası; karın duvarının iç yüzünü döşeyen fasya; örttüğü bölgeye göre fascia transversalis, fascia iliopsoas ve fascia diaphragmatica gibi adlar alır.",
+            "turkishShort": "Karnın duvar fasyası",
+            "roots": "fascia (bant/kılıf) + abdomen (karın) + parietalis (duvara ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The fascia lining the inner surface of the abdominal wall, named by region as the transversalis, iliopsoas or diaphragmatic fascia.",
+            "ta2Term": "Fascia Endoabdominalis"
+        },
+        {
+            "id": 1654,
+            "term": "Fascia Iliopsoas",
+            "english": "Iliopsoas Fascia",
+            "turkishDefinition": "İliyopsoas fasyası; musculus psoas major ve musculus iliacus'u örten fasya.",
+            "turkishShort": "İliyopsoas fasyası",
+            "roots": "fascia (bant/kılıf) + ilium (kalça kemiği) + psoas (bel kası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The fascia covering psoas major and iliacus.",
+            "ta2Term": "Fascia Iliopsoae"
+        },
+        {
+            "id": 1655,
+            "term": "Pars Psoatica (Fascia Iliopsoas)",
+            "english": "Psoas Fascia",
+            "turkishDefinition": "Psoas fasyası; iliyopsoas fasyasının musculus psoas major'u saran bölümü.",
+            "turkishShort": "Psoas fasyası",
+            "roots": "pars (parça) + psoas (bel kası) + fascia (bant/kılıf) + ilium (kalça kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The part of the iliopsoas fascia enclosing psoas major.",
+            "ta2Term": "Fascia Psoae"
+        },
+        {
+            "id": 1656,
+            "term": "Pars Iliaca (Fascia Iliopsoas)",
+            "english": "Iliac Fascia",
+            "turkishDefinition": "İliak fasya; iliyopsoas fasyasının musculus iliacus'u örten bölümü.",
+            "turkishShort": "İliak fasya",
+            "roots": "pars (parça) + ilium (kalça kemiği) + fascia (bant/kılıf) + psoas (bel kası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The part of the iliopsoas fascia covering iliacus.",
+            "ta2Term": "Fascia Iliaca"
+        },
+        {
+            "id": 1657,
+            "term": "Ligamentum Interfoveolare",
+            "english": "Interfoveolar Ligament",
+            "turkishDefinition": "İnterfoveolar bağ; fascia transversalis'in derin kasık halkasının iç yanındaki kalınlaşması; Hesselbach bağı olarak da bilinir.",
+            "turkishShort": "İnterfoveolar bağ",
+            "roots": "ligamentum (bağ) + inter- (arasında) + foveola (küçük çukur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "A thickening of the transversalis fascia on the medial side of the deep inguinal ring; also known as Hesselbach ligament."
+        },
+        {
+            "id": 1658,
+            "term": "Tractus Iliopubicus",
+            "english": "Iliopubic Tract",
+            "turkishDefinition": "İliopubik şerit; fascia transversalis'in ligamentum inguinale'nin arkasında ve ona paralel uzanan kalınlaşmış alt kenarı.",
+            "turkishShort": "İliopubik şerit",
+            "roots": "tractus (yol, şerit) + ilium (kalça kemiği) + pubis (çatı kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The thickened lower margin of the transversalis fascia, running deep and parallel to the inguinal ligament."
+        },
+        {
+            "id": 1659,
+            "term": "Fascia Umbilicalis",
+            "english": "Umbilical Fascia",
+            "turkishDefinition": "Göbek fasyası; fascia transversalis'in göbeğin arkasındaki kalınlaşmış bölümü.",
+            "turkishShort": "Göbek fasyası",
+            "roots": "fascia (bant/kılıf) + umbilicus (göbek)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The thickened part of the transversalis fascia behind the umbilicus."
+        },
+        {
+            "id": 1660,
+            "term": "Fascia Investiens Abdominis",
+            "english": "Investing Abdominal Fascia",
+            "turkishDefinition": "Karnın sarıcı fasyası; karın duvarı kaslarını ve aponevrozlarını dıştan saran fasya.",
+            "turkishShort": "Karnın sarıcı fasyası",
+            "roots": "fascia (bant/kılıf) + investiens (saran, örten) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The fascia investing the outer surface of the abdominal wall muscles and their aponeuroses."
+        },
+        {
+            "id": 1661,
+            "term": "Tela Subcutanea Abdominis",
+            "english": "Subcutaneous Tissue of Abdomen",
+            "turkishDefinition": "Karnın deri altı dokusu; karın derisi ile kas fasyası arasındaki doku; göbeğin altında yüzeyde yağlı, derinde zarımsı tabaka olarak ayrılır.",
+            "turkishShort": "Karnın deri altı dokusu",
+            "roots": "tela (doku) + sub- (altında) + cutis (deri) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The tissue between the abdominal skin and the muscular fascia; below the umbilicus it is divided into a superficial fatty and a deep membranous layer."
+        },
+        {
+            "id": 1662,
+            "term": "Stratum Membranosum (Tela Subcutanea Abdominis)",
+            "english": "Membranous Layer of Subcutaneous Tissue of Abdomen",
+            "turkishDefinition": "Karın deri altı dokusunun zarımsı tabakası; karnın deri altı dokusunun derindeki ince, lifli tabakası; Scarpa fasyası olarak da bilinir.",
+            "turkishShort": "Karın deri altı dokusunun zarımsı tabakası",
+            "roots": "stratum (tabaka) + membrana (zar) + tela (doku) + sub- (altında) + cutis (deri) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The thin, fibrous deep layer of the subcutaneous tissue of the abdomen; also known as Scarpa fascia."
+        },
+        {
+            "id": 1663,
+            "term": "Panniculus Adiposus (Tela Subcutanea Abdominis)",
+            "english": "Fatty Layer of Subcutaneous Tissue of Abdomen",
+            "turkishDefinition": "Karın deri altı dokusunun yağ tabakası; karnın deri altı dokusunun yüzeydeki yağlı tabakası; Camper fasyası olarak da bilinir.",
+            "turkishShort": "Karın deri altı dokusunun yağ tabakası",
+            "roots": "panniculus (ince örtü) + adiposus (yağlı) + tela (doku) + sub- (altında) + cutis (deri) + abdomen (karın)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "group": "Karın Fasyaları",
+            "englishDefinition": "The superficial fatty layer of the subcutaneous tissue of the abdomen; also known as Camper fascia."
+        },
+        {
+            "id": 1664,
+            "term": "Musculi Dorsi",
+            "english": "Muscles of Back",
+            "turkishDefinition": "Sırt kasları; ensenin altından kuyruk sokumuna kadar sırtta yer alan kasların ortak adı; omuz ve kaburgalara giden yüzeyel kaslarla omurganın öz kaslarını kapsar.",
+            "turkishShort": "Sırt kasları",
+            "roots": "musculus (kas) + dorsum (sırt)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The collective name for the muscles of the back, comprising the superficial muscles passing to the shoulder and ribs and the intrinsic muscles of the vertebral column.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1665,
+            "term": "Musculus Transversus Nuchae",
+            "english": "Transversus Nuchae Muscle",
+            "turkishDefinition": "Ensenin enine kası; bazı kişilerde bulunan, protuberantia occipitalis externa yakınından musculus sternocleidomastoideus'un tutunma yerine doğru enine uzanan ince kas.",
+            "turkishShort": "Ensenin enine kası",
+            "roots": "transversus (enine) + nucha (ense)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "A thin variant muscle passing transversely from near the external occipital protuberance towards the insertion of sternocleidomastoid.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1666,
+            "term": "Mm. Intertransversarii Anteriores Cervicis",
+            "english": "Anterior Cervical Intertransversarii",
+            "turkishDefinition": "Boynun ön enine çıkıntılar arası kasları; komşu boyun omurlarının enine çıkıntılarındaki ön tüberküller arasında uzanan küçük kaslar.",
+            "turkishShort": "Boynun ön enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + anterior (ön) + cervix (boyun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles between the anterior tubercles of the transverse processes of adjacent cervical vertebrae.",
+            "group": "Sırt",
+            "ta2Term": "Musculi Intertransversarii Anteriores Colli"
+        },
+        {
+            "id": 1667,
+            "term": "Mm. Intertransversarii Posteriores Laterales Cervicis",
+            "english": "Lateral Posterior Cervical Intertransversarii",
+            "turkishDefinition": "Boynun arka dış enine çıkıntılar arası kasları; komşu boyun omurlarının enine çıkıntılarındaki arka tüberküller arasında, dış yanda uzanan küçük kaslar.",
+            "turkishShort": "Boynun arka dış enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + posterior (arka) + lateralis (dış yan) + cervix (boyun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles lying laterally between the posterior tubercles of the transverse processes of adjacent cervical vertebrae.",
+            "group": "Sırt",
+            "ta2Term": "Musculi Intertransversarii Posteriores Laterales Colli"
+        },
+        {
+            "id": 1668,
+            "term": "Mm. Intertransversarii Laterales Lumborum",
+            "english": "Lateral Lumbar Intertransversarii",
+            "turkishDefinition": "Belin dış enine çıkıntılar arası kasları; komşu bel omurlarının enine çıkıntıları arasında uzanan küçük kaslar.",
+            "turkishShort": "Belin dış enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + lateralis (dış yan) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles between the transverse processes of adjacent lumbar vertebrae.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1669,
+            "term": "Fascia Nuchae",
+            "english": "Nuchal Fascia",
+            "turkishDefinition": "Ense fasyası; ensenin derin kaslarını örten, orta hatta ligamentum nuchae'ye tutunan fasya.",
+            "turkishShort": "Ense fasyası",
+            "roots": "fascia (bant/kılıf) + nucha (ense)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the deep muscles of the back of the neck, attached to the nuchal ligament in the midline.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1670,
+            "term": "Musculi Dorsi Proprii",
+            "english": "Muscles of Back Proper",
+            "turkishDefinition": "Sırtın öz kasları; omurganın iki yanında uzanan, spinal sinirlerin arka dallarıyla uyarılan derin sırt kaslarının ortak adı; omurgayı dik tutar ve hareket ettirir.",
+            "turkishShort": "Sırtın öz kasları",
+            "roots": "musculus (kas) + dorsum (sırt) + proprius (kendine özgü)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The deep muscles along the vertebral column supplied by the posterior rami of spinal nerves, which hold it erect and move it.",
+            "group": "Sırt",
+            "ta2Term": "Musculi Epaxiales"
+        },
+        {
+            "id": 1671,
+            "term": "Aponeurosis Musculi Erectoris Spinae",
+            "english": "Erector Spinae Aponeurosis",
+            "turkishDefinition": "Erector spinae aponevrozu; musculus erector spinae'nin sakrum, bel omurlarının dikensi çıkıntıları ve crista iliaca'dan başlayan geniş ortak kirişi.",
+            "turkishShort": "Erector spinae aponevrozu",
+            "roots": "aponeurosis (geniş yassı kiriş) + erector (dikleştirici) + spina (omurga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The broad common tendon of erector spinae arising from the sacrum, the lumbar spinous processes and the iliac crest.",
+            "group": "Sırt",
+            "ta2Term": "Aponeurosis Erectoris Spinae"
+        },
+        {
+            "id": 1672,
+            "term": "Septum Intermusculare (Musculus Erector Spinae)",
+            "english": "Intermuscular Septum of Erector Spinae",
+            "turkishDefinition": "Erector spinae'nin kaslar arası bölmesi; bel bölgesinde musculus longissimus ile musculus iliocostalis'in liflerini ayıran bağ dokusu perdesi.",
+            "turkishShort": "Erector spinae'nin kaslar arası bölmesi",
+            "roots": "septum (bölme) + inter- (arasında) + musculus (kas) + erector (dikleştirici) + spina (omurga)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The connective tissue partition separating the lumbar fibres of longissimus from those of iliocostalis.",
+            "group": "Sırt",
+            "ta2Term": "Septum Intermusculare Erectoris Spinae"
+        },
+        {
+            "id": 1673,
+            "term": "Pars Lumbalis (Musculus Longissimus Thoracis)",
+            "english": "Lumbar Part of Longissimus Thoracis",
+            "turkishDefinition": "Longissimus thoracis'in bel parçası; musculus longissimus thoracis'in bel omurlarının enine ve aksesuar çıkıntıları ile os ilium arasında uzanan bölümü.",
+            "turkishShort": "Longissimus thoracis'in bel parçası",
+            "roots": "pars (parça) + lumbalis (bele ait) + longissimus (en uzun) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of longissimus thoracis extending between the transverse and accessory processes of the lumbar vertebrae and the ilium.",
+            "group": "Sırt",
+            "ta2Term": "Pars Lumbalis Musculi Longissimi Thoracis"
+        },
+        {
+            "id": 1674,
+            "term": "Musculi Spinotransversales",
+            "english": "Spinotransversales",
+            "turkishDefinition": "Spinotransvers kaslar; dikensi çıkıntılardan başlayıp yukarı ve dışa, kafatasına ve boyun omurlarının enine çıkıntılarına uzanan kas grubu; musculus splenius capitis ve colli bu gruptadır.",
+            "turkishShort": "Spinotransvers kaslar",
+            "roots": "musculus (kas) + spina (diken) + transversus (enine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The muscle group running upwards and laterally from the spinous processes to the skull and cervical transverse processes, comprising splenius capitis and splenius colli.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1676,
+            "term": "Musculi Transversospinales",
+            "english": "Transversospinales",
+            "turkishDefinition": "Transversospinal kaslar; enine çıkıntılardan daha yukarıdaki omurların dikensi çıkıntılarına eğik uzanan derin kas grubu; musculus semispinalis, multifidus ve rotatores bu gruptadır.",
+            "turkishShort": "Transversospinal kaslar",
+            "roots": "musculus (kas) + transversus (enine) + spina (diken)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The deep muscle group running obliquely from the transverse processes to the spinous processes of higher vertebrae, comprising semispinalis, multifidus and rotatores.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1677,
+            "term": "Musculus Multifidus Thoracis",
+            "english": "Multifidus Thoracis Muscle",
+            "turkishDefinition": "Sırt multifidus kası; multifidus kaslarının göğüs bölgesindeki bölümü; torakal omurların enine çıkıntılarından daha yukarıdaki omurların dikensi çıkıntılarına uzanır.",
+            "turkishShort": "Sırt multifidus kası",
+            "roots": "multi- (çok) + fidus (bölünmüş) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The thoracic part of multifidus, running from the thoracic transverse processes to the spinous processes of higher vertebrae.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1678,
+            "term": "Musculus Multifidus Cervicis",
+            "english": "Multifidus Cervicis Muscle",
+            "turkishDefinition": "Boyun multifidus kası; multifidus kaslarının boyun bölgesindeki bölümü; alt boyun omurlarının eklem çıkıntılarından daha yukarıdaki omurların dikensi çıkıntılarına uzanır.",
+            "turkishShort": "Boyun multifidus kası",
+            "roots": "multi- (çok) + fidus (bölünmüş) + cervix (boyun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The cervical part of multifidus, running from the articular processes of the lower cervical vertebrae to the spinous processes of higher vertebrae.",
+            "group": "Sırt",
+            "ta2Term": "Musculus Multifidus Colli"
+        },
+        {
+            "id": 1679,
+            "term": "Mm. Rotatores Lumborum",
+            "english": "Rotatores Lumborum",
+            "turkishDefinition": "Bel döndürücü kasları; rotatores kaslarının bel bölgesindeki bölümü; herkeste bulunmaz.",
+            "turkishShort": "Bel döndürücü kasları",
+            "roots": "rotator (döndürücü) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The lumbar part of the rotatores; not present in everyone.",
+            "group": "Sırt",
+            "ta2Term": "Rotatores Lumborum"
+        },
+        {
+            "id": 1680,
+            "term": "Mm. Rotatores Thoracis",
+            "english": "Rotatores Thoracis",
+            "turkishDefinition": "Sırt döndürücü kasları; rotatores kaslarının göğüs bölgesindeki, en gelişmiş bölümü; enine çıkıntıdan bir ya da iki üstteki omura uzanır.",
+            "turkishShort": "Sırt döndürücü kasları",
+            "roots": "rotator (döndürücü) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The thoracic and best developed part of the rotatores, running from a transverse process to the vertebra one or two levels above.",
+            "group": "Sırt",
+            "ta2Term": "Rotatores Thoracis"
+        },
+        {
+            "id": 1681,
+            "term": "Mm. Interspinales Lumborum",
+            "english": "Interspinales Lumborum",
+            "turkishDefinition": "Bel dikenler arası kasları; komşu bel omurlarının dikensi çıkıntıları arasında, orta hattın iki yanında çiftler hâlinde uzanan küçük kaslar.",
+            "turkishShort": "Bel dikenler arası kasları",
+            "roots": "inter- (arasında) + spina (diken) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small paired muscles on either side of the midline between the spinous processes of adjacent lumbar vertebrae.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1682,
+            "term": "Mm. Interspinales Thoracis",
+            "english": "Interspinales Thoracis",
+            "turkishDefinition": "Sırt dikenler arası kasları; torakal omurların dikensi çıkıntıları arasındaki küçük kaslar; genellikle yalnız göğüs omurgasının üst ve alt uçlarında bulunur.",
+            "turkishShort": "Sırt dikenler arası kasları",
+            "roots": "inter- (arasında) + spina (diken) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles between the thoracic spinous processes, usually found only at the upper and lower ends of the thoracic spine.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1683,
+            "term": "Mm. Intertransversarii Mediales Lumborum",
+            "english": "Medial Lumbar Intertransversarii",
+            "turkishDefinition": "Belin iç enine çıkıntılar arası kasları; bir bel omurunun aksesuar çıkıntısından alttaki omurun mamiller çıkıntısına uzanan küçük kaslar.",
+            "turkishShort": "Belin iç enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + medialis (iç yan) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles running from the accessory process of a lumbar vertebra to the mamillary process of the vertebra below.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1684,
+            "term": "Mm. Intertransversarii Thoracis",
+            "english": "Thoracic Intertransversarii",
+            "turkishDefinition": "Sırtın enine çıkıntılar arası kasları; torakal omurların enine çıkıntıları arasındaki küçük kaslar; genellikle göğüs omurgasının alt bölümünde bulunur.",
+            "turkishShort": "Sırtın enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + thorax (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "Small muscles between the thoracic transverse processes, usually found in the lower thoracic spine.",
+            "group": "Sırt"
+        },
+        {
+            "id": 1685,
+            "term": "Mm. Intertransversarii Posteriores Mediales Cervicis",
+            "english": "Medial Posterior Cervical Intertransversarii",
+            "turkishDefinition": "Boynun arka iç enine çıkıntılar arası kasları; komşu boyun omurlarının enine çıkıntıları arasında, arkadaki kasların iç yanda kalan bölümü.",
+            "turkishShort": "Boynun arka iç enine çıkıntılar arası kasları",
+            "roots": "inter- (arasında) + transversus (enine) + posterior (arka) + medialis (iç yan) + cervix (boyun)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The medial portion of the posterior muscles between the transverse processes of adjacent cervical vertebrae.",
+            "group": "Sırt",
+            "ta2Term": "Musculi Intertransversarii Posteriores Mediales Colli"
+        },
+        {
+            "id": 1686,
+            "term": "Lamina Posterior (Fascia Thoracolumbalis)",
+            "english": "Posterior Layer of Thoracolumbar Fascia",
+            "turkishDefinition": "Torakolumbal fasyanın arka yaprağı; torakolumbal fasyanın dikensi çıkıntılara tutunan ve musculus erector spinae'yi arkadan örten yaprağı; musculus latissimus dorsi bu yapraktan başlar.",
+            "turkishShort": "Torakolumbal fasyanın arka yaprağı",
+            "roots": "lamina (yaprak, tabaka) + posterior (arka) + fascia (bant/kılıf) + thorax (göğüs) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The layer attached to the spinous processes and covering erector spinae from behind; latissimus dorsi arises from it.",
+            "group": "Sırt",
+            "ta2Term": "Lamina Posterior Fasciae Thoracolumbaris"
+        },
+        {
+            "id": 1687,
+            "term": "Lamina Media (Fascia Thoracolumbalis)",
+            "english": "Middle Layer of Thoracolumbar Fascia",
+            "turkishDefinition": "Torakolumbal fasyanın orta yaprağı; torakolumbal fasyanın bel omurlarının enine çıkıntılarına tutunan, musculus erector spinae ile musculus quadratus lumborum'u ayıran yaprağı.",
+            "turkishShort": "Torakolumbal fasyanın orta yaprağı",
+            "roots": "lamina (yaprak, tabaka) + medius (orta) + fascia (bant/kılıf) + thorax (göğüs) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The layer attached to the lumbar transverse processes, separating erector spinae from quadratus lumborum.",
+            "group": "Sırt",
+            "ta2Term": "Lamina Media Fasciae Thoracolumbaris"
+        },
+        {
+            "id": 1688,
+            "term": "Lamina Anterior (Fascia Thoracolumbalis)",
+            "english": "Anterior Layer of Thoracolumbar Fascia",
+            "turkishDefinition": "Torakolumbal fasyanın ön yaprağı; torakolumbal fasyanın musculus quadratus lumborum'un ön yüzünü örten ince yaprağı.",
+            "turkishShort": "Torakolumbal fasyanın ön yaprağı",
+            "roots": "lamina (yaprak, tabaka) + anterior (ön) + fascia (bant/kılıf) + thorax (göğüs) + lumbus (bel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The thin layer covering the front of quadratus lumborum.",
+            "group": "Sırt",
+            "ta2Term": "Lamina Anterior Fasciae Thoracolumbaris"
+        },
+        {
+            "id": 1689,
+            "term": "Fascia Pelvis Visceralis",
+            "english": "Visceral Pelvic Fascia",
+            "turkishDefinition": "Pelvisin organ fasyası; pelvis içindeki organları saran fasya tabakası.",
+            "turkishShort": "Pelvisin organ fasyası",
+            "roots": "fascia (bant/kılıf) + pelvis (leğen) + viscera (iç organlar)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascial layer enclosing the pelvic organs.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1690,
+            "term": "Fascia Rectoprostatica",
+            "english": "Rectoprostatic Fascia",
+            "turkishDefinition": "Rektoprostatik fasya; erkekte prostat ve mesane ile rektum arasındaki fasya bölmesi; diğer adı septum rectovesicale'dir.",
+            "turkishShort": "Rektoprostatik fasya",
+            "roots": "fascia (bant/kılıf) + rectum (kalın bağırsağın son bölümü) + prostata (prostat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascial partition between the prostate and bladder and the rectum in males; also called the rectovesical septum.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1691,
+            "term": "Fascia Rectovaginalis",
+            "english": "Rectovaginal Fascia",
+            "turkishDefinition": "Rektovajinal fasya; kadında vajina ile rektum arasındaki fasya bölmesi; diğer adı septum rectovaginale'dir.",
+            "turkishShort": "Rektovajinal fasya",
+            "roots": "fascia (bant/kılıf) + rectum (kalın bağırsağın son bölümü) + vagina (döl yolu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascial partition between the vagina and the rectum in females; also called the rectovaginal septum.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1692,
+            "term": "Fascia Pelvis Parietalis",
+            "english": "Parietal Pelvic Fascia",
+            "turkishDefinition": "Pelvisin duvar fasyası; pelvis duvarının ve tabanının iç yüzünü döşeyen fasya; örttüğü kasa göre fascia obturatoria gibi adlar alır.",
+            "turkishShort": "Pelvisin duvar fasyası",
+            "roots": "fascia (bant/kılıf) + pelvis (leğen) + parietalis (duvara ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia lining the walls and floor of the pelvis, named by the muscle it covers, such as the obturator fascia.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Fascia Parietalis Pelvis"
+        },
+        {
+            "id": 1693,
+            "term": "Fascia Obturatoria",
+            "english": "Obturator Fascia",
+            "turkishDefinition": "Obturator fasya; musculus obturatorius internus'un pelvise bakan yüzünü örten fasya; musculus levator ani'nin bir bölümü bu fasyadan başlar.",
+            "turkishShort": "Obturator fasya",
+            "roots": "fascia (bant/kılıf) + obturatorius (kapatıcı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the pelvic surface of obturator internus; part of levator ani arises from it.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1694,
+            "term": "Arcus Tendineus Fasciae Pelvis",
+            "english": "Tendinous Arch of Pelvic Fascia",
+            "turkishDefinition": "Pelvis fasyasının kirişsel kemeri; pelvisin duvar ve organ fasyalarının birleştiği yerde, pubis'ten spina ischiadica'ya uzanan kalınlaşmış fasya bandı.",
+            "turkishShort": "Pelvis fasyasının kirişsel kemeri",
+            "roots": "arcus (kemer) + tendineus (kirişe ait) + fascia (bant/kılıf) + pelvis (leğen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The thickened band of fascia running from the pubis to the ischial spine where the parietal and visceral pelvic fasciae meet.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1695,
+            "term": "Fascia Musculi Piriformis",
+            "english": "Piriformis Fascia",
+            "turkishDefinition": "Piriformis fasyası; musculus piriformis'in pelvise bakan yüzünü örten fasya.",
+            "turkishShort": "Piriformis fasyası",
+            "roots": "fascia (bant/kılıf) + pirum (armut) + forma (biçim)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the pelvic surface of piriformis.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1696,
+            "term": "Fascia Superior Diaphragmatis Pelvis",
+            "english": "Superior Fascia of Pelvic Diaphragm",
+            "turkishDefinition": "Pelvis diyaframının üst fasyası; pelvis diyaframının pelvis boşluğuna bakan üst yüzünü örten fasya.",
+            "turkishShort": "Pelvis diyaframının üst fasyası",
+            "roots": "fascia (bant/kılıf) + superior (üst) + dia- (arasında) + phragma (perde) + pelvis (leğen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the upper surface of the pelvic diaphragm, facing the pelvic cavity.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1697,
+            "term": "Fascia Praesacralis",
+            "english": "Presacral Fascia",
+            "turkishDefinition": "Presakral fasya; sakrumun ön yüzünü, rektumun arkasında örten fasya.",
+            "turkishShort": "Presakral fasya",
+            "roots": "fascia (bant/kılıf) + prae- (önünde) + sacrum (kuyruk sokumu üstü kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the front of the sacrum behind the rectum.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Fascia Presacralis"
+        },
+        {
+            "id": 1698,
+            "term": "Fascia Rectosacralis",
+            "english": "Rectosacral Fascia",
+            "turkishDefinition": "Rektosakral fasya; sakrumun önündeki fasyadan rektumun arkasına uzanan fasya bandı.",
+            "turkishShort": "Rektosakral fasya",
+            "roots": "fascia (bant/kılıf) + rectum (kalın bağırsağın son bölümü) + sacrum (kuyruk sokumu üstü kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The band of fascia passing from the presacral fascia to the back of the rectum.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1699,
+            "term": "Fascia Inferior Diaphragmatis Pelvis",
+            "english": "Inferior Fascia of Pelvic Diaphragm",
+            "turkishDefinition": "Pelvis diyaframının alt fasyası; pelvis diyaframının fossa ischioanalis'e bakan alt yüzünü örten fasya.",
+            "turkishShort": "Pelvis diyaframının alt fasyası",
+            "roots": "fascia (bant/kılıf) + inferior (alt) + dia- (arasında) + phragma (perde) + pelvis (leğen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the lower surface of the pelvic diaphragm, facing the ischio-anal fossa.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1700,
+            "term": "Musculus Puboperinealis",
+            "english": "Puboperinealis Muscle",
+            "turkishDefinition": "Puboperineal kas; musculus levator ani'nin pubis'ten corpus perineale'ye uzanan bölümü.",
+            "turkishShort": "Puboperineal kas",
+            "roots": "pubis (çatı kemiği) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of levator ani running from the pubis to the perineal body.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1701,
+            "term": "Musculus Puboprostaticus",
+            "english": "Puboprostaticus Muscle",
+            "turkishDefinition": "Puboprostatik kas; erkekte musculus levator ani'nin pubis'ten prostatın iki yanına uzanan bölümü; diğer adı musculus levator prostatae'dir.",
+            "turkishShort": "Puboprostatik kas",
+            "roots": "pubis (çatı kemiği) + prostata (prostat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of levator ani in males running from the pubis alongside the prostate; also called levator prostatae.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1702,
+            "term": "Musculus Pubovaginalis",
+            "english": "Pubovaginalis Muscle",
+            "turkishDefinition": "Pubovajinal kas; kadında musculus levator ani'nin pubis'ten vajinanın iki yan duvarına uzanan bölümü.",
+            "turkishShort": "Pubovajinal kas",
+            "roots": "pubis (çatı kemiği) + vagina (döl yolu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of levator ani in females running from the pubis to the lateral walls of the vagina.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1703,
+            "term": "Arcus Tendineus Musculi Levatoris Ani",
+            "english": "Tendinous Arch of Levator Ani",
+            "turkishDefinition": "Levator ani'nin kirişsel kemeri; fascia obturatoria'nın pubis'ten spina ischiadica'ya doğru uzanan kalınlaşması; musculus levator ani'nin bir bölümü buradan başlar.",
+            "turkishShort": "Levator ani'nin kirişsel kemeri",
+            "roots": "arcus (kemer) + tendineus (kirişe ait) + levator (kaldırıcı) + anus (makat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The thickening of the obturator fascia running from the pubis towards the ischial spine, from which part of levator ani arises.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Arcus Tendineus Levatoris Ani"
+        },
+        {
+            "id": 1704,
+            "term": "Hiatus Urogenitalis",
+            "english": "Urogenital Hiatus",
+            "turkishDefinition": "Ürogenital açıklık; musculus levator ani'nin ön bölümündeki açıklık; üretra, kadında ayrıca vajina buradan geçer.",
+            "turkishShort": "Ürogenital açıklık",
+            "roots": "hiatus (açıklık) + urina (idrar) + genitalis (üremeye ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The gap in the anterior part of levator ani, transmitting the urethra and, in females, the vagina.",
+            "group": "Pelvis Tabanı"
+        },
+        {
+            "id": 1705,
+            "term": "Pars Subcutanea (Musculus Sphincter Ani Externus)",
+            "english": "Subcutaneous Part of External Anal Sphincter",
+            "turkishDefinition": "Dış anal sfinkterin deri altı parçası; dış anal sfinkterin anüsün çevresinde, derinin hemen altında yer alan bölümü.",
+            "turkishShort": "Dış anal sfinkterin deri altı parçası",
+            "roots": "pars (parça) + sub- (altında) + cutis (deri) + sphincter (büzücü) + anus (makat) + externus (dış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of the external anal sphincter lying just beneath the skin around the anus.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Pars Subcutanea Sphincteris Externi Ani"
+        },
+        {
+            "id": 1706,
+            "term": "Pars Superficialis (Musculus Sphincter Ani Externus)",
+            "english": "Superficial Part of External Anal Sphincter",
+            "turkishDefinition": "Dış anal sfinkterin yüzeyel parçası; dış anal sfinkterin arkada kuyruk sokumu, önde corpus perineale ile bağlantılı bölümü.",
+            "turkishShort": "Dış anal sfinkterin yüzeyel parçası",
+            "roots": "pars (parça) + superficialis (yüzeysel) + sphincter (büzücü) + anus (makat) + externus (dış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of the external anal sphincter connected with the coccyx behind and the perineal body in front.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Pars Superficialis Sphincteris Externi Ani"
+        },
+        {
+            "id": 1707,
+            "term": "Pars Profunda (Musculus Sphincter Ani Externus)",
+            "english": "Deep Part of External Anal Sphincter",
+            "turkishDefinition": "Dış anal sfinkterin derin parçası; dış anal sfinkterin anal kanalın üst bölümünü çevreleyen ve musculus puborectalis ile kaynaşan bölümü.",
+            "turkishShort": "Dış anal sfinkterin derin parçası",
+            "roots": "pars (parça) + profundus (derin) + sphincter (büzücü) + anus (makat) + externus (dış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The part of the external anal sphincter surrounding the upper anal canal and blending with puborectalis.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Pars Profunda Sphincteris Externi Ani"
+        },
+        {
+            "id": 1708,
+            "term": "Corpus Anococcygeum",
+            "english": "Anococcygeal Body",
+            "turkishDefinition": "Anokoksigeal cisim; anal kanal ile kuyruk sokumu arasında, kas ve kiriş liflerinin katmanlar hâlinde birleştiği yapı; geleneksel olarak ligamentum anococcygeum diye de anılır.",
+            "turkishShort": "Anokoksigeal cisim",
+            "roots": "corpus (gövde, cisim) + anus (makat) + coccyx (kuyruk sokumu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The layered structure of muscle and tendon fibres between the anal canal and the coccyx; traditionally also called the anococcygeal ligament.",
+            "group": "Pelvis Tabanı",
+            "ta2Term": "Septum Postanale"
+        },
+        {
+            "id": 1709,
+            "term": "Musculi Perinei",
+            "english": "Perineal Muscles",
+            "turkishDefinition": "Perine kasları; pelvis diyaframının altında, anüs ve ürogenital bölge çevresinde yer alan kasların ortak adı.",
+            "turkishShort": "Perine kasları",
+            "roots": "musculus (kas) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The collective name for the muscles below the pelvic diaphragm around the anus and urogenital region.",
+            "group": "Perine"
+        },
+        {
+            "id": 1710,
+            "term": "Corpus Perineale",
+            "english": "Perineal Body",
+            "turkishDefinition": "Perine cismi; anal kanalın önünde, orta hatta perine kaslarının birleştiği fibromusküler düğüm; pelvis tabanının desteğinde rol oynar.",
+            "turkishShort": "Perine cismi",
+            "roots": "corpus (gövde, cisim) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fibromuscular node in the midline in front of the anal canal where the perineal muscles converge; it helps support the pelvic floor.",
+            "group": "Perine"
+        },
+        {
+            "id": 1711,
+            "term": "Compartimentum Superficiale Perinei",
+            "english": "Superficial Perineal Pouch",
+            "turkishDefinition": "Yüzeyel perine bölmesi; membrana perinei ile fascia perinei arasındaki bölme; musculus ischiocavernosus, bulbospongiosus ve transversus perinei superficialis burada bulunur.",
+            "turkishShort": "Yüzeyel perine bölmesi",
+            "roots": "compartimentum (bölme) + superficialis (yüzeysel) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The compartment between the perineal membrane and the perineal fascia, containing ischiocavernosus, bulbospongiosus and the superficial transverse perineal muscle.",
+            "group": "Perine",
+            "ta2Term": "Spatium Superficiale Perinei"
+        },
+        {
+            "id": 1712,
+            "term": "Fascia Perinei",
+            "english": "Perineal Fascia",
+            "turkishDefinition": "Perine fasyası; yüzeyel perine kaslarını alttan örten ve yüzeyel perine bölmesini sınırlayan fasya.",
+            "turkishShort": "Perine fasyası",
+            "roots": "fascia (bant/kılıf) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fascia covering the superficial perineal muscles from below and bounding the superficial perineal pouch.",
+            "group": "Perine"
+        },
+        {
+            "id": 1713,
+            "term": "Musculus Transversus Perinei Superficialis",
+            "english": "Superficial Transverse Perineal Muscle",
+            "turkishDefinition": "Yüzeyel enine perine kası; tuber ischiadicum'dan corpus perineale'ye enine uzanan ince kas.",
+            "turkishShort": "Yüzeyel enine perine kası",
+            "roots": "transversus (enine) + perineum (perine) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "A thin muscle running transversely from the ischial tuberosity to the perineal body.",
+            "group": "Perine",
+            "ta2Term": "Musculus Transversus Superficialis Perinei"
+        },
+        {
+            "id": 1714,
+            "term": "Musculus Ischiocavernosus",
+            "english": "Ischiocavernosus Muscle",
+            "turkishDefinition": "İskiyokavernöz kas; os ischii'den başlayıp penis ya da klitoris bacağını örten kas; ereksiyonun sürdürülmesine yardım eder.",
+            "turkishShort": "İskiyokavernöz kas",
+            "roots": "ischium (oturga kemiği) + cavernosus (süngersi, boşluklu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The muscle arising from the ischium and covering the crus of the penis or clitoris; it helps maintain erection.",
+            "group": "Perine"
+        },
+        {
+            "id": 1715,
+            "term": "Musculus Bulbospongiosus",
+            "english": "Bulbospongiosus Muscle",
+            "turkishDefinition": "Bulbospongiöz kas; corpus perineale'den öne uzanan kas; erkekte bulbus penis'i sarar ve üretranın boşalmasına yardım eder, kadında vajina girişinin iki yanında uzanır.",
+            "turkishShort": "Bulbospongiöz kas",
+            "roots": "bulbus (soğan biçimli yapı) + spongia (sünger)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The muscle running forward from the perineal body; in males it surrounds the bulb of the penis and helps empty the urethra, in females it lies on either side of the vaginal orifice.",
+            "group": "Perine"
+        },
+        {
+            "id": 1716,
+            "term": "Saccus Profundus Perinei",
+            "english": "Deep Perineal Pouch",
+            "turkishDefinition": "Derin perine bölgesi; membrana perinei'nin üzerindeki bölge; üretranın bir bölümünü ve dış üretra sfinkterini içerir. Üstten kapalı gerçek bir kese değildir.",
+            "turkishShort": "Derin perine bölgesi",
+            "roots": "saccus (kese) + profundus (derin) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The region above the perineal membrane, containing part of the urethra and the external urethral sphincter; it is not a truly closed pouch.",
+            "group": "Perine",
+            "ta2Term": "Spatium Profundum Perinei"
+        },
+        {
+            "id": 1717,
+            "term": "Membrana Perinei",
+            "english": "Perineal Membrane",
+            "turkishDefinition": "Perine zarı; pubis ve iskiyum kolları arasında gerilen fibröz zar; dış genital organların tutunmasına destek olur.",
+            "turkishShort": "Perine zarı",
+            "roots": "membrana (zar) + perineum (perine)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fibrous membrane stretched between the pubic and ischial rami, giving attachment to the external genitalia.",
+            "group": "Perine"
+        },
+        {
+            "id": 1718,
+            "term": "Musculus Transversus Perinei Profundus",
+            "english": "Deep Transverse Perineal Muscle",
+            "turkishDefinition": "Derin enine perine kası; erkekte membrana perinei'nin üzerinde enine uzanan kas; kadında bu yerde yalnız düz kas lifleri bulunur.",
+            "turkishShort": "Derin enine perine kası",
+            "roots": "transversus (enine) + perineum (perine) + profundus (derin)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "In males, the muscle running transversely above the perineal membrane; in females only smooth muscle fibres are found in this position.",
+            "group": "Perine",
+            "ta2Term": "Musculus Transversus Profundus Perinei"
+        },
+        {
+            "id": 1719,
+            "term": "Musculus Sphincter Urethrae Externus",
+            "english": "External Urethral Sphincter",
+            "turkishDefinition": "Dış üretra sfinkteri; üretrayı saran, idrarı istemli olarak tutmayı sağlayan çizgili kas; erkekte ve kadında yapısı farklıdır.",
+            "turkishShort": "Dış üretra sfinkteri",
+            "roots": "sphincter (büzücü) + urethra (idrar kanalı) + externus (dış)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The striated muscle surrounding the urethra that provides voluntary control of urination; its structure differs between males and females.",
+            "group": "Perine",
+            "ta2Term": "Sphincter Externus Urethrae Masculinae; Sphincter Externus Urethrae Femininae"
+        },
+        {
+            "id": 1720,
+            "term": "Musculus Compressor Urethrae",
+            "english": "Compressor Urethrae Muscle",
+            "turkishDefinition": "Üretra sıkıştırıcı kası; kadında dış üretra sfinkterinin bir parçası; iskiyopubik koldan üretranın önüne uzanır ve üretrayı sıkıştırır.",
+            "turkishShort": "Üretra sıkıştırıcı kası",
+            "roots": "compressor (sıkıştırıcı) + urethra (idrar kanalı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "In females, a part of the external urethral sphincter passing from the ischiopubic ramus in front of the urethra and compressing it.",
+            "group": "Perine",
+            "ta2Term": "Compressor Urethrae"
+        },
+        {
+            "id": 1721,
+            "term": "Musculus Sphincter Urethrovaginalis",
+            "english": "Sphincter Urethrovaginalis Muscle",
+            "turkishDefinition": "Üretrovajinal sfinkter; kadında üretra ile vajinayı birlikte saran çizgili kas; dış üretra sfinkterinin bir parçasıdır.",
+            "turkishShort": "Üretrovajinal sfinkter",
+            "roots": "sphincter (büzücü) + urethra (idrar kanalı) + vagina (döl yolu)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "In females, the striated muscle surrounding the urethra and vagina together; a part of the external urethral sphincter.",
+            "group": "Perine",
+            "ta2Term": "Sphincter Urethrovaginalis"
+        },
+        {
+            "id": 1722,
+            "term": "Fossa Ischioanalis",
+            "english": "Ischio-anal Fossa",
+            "turkishDefinition": "İskiyoanal çukur; anal kanalın iki yanında, pelvis diyaframının altında yer alan yağ dokusuyla dolu kama biçimli boşluk.",
+            "turkishShort": "İskiyoanal çukur",
+            "roots": "fossa (çukur) + ischium (oturga kemiği) + anus (makat)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The fat-filled, wedge-shaped space on either side of the anal canal below the pelvic diaphragm.",
+            "group": "Perine"
+        },
+        {
+            "id": 1723,
+            "term": "Canalis Pudendalis",
+            "english": "Pudendal Canal",
+            "turkishDefinition": "Pudendal kanal; fossa ischioanalis'in dış duvarında, fascia obturatoria içindeki kanal; nervus pudendus ile vasa pudenda interna buradan geçer. Alcock kanalı olarak da bilinir.",
+            "turkishShort": "Pudendal kanal",
+            "roots": "canalis (kanal) + pudendus (dış genital bölgeye ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "trunk_muscles",
+            "englishDefinition": "The canal within the obturator fascia on the lateral wall of the ischio-anal fossa, transmitting the pudendal nerve and internal pudendal vessels; also known as Alcock canal.",
+            "group": "Perine"
         }
     ],
     "upper_extremity_muscles": [
