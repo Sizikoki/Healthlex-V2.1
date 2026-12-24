@@ -38,23 +38,23 @@ const TermCard = React.memo(({
     <div
       className="group relative bg-card text-card-foreground rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-border flex flex-col justify-between min-h-[260px]"
     >
-      {/* Category Badge */}
-      <div className="absolute top-3 right-3 z-10">
-        <span
-          lang={currentLanguage === 'en' ? 'en' : 'tr'}
-          className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wide bg-muted text-muted-foreground border border-border/50"
-        >
-          {categoryBadgeText.toLocaleUpperCase(currentLanguage === 'en' ? 'en-US' : 'tr-TR')}
-        </span>
-      </div>
-
       {/* Card body */}
       <div className="p-5 flex flex-col h-full justify-between">
         <div>
+          {/* Category Badge */}
+          <div className="mb-2">
+            <span
+              lang={currentLanguage === 'en' ? 'en' : 'tr'}
+              className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wide bg-muted text-muted-foreground border border-border/50"
+            >
+              {categoryBadgeText.toLocaleUpperCase(currentLanguage === 'en' ? 'en-US' : 'tr-TR')}
+            </span>
+          </div>
+
           {/* Title */}
-          <div className="mb-2 pr-28 pt-1">
+          <div className="mb-2">
             <Link to={`/study/${getTermSlug(term.term)}`} className="block">
-              <h3 className="text-lg font-bold leading-tight text-foreground font-serif tracking-tight hover:text-primary transition-colors cursor-pointer">
+              <h3 className="text-lg font-bold leading-tight text-foreground font-serif tracking-tight hover:text-primary transition-colors cursor-pointer break-words">
                 {formatMedicalTerm(term.term)}
               </h3>
             </Link>
