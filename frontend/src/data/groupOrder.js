@@ -17,8 +17,21 @@ export const CATEGORY_GROUP_ORDER = {
     'Concha Nasalis Inferior',
     'Os Hyoideum'
   ],
+  trunk_bones: [
+    'Columna Vertebralis',
+    'Vertebra',
+    'Vertebrae Cervicales',
+    'Vertebrae Thoracicae',
+    'Vertebrae Lumbales',
+    'Os Sacrum',
+    'Os Coccygis',
+    'Costae',
+    'Sternum',
+    'Cavea Thoracis'
+  ],
   lower_extremity_bones: [
     'Os Coxae',
+    'Pelvis',
     'Femur',
     'Patella',
     'Tibia',
