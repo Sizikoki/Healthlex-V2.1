@@ -9109,6 +9109,646 @@ export const medicalTermsData = {
             "englishDefinition": "The lowest point of the scapula, formed where the medial and lateral borders converge.",
             "group": "Scapula"
         }
+    ,
+        {
+            "id": 1724,
+            "term": "Ossa Membri Superioris",
+            "english": "Bones of Upper Limb",
+            "turkishDefinition": "Üst ekstremite kemikleri; omuz kuşağı, kol, önkol ve el kemiklerinin ortak adı.",
+            "turkishShort": "Üst ekstremite kemikleri",
+            "roots": "os (kemik) + membrum (uzuv) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The collective name for the bones of the pectoral girdle, arm, forearm and hand.",
+            "group": "Üst Ekstremite Geneli"
+        },
+        {
+            "id": 1725,
+            "term": "Cingulum Pectorale",
+            "english": "Pectoral Girdle",
+            "turkishDefinition": "Omuz kuşağı; scapula ile clavicula'nın oluşturduğu, kolu gövdeye bağlayan kemik kuşak. Cingulum membri superioris olarak da bilinir.",
+            "turkishShort": "Omuz kuşağı",
+            "roots": "cingulum (kuşak) + pectoralis (göğse ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The bony girdle formed by the scapula and clavicle, connecting the upper limb to the trunk.",
+            "group": "Üst Ekstremite Geneli"
+        },
+        {
+            "id": 1726,
+            "term": "Ossa Membri Superioris Liberi",
+            "english": "Bones of Free Part of Upper Limb",
+            "turkishDefinition": "Serbest üst ekstremite kemikleri; omuz kuşağı dışında kalan humerus, radius, ulna ve el kemiklerinin ortak adı.",
+            "turkishShort": "Serbest üst ekstremite kemikleri",
+            "roots": "os (kemik) + membrum (uzuv) + superior (üst) + liber (serbest)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The bones of the upper limb beyond the pectoral girdle: the humerus, radius, ulna and bones of the hand.",
+            "group": "Üst Ekstremite Geneli",
+            "ta2Term": "Ossa Partis Liberae Membri Superioris"
+        },
+        {
+            "id": 1727,
+            "term": "Facies Costalis Scapulae",
+            "english": "Costal Surface of Scapula",
+            "turkishDefinition": "Kürek kemiğinin kaburga yüzü; scapulanın kaburgalara bakan ön yüzü; fossa subscapularis bu yüzdedir.",
+            "turkishShort": "Kürek kemiğinin kaburga yüzü",
+            "roots": "facies (yüz) + costalis (kaburgaya ait) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The anterior surface of the scapula, facing the ribs and bearing the subscapular fossa.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1728,
+            "term": "Spina Scapulae",
+            "english": "Spine of Scapula",
+            "turkishDefinition": "Kürek kemiği dikeni; scapulanın arka yüzünü fossa supraspinata ve fossa infraspinata olarak ikiye ayıran, dışta acromion ile sonlanan kemik çıkıntı.",
+            "turkishShort": "Kürek kemiği dikeni",
+            "roots": "spina (diken) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The bony ridge dividing the posterior surface of the scapula into the supraspinous and infraspinous fossae and ending laterally as the acromion.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1729,
+            "term": "Fossa Supraspinata",
+            "english": "Supraspinous Fossa",
+            "turkishDefinition": "Diken üstü çukur; scapulanın arka yüzünde, spina scapulae'nin üstündeki çukur; musculus supraspinatus buradan başlar.",
+            "turkishShort": "Diken üstü çukur",
+            "roots": "fossa (çukur) + supra- (üstünde) + spina (diken)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The depression above the spine of the scapula, from which supraspinatus arises.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1730,
+            "term": "Acromion",
+            "english": "Acromion",
+            "turkishDefinition": "Akromiyon; spina scapulae'nin dış ucunda yer alan, omzun en üst noktasını oluşturan ve clavicula ile eklem yapan çıkıntı.",
+            "turkishShort": "Akromiyon",
+            "roots": "akros (uç, en üst) + omos (omuz)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The lateral extension of the spine of the scapula, forming the point of the shoulder and articulating with the clavicle.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1731,
+            "term": "Facies Articularis Clavicularis",
+            "english": "Clavicular Facet",
+            "turkishDefinition": "Klaviküler eklem yüzü; acromion üzerinde, clavicula'nın dış ucuyla eklem yapan küçük yüz.",
+            "turkishShort": "Klaviküler eklem yüzü",
+            "roots": "facies (yüz) + articularis (ekleme ait) + clavicularis (köprücük kemiğine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The small surface on the acromion for articulation with the lateral end of the clavicle.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1732,
+            "term": "Angulus Acromii",
+            "english": "Acromial Angle",
+            "turkishDefinition": "Akromiyon açısı; spina scapulae'nin alt kenarının acromion'un dış kenarına döndüğü, deriden ele gelen köşe.",
+            "turkishShort": "Akromiyon açısı",
+            "roots": "angulus (açı, köşe) + acromion (akromion)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The palpable corner where the lower border of the spine of the scapula turns into the lateral border of the acromion.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1733,
+            "term": "Margo Superior Scapulae",
+            "english": "Superior Border of Scapula",
+            "turkishDefinition": "Kürek kemiğinin üst kenarı; scapulanın üst köşesinden processus coracoideus'un tabanına uzanan en kısa kenarı; incisura scapulae bu kenardadır.",
+            "turkishShort": "Kürek kemiğinin üst kenarı",
+            "roots": "margo (kenar) + superior (üst) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The shortest border of the scapula, running from the superior angle to the base of the coracoid process and bearing the suprascapular notch.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1734,
+            "term": "Incisura Scapulae",
+            "english": "Suprascapular Notch",
+            "turkishDefinition": "Kürek kemiği çentiği; scapulanın üst kenarında, processus coracoideus'un tabanının iç yanındaki çentik; ligamentum transversum scapulae superius ile deliğe dönüşür ve içinden nervus suprascapularis geçer.",
+            "turkishShort": "Kürek kemiği çentiği",
+            "roots": "incisura (çentik) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The notch in the superior border of the scapula, medial to the base of the coracoid process; bridged by the superior transverse scapular ligament, it transmits the suprascapular nerve.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1735,
+            "term": "Angulus Superior Scapulae",
+            "english": "Superior Angle of Scapula",
+            "turkishDefinition": "Kürek kemiğinin üst köşesi; scapulanın üst kenarı ile iç yan kenarının birleştiği köşe.",
+            "turkishShort": "Kürek kemiğinin üst köşesi",
+            "roots": "angulus (açı, köşe) + superior (üst) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The corner where the superior and medial borders of the scapula meet.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1736,
+            "term": "Angulus Lateralis Scapulae",
+            "english": "Lateral Angle of Scapula",
+            "turkishDefinition": "Kürek kemiğinin dış köşesi; scapulanın kalınlaşmış dış köşesi; humerus başıyla eklem yapan cavitas glenoidalis buradadır.",
+            "turkishShort": "Kürek kemiğinin dış köşesi",
+            "roots": "angulus (açı, köşe) + lateralis (dış yan) + scapula (kürek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The thickened lateral corner of the scapula, bearing the glenoid cavity for the head of the humerus.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1737,
+            "term": "Processus Coracoideus",
+            "english": "Coracoid Process",
+            "turkishDefinition": "Korakoid çıkıntı; scapulanın üst dış bölümünden öne ve dışa uzanan, karga gagasına benzeyen çıkıntı; musculus pectoralis minor'un sonlandığı, musculus coracobrachialis ile musculus biceps brachii'nin kısa başının başladığı yerdir.",
+            "turkishShort": "Korakoid çıkıntı",
+            "roots": "processus (çıkıntı) + coracoideus (karga gagası şeklinde)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The beak-like process projecting forward and laterally from the upper lateral part of the scapula; pectoralis minor inserts on it, and coracobrachialis and the short head of biceps brachii arise from it.",
+            "group": "Scapula"
+        },
+        {
+            "id": 1738,
+            "term": "Corpus Claviculae",
+            "english": "Shaft of Clavicle",
+            "turkishDefinition": "Klavikula gövdesi; clavicula'nın iç ve dış uçları arasındaki S biçiminde kıvrımlı orta bölümü.",
+            "turkishShort": "Klavikula gövdesi",
+            "roots": "corpus (gövde) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The curved middle part of the clavicle between its sternal and acromial ends.",
+            "group": "Clavicula"
+        },
+        {
+            "id": 1739,
+            "term": "Tuberositas Ligamenti Coracoclavicularis",
+            "english": "Tuberosity for Coracoclavicular Ligament",
+            "turkishDefinition": "Korakoklaviküler bağ pürtüğü; clavicula'nın dış ucuna yakın alt yüzünde, ligamentum coracoclaviculare'nin tutunduğu pürüzlü alan; tuberculum conoideum ve linea trapezoidea'dan oluşur.",
+            "turkishShort": "Korakoklaviküler bağ pürtüğü",
+            "roots": "tuberositas (pürtük) + ligamentum (bağ) + coracoideus (karga gagası şeklinde) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The rough area on the inferior surface of the lateral part of the clavicle for the coracoclavicular ligament, comprising the conoid tubercle and trapezoid line.",
+            "group": "Clavicula"
+        },
+        {
+            "id": 1740,
+            "term": "Corpus Humeri",
+            "english": "Shaft of Humerus",
+            "turkishDefinition": "Humerus gövdesi; humerusun üst ve alt uçları arasındaki uzun orta bölümü.",
+            "turkishShort": "Humerus gövdesi",
+            "roots": "corpus (gövde) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The long middle part of the humerus between its proximal and distal ends.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1741,
+            "term": "Margo Medialis Humeri",
+            "english": "Medial Border of Humerus",
+            "turkishDefinition": "Humerusun iç yan kenarı; humerus gövdesinin iç yanı boyunca inen, altta crista supracondylaris medialis olarak devam eden kenar.",
+            "turkishShort": "Humerusun iç yan kenarı",
+            "roots": "margo (kenar) + medialis (iç yan) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The border descending along the medial side of the shaft of the humerus, continuing distally as the medial supracondylar ridge.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1742,
+            "term": "Margo Lateralis Humeri",
+            "english": "Lateral Border of Humerus",
+            "turkishDefinition": "Humerusun dış yan kenarı; humerus gövdesinin dış yanı boyunca inen, altta crista supracondylaris lateralis olarak devam eden kenar.",
+            "turkishShort": "Humerusun dış yan kenarı",
+            "roots": "margo (kenar) + lateralis (dış yan) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The border descending along the lateral side of the shaft of the humerus, continuing distally as the lateral supracondylar ridge.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1743,
+            "term": "Processus Supracondylaris",
+            "english": "Supracondylar Process",
+            "turkishDefinition": "Suprakondiler çıkıntı; bazı kişilerde humerusun alt bölümünün ön iç yüzünde, epicondylus medialis'in üstünde bulunan küçük kemik çıkıntı; nervus medianus'u sıkıştırabilir.",
+            "turkishShort": "Suprakondiler çıkıntı",
+            "roots": "processus (çıkıntı) + supra- (üstünde) + condylus (topuz, lokma)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "An inconstant bony spur on the anteromedial surface of the distal humerus above the medial epicondyle, which may compress the median nerve.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1744,
+            "term": "Condylus Humeri",
+            "english": "Condyle of Humerus",
+            "turkishDefinition": "Humerus kondili; humerusun eklem yüzlerini taşıyan alt ucu; trochlea, capitulum ile fossa olecrani, fossa coronoidea ve fossa radialis'i kapsar.",
+            "turkishShort": "Humerus kondili",
+            "roots": "condylus (topuz, lokma) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The distal end of the humerus, comprising the trochlea, the capitulum and the olecranon, coronoid and radial fossae.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1745,
+            "term": "Sulcus Nervi Ulnaris",
+            "english": "Groove for Ulnar Nerve",
+            "turkishDefinition": "Ulnar sinir oluğu; epicondylus medialis'in arkasında, nervus ulnaris'in geçtiği oluk; dirsek bu bölgeye çarpınca hissedilen elektriklenme sinirin uyarılmasındandır.",
+            "turkishShort": "Ulnar sinir oluğu",
+            "roots": "sulcus (oluk) + nervus (sinir) + ulnaris (dirsek kemiğine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The groove behind the medial epicondyle, occupied by the ulnar nerve.",
+            "group": "Humerus"
+        },
+        {
+            "id": 1746,
+            "term": "Corpus Radii",
+            "english": "Shaft of Radius",
+            "turkishDefinition": "Radius gövdesi; radiusun üst ve alt uçları arasındaki uzun orta bölümü.",
+            "turkishShort": "Radius gövdesi",
+            "roots": "corpus (gövde) + radius (döner kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The long middle part of the radius between its proximal and distal ends.",
+            "group": "Radius"
+        },
+        {
+            "id": 1747,
+            "term": "Circumferentia Articularis Capitis Radii",
+            "english": "Articular Circumference of Head of Radius",
+            "turkishDefinition": "Radius başının eklem çevresi; radius başını çevreleyen, incisura radialis ve ligamentum anulare radii içinde dönen kıkırdak kaplı kenar.",
+            "turkishShort": "Radius başının eklem çevresi",
+            "roots": "circumferentia (çevre) + articularis (ekleme ait) + caput (baş) + radius (döner kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The cartilage-covered rim of the head of the radius, rotating within the radial notch of the ulna and the anular ligament.",
+            "group": "Radius"
+        },
+        {
+            "id": 1748,
+            "term": "Tuberositas Pronatoria",
+            "english": "Pronator Tuberosity",
+            "turkishDefinition": "Pronator pürtüğü; radius gövdesinin dış yüzünün ortasında, musculus pronator teres'in sonlandığı pürüzlü alan.",
+            "turkishShort": "Pronator pürtüğü",
+            "roots": "tuberositas (pürtük) + pronator (içe döndürücü)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The rough area at the middle of the lateral surface of the radius for the insertion of pronator teres.",
+            "group": "Radius"
+        },
+        {
+            "id": 1749,
+            "term": "Corpus Ulnae",
+            "english": "Shaft of Ulna",
+            "turkishDefinition": "Ulna gövdesi; ulnanın üst ve alt uçları arasındaki uzun orta bölümü.",
+            "turkishShort": "Ulna gövdesi",
+            "roots": "corpus (gövde) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The long middle part of the ulna between its proximal and distal ends.",
+            "group": "Ulna"
+        },
+        {
+            "id": 1750,
+            "term": "Facies Posterior Ulnae",
+            "english": "Posterior Surface of Ulna",
+            "turkishDefinition": "Ulnanın arka yüzü; ulna gövdesinin arka kenarı ile kemikler arası kenarı arasında kalan yüz; önkolun derin gerici kaslarının bir bölümü buradan başlar.",
+            "turkishShort": "Ulnanın arka yüzü",
+            "roots": "facies (yüz) + posterior (arka) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The surface of the ulna between its posterior and interosseous borders, giving origin to some of the deep extensor muscles.",
+            "group": "Ulna"
+        },
+        {
+            "id": 1751,
+            "term": "Facies Medialis Ulnae",
+            "english": "Medial Surface of Ulna",
+            "turkishDefinition": "Ulnanın iç yan yüzü; ulna gövdesinin ön ve arka kenarları arasında kalan yüz; alt bölümü deri altından ele gelir.",
+            "turkishShort": "Ulnanın iç yan yüzü",
+            "roots": "facies (yüz) + medialis (iç yan) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The surface of the ulna between its anterior and posterior borders; its lower part is subcutaneous.",
+            "group": "Ulna"
+        },
+        {
+            "id": 1752,
+            "term": "Ossa Manus",
+            "english": "Bones of Hand",
+            "turkishDefinition": "El kemikleri; el bileği kemikleri (ossa carpi), el tarağı kemikleri (ossa metacarpi) ve parmak kemiklerinin (phalanges) ortak adı.",
+            "turkishShort": "El kemikleri",
+            "roots": "os (kemik) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The collective name for the carpal bones, metacarpal bones and phalanges of the hand.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1753,
+            "term": "Tuberculum Ossis Scaphoidei",
+            "english": "Tubercle of Scaphoid",
+            "turkishDefinition": "Skafoid tümsekçiği; os scaphoideum'un avuç içi tarafındaki, retinaculum musculorum flexorum'un tutunduğu çıkıntı.",
+            "turkishShort": "Skafoid tümsekçiği",
+            "roots": "tuberculum (tümsekçik) + os (kemik) + scapha (kayık)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The projection on the palmar side of the scaphoid, giving attachment to the flexor retinaculum.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1754,
+            "term": "Os Trapezium",
+            "english": "Trapezium",
+            "turkishDefinition": "Trapezyum kemiği; el bileği kemiklerinin uzak sırasında en dışta yer alan ve birinci metakarpla eyer eklemi yapan kemik.",
+            "turkishShort": "Trapezyum kemiği",
+            "roots": "os (kemik) + trapezium (yamuk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The most lateral bone of the distal carpal row, forming a saddle joint with the first metacarpal.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1755,
+            "term": "Tuberculum Ossis Trapezii",
+            "english": "Tubercle of Trapezium",
+            "turkishDefinition": "Trapezyum tümsekçiği; os trapezium'un avuç içi yüzündeki, retinaculum musculorum flexorum'un tutunduğu çıkıntı.",
+            "turkishShort": "Trapezyum tümsekçiği",
+            "roots": "tuberculum (tümsekçik) + os (kemik) + trapezium (yamuk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The projection on the palmar surface of the trapezium, giving attachment to the flexor retinaculum.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1756,
+            "term": "Os Trapezoideum",
+            "english": "Trapezoid",
+            "turkishDefinition": "Trapezoid kemik; uzak sırada os trapezium ile os capitatum arasında yer alan ve ikinci metakarpla eklem yapan küçük kemik.",
+            "turkishShort": "Trapezoid kemik",
+            "roots": "os (kemik) + trapezoideum (yamuğa benzer)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The small bone of the distal carpal row between the trapezium and capitate, articulating with the second metacarpal.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1757,
+            "term": "Os Capitatum",
+            "english": "Capitate",
+            "turkishDefinition": "Kapitat kemik; el bileğinin ortasında yer alan en büyük karpal kemik; uzakta başlıca üçüncü metakarpla eklem yapar.",
+            "turkishShort": "Kapitat kemik",
+            "roots": "os (kemik) + caput (baş)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The largest carpal bone, placed at the centre of the wrist and articulating distally mainly with the third metacarpal.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1758,
+            "term": "Hamulus Ossis Hamati",
+            "english": "Hook of Hamate",
+            "turkishDefinition": "Hamat kemik çengeli; os hamatum'un avuç içine doğru uzanan çengel biçimli çıkıntısı; retinaculum musculorum flexorum'un tutunduğu yerlerden biridir.",
+            "turkishShort": "Hamat kemik çengeli",
+            "roots": "hamulus (küçük çengel) + os (kemik) + hamatum (çengelli)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The hook-like process of the hamate projecting towards the palm, one of the attachments of the flexor retinaculum.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1759,
+            "term": "Sulcus Carpi",
+            "english": "Carpal Groove",
+            "turkishDefinition": "El bileği oluğu; karpal kemiklerin avuç içi tarafında oluşturduğu oluk; retinaculum musculorum flexorum ile örtülünce canalis carpi'yi oluşturur.",
+            "turkishShort": "El bileği oluğu",
+            "roots": "sulcus (oluk) + carpus (el bileği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The groove on the palmar side of the carpal bones, converted into the carpal tunnel by the flexor retinaculum.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1760,
+            "term": "Basis Ossis Metacarpi",
+            "english": "Base of Metacarpal",
+            "turkishDefinition": "Metakarp tabanı; metakarp kemiğinin karpal kemiklerle eklem yapan yakın ucu.",
+            "turkishShort": "Metakarp tabanı",
+            "roots": "basis (taban) + os (kemik) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The proximal end of a metacarpal, articulating with the carpal bones.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1761,
+            "term": "Corpus Ossis Metacarpi",
+            "english": "Shaft of Metacarpal",
+            "turkishDefinition": "Metakarp gövdesi; metakarp kemiğinin tabanı ile başı arasındaki uzun bölümü.",
+            "turkishShort": "Metakarp gövdesi",
+            "roots": "corpus (gövde) + os (kemik) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The long part of a metacarpal between its base and head.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1762,
+            "term": "Caput Ossis Metacarpi",
+            "english": "Head of Metacarpal",
+            "turkishDefinition": "Metakarp başı; metakarp kemiğinin parmağın ilk falanksıyla eklem yapan yuvarlak uzak ucu; yumruk yapıldığında belirginleşir.",
+            "turkishShort": "Metakarp başı",
+            "roots": "caput (baş) + os (kemik) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The rounded distal end of a metacarpal, articulating with the proximal phalanx and forming a knuckle.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1763,
+            "term": "Processus Styloideus Ossis Metacarpi Tertii",
+            "english": "Styloid Process of Third Metacarpal",
+            "turkishDefinition": "Üçüncü metakarpın stiloid çıkıntısı; üçüncü metakarp tabanının el sırtı tarafında, başparmağa bakan yanından yukarı uzanan sivri çıkıntı.",
+            "turkishShort": "Üçüncü metakarpın stiloid çıkıntısı",
+            "roots": "processus (çıkıntı) + styloideus (kalem şeklinde) + os (kemik) + metacarpus (el tarağı) + tertius (üçüncü)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The pointed process projecting proximally from the dorsolateral side of the base of the third metacarpal.",
+            "group": "Ossa Manus",
+            "ta2Term": "Processus Styloideus Ossis Tertii Metacarpi"
+        },
+        {
+            "id": 1764,
+            "term": "Phalanx Proximalis Manus",
+            "english": "Proximal Phalanx of Hand",
+            "turkishDefinition": "Elin proksimal falanksı; el parmağının metakarpla eklem yapan ilk kemiği.",
+            "turkishShort": "Elin proksimal falanksı",
+            "roots": "phalanx (dizi, sıra) + proximalis (yakın) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The first bone of a finger, articulating with the metacarpal.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1765,
+            "term": "Phalanx Media Manus",
+            "english": "Middle Phalanx of Hand",
+            "turkishDefinition": "Elin orta falanksı; el parmağının ortadaki kemiği; başparmakta bulunmaz.",
+            "turkishShort": "Elin orta falanksı",
+            "roots": "phalanx (dizi, sıra) + medius (orta) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The middle bone of a finger; absent in the thumb.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1766,
+            "term": "Phalanx Distalis Manus",
+            "english": "Distal Phalanx of Hand",
+            "turkishDefinition": "Elin distal falanksı; el parmağının tırnağı taşıyan uç kemiği.",
+            "turkishShort": "Elin distal falanksı",
+            "roots": "phalanx (dizi, sıra) + distalis (uzak) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The terminal bone of a finger, supporting the nail.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1767,
+            "term": "Basis Phalangis Manus",
+            "english": "Base of Phalanx of Hand",
+            "turkishDefinition": "El falanksı tabanı; el falanksının eklem yapan yakın ucu.",
+            "turkishShort": "El falanksı tabanı",
+            "roots": "basis (taban) + phalanx (dizi, sıra) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The proximal end of a phalanx of the hand.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1768,
+            "term": "Corpus Phalangis Manus",
+            "english": "Shaft of Phalanx of Hand",
+            "turkishDefinition": "El falanksı gövdesi; el falanksının tabanı ile uzak ucu arasındaki bölümü.",
+            "turkishShort": "El falanksı gövdesi",
+            "roots": "corpus (gövde) + phalanx (dizi, sıra) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The part of a phalanx of the hand between its base and distal end.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1769,
+            "term": "Caput Phalangis Manus",
+            "english": "Head of Phalanx of Hand",
+            "turkishDefinition": "El falanksı başı; el falanksının uzak ucu.",
+            "turkishShort": "El falanksı başı",
+            "roots": "caput (baş) + phalanx (dizi, sıra) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The distal end of a phalanx of the hand.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1770,
+            "term": "Trochlea Phalangis Manus",
+            "english": "Trochlea of Phalanx of Hand",
+            "turkishDefinition": "El falanksı makarası; proksimal ve orta falanksların başında, bir sonraki falanksla eklem yapan makara biçimli yüz.",
+            "turkishShort": "El falanksı makarası",
+            "roots": "trochlea (makara) + phalanx (dizi, sıra) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The pulley-shaped articular surface on the head of a proximal or middle phalanx of the hand.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1771,
+            "term": "Tuberositas Phalangis Distalis Manus",
+            "english": "Tuberosity of Distal Phalanx of Hand",
+            "turkishDefinition": "El distal falanks pürtüğü; el parmağının uç kemiğinin ucundaki, parmak ucu yumuşak dokusunu destekleyen genişlemiş pürüzlü kısım.",
+            "turkishShort": "El distal falanks pürtüğü",
+            "roots": "tuberositas (pürtük) + phalanx (dizi, sıra) + distalis (uzak) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "The expanded rough tip of a distal phalanx of the hand, supporting the pulp of the finger.",
+            "group": "Ossa Manus"
+        },
+        {
+            "id": 1772,
+            "term": "Ossa Sesamoidea Manus",
+            "english": "Sesamoid Bones of Hand",
+            "turkishDefinition": "Elin susam kemikleri; elde kiriş içinde yer alan küçük kemikler; en sık başparmağın metakarpofalangeal ekleminde iki tane bulunur.",
+            "turkishShort": "Elin susam kemikleri",
+            "roots": "os (kemik) + sesamoidea (susam tanesi biçimli) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_bones",
+            "englishDefinition": "Small bones embedded in tendons of the hand, most constantly a pair at the metacarpophalangeal joint of the thumb.",
+            "group": "Ossa Manus"
+        }
     ],
     "upper_extremity_joints": [
         
@@ -16739,6 +17379,141 @@ export const medicalTermsData = {
                 "_nanoseconds": 36000000
             }
         }
+    ,
+        {
+            "id": 1773,
+            "term": "Tuberculum",
+            "english": "Tubercle",
+            "turkishDefinition": "Tümsekçik; kemik yüzeyindeki küçük, yuvarlak kabarıklık; çoğunlukla kas ya da bağların tutunduğu yerdir.",
+            "turkishShort": "Tümsekçik",
+            "roots": "tuber (şişkinlik, yumru) + -culum (küçültme eki)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A small rounded prominence on a bone, usually giving attachment to a muscle or ligament."
+        },
+        {
+            "id": 1774,
+            "term": "Tuberositas",
+            "english": "Tuberosity",
+            "turkishDefinition": "Pürtük; kemik yüzeyinde kas ya da bağların tutunduğu pürüzlü kabarık alan.",
+            "turkishShort": "Pürtük",
+            "roots": "tuberositas (pürtük)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A rough raised area on a bone, giving attachment to a muscle or ligament."
+        },
+        {
+            "id": 1775,
+            "term": "Processus",
+            "english": "Process",
+            "turkishDefinition": "Çıkıntı; kemiğin gövdesinden dışarı uzanan belirgin uzantı.",
+            "turkishShort": "Çıkıntı",
+            "roots": "processus (çıkıntı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A distinct projection extending from the main part of a bone."
+        },
+        {
+            "id": 1776,
+            "term": "Epicondylus",
+            "english": "Epicondyle",
+            "turkishDefinition": "Lokma üstü çıkıntı; kondilin üstünde ya da yanında yer alan, kas ve bağların tutunduğu çıkıntı.",
+            "turkishShort": "Lokma üstü çıkıntı",
+            "roots": "epi- (üzerinde) + condylus (topuz, lokma)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A projection on or above a condyle, giving attachment to muscles and ligaments."
+        },
+        {
+            "id": 1777,
+            "term": "Crista",
+            "english": "Crest",
+            "turkishDefinition": "Kemik ibiği; kemik yüzeyinde ya da kenarında uzanan belirgin, keskin kabarıklık.",
+            "turkishShort": "Kemik ibiği",
+            "roots": "crista (ibik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A prominent ridge on the surface or border of a bone."
+        },
+        {
+            "id": 1778,
+            "term": "Linea",
+            "english": "Line",
+            "turkishDefinition": "Kemik çizgisi; kemik yüzeyinde uzanan, cristadan daha alçak ve ince kabarıklık.",
+            "turkishShort": "Kemik çizgisi",
+            "roots": "linea (çizgi)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A narrow ridge on a bone, less prominent than a crest."
+        },
+        {
+            "id": 1779,
+            "term": "Incisura",
+            "english": "Notch",
+            "turkishDefinition": "Çentik; kemiğin kenarındaki girinti; bazıları bağlarla tamamlanarak deliğe dönüşür.",
+            "turkishShort": "Çentik",
+            "roots": "incisura (çentik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "An indentation in the border of a bone; some are converted into foramina by ligaments."
+        },
+        {
+            "id": 1780,
+            "term": "Fossa",
+            "english": "Fossa",
+            "turkishDefinition": "Çukur; kemik yüzeyindeki geniş çöküntü.",
+            "turkishShort": "Çukur",
+            "roots": "fossa (çukur)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "A broad depression on the surface of a bone."
+        },
+        {
+            "id": 1781,
+            "term": "Sulcus",
+            "english": "Groove",
+            "turkishDefinition": "Oluk; kemik yüzeyinde sinir, damar ya da kirişin yerleştiği uzun ve dar çöküntü.",
+            "turkishShort": "Oluk",
+            "roots": "sulcus (oluk)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "An elongated furrow on a bone, often lodging a nerve, vessel or tendon."
+        },
+        {
+            "id": 1782,
+            "term": "Centrum Ossificationis Primarium",
+            "english": "Primary Ossification Centre",
+            "turkishDefinition": "Birincil kemikleşme merkezi; kemikte ilk ortaya çıkan, uzun kemiklerde diyafizi oluşturan kemikleşme merkezi; çoğunlukla doğumdan önce belirir.",
+            "turkishShort": "Birincil kemikleşme merkezi",
+            "roots": "centrum (merkez) + ossificare (kemikleşmek) + primarius (birinci)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "The first ossification centre to appear in a bone, forming the diaphysis of long bones; it usually appears before birth.",
+            "ta2Term": "Centrum Primarium Ossificationis"
+        },
+        {
+            "id": 1783,
+            "term": "Centrum Ossificationis Secundarium",
+            "english": "Secondary Ossification Centre",
+            "turkishDefinition": "İkincil kemikleşme merkezi; birincil merkezden sonra, uzun kemiklerde başlıca epifizlerde beliren kemikleşme merkezi; çoğunlukla doğumdan sonra ortaya çıkar.",
+            "turkishShort": "İkincil kemikleşme merkezi",
+            "roots": "centrum (merkez) + ossificare (kemikleşmek) + secundarius (ikinci)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "bone_structures",
+            "englishDefinition": "An ossification centre that appears after the primary one, mainly in the epiphyses of long bones and usually after birth.",
+            "ta2Term": "Centrum Secundarium Ossificationis"
+        }
     ],
     "head_and_neck_muscles": [
         {
@@ -20115,7 +20890,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 323,
@@ -20131,7 +20907,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 324,
@@ -20147,7 +20924,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 325,
@@ -20163,7 +20941,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 326,
@@ -20179,7 +20958,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 327,
@@ -20195,7 +20975,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kasları"
         },
         {
             "id": 328,
@@ -20211,7 +20992,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 329,
@@ -20227,7 +21009,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 330,
@@ -20243,7 +21026,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 331,
@@ -20259,7 +21043,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 332,
@@ -20275,7 +21060,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 333,
@@ -20291,7 +21077,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 334,
@@ -20307,7 +21094,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 335,
@@ -20323,7 +21111,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı Kasları"
         },
         {
             "id": 336,
@@ -20339,7 +21128,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kol Kasları"
         },
         {
             "id": 337,
@@ -20355,7 +21145,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kol Kasları"
         },
         {
             "id": 338,
@@ -20371,7 +21162,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kol Kasları"
         },
         {
             "id": 339,
@@ -20387,7 +21179,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Kol Kasları"
         },
         {
             "id": 340,
@@ -20403,7 +21196,8 @@ export const medicalTermsData = {
             "createdAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1020,
@@ -20416,7 +21210,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The long head of the biceps brachii, arising from the supraglenoid tubercle of the scapula.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kol Kasları"
         },
         {
             "id": 1021,
@@ -20429,7 +21224,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The short head of the biceps brachii, arising from the coracoid process of the scapula.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kol Kasları"
         },
         {
             "id": 1022,
@@ -20442,7 +21238,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A flat tendinous extension from the biceps brachii to the forearm fascia, protecting the cubital fossa.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kol Kasları"
         },
         {
             "id": 1023,
@@ -20455,7 +21252,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The lateral head of the triceps brachii, arising from the posterior surface of the humerus.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kol Kasları"
         },
         {
             "id": 1024,
@@ -20468,7 +21266,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The medial head of the triceps brachii, the deepest head, arising from the posterior surface of the humerus.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kol Kasları"
         },
         {
             "id": 1025,
@@ -20481,7 +21280,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that pronates the forearm, arising from the medial elbow region.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1026,
@@ -20494,7 +21294,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that flexes and radially deviates the wrist.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1027,
@@ -20507,7 +21308,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "An inconstant forearm muscle that tenses the palmar aponeurosis.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1028,
@@ -20520,7 +21322,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that flexes and ulnarly deviates the wrist.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1029,
@@ -20533,7 +21336,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that flexes the middle phalanges of the 2nd to 5th fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1030,
@@ -20546,7 +21350,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that flexes the distal phalanges of the 2nd to 5th fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1031,
@@ -20559,7 +21364,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that flexes the distal phalanx of the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1032,
@@ -20572,7 +21378,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A quadrangular muscle near the wrist that pronates the forearm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Ön Grup Kasları"
         },
         {
             "id": 1033,
@@ -20585,7 +21392,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The most bulky lateral forearm muscle that flexes the elbow.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1034,
@@ -20598,7 +21406,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that extends and radially deviates the wrist.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1035,
@@ -20611,7 +21420,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that extends the wrist, shorter than its longus counterpart.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1036,
@@ -20624,7 +21434,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that extends the 2nd to 5th fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1037,
@@ -20637,7 +21448,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that extends the little finger alone.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1038,
@@ -20650,7 +21462,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A forearm muscle that extends and ulnarly deviates the wrist.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1039,
@@ -20663,7 +21476,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A deep forearm muscle that abducts the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1040,
@@ -20676,7 +21490,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A deep forearm muscle that extends the proximal phalanx of the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1041,
@@ -20689,7 +21504,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A deep forearm muscle that extends the distal phalanx of the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1042,
@@ -20702,7 +21518,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A deep forearm muscle that extends the index finger alone.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
         },
         {
             "id": 1043,
@@ -20715,7 +21532,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A small superficial hand muscle that wrinkles the skin of the palm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1044,
@@ -20728,7 +21546,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A superficial hand muscle that abducts the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1045,
@@ -20741,7 +21560,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that flexes the proximal phalanx of the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1046,
@@ -20754,7 +21574,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that brings the thumb into opposition with the other fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1047,
@@ -20767,7 +21588,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that adducts the thumb toward the palm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1048,
@@ -20780,7 +21602,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that abducts the little finger.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1049,
@@ -20793,7 +21616,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that flexes the proximal phalanx of the little finger.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1050,
@@ -20806,7 +21630,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A hand muscle that rotates the little finger toward the thumb.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1051,
@@ -20819,7 +21644,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "Worm-shaped small hand muscles that flex the metacarpophalangeal joints and extend the interphalangeal joints.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1052,
@@ -20832,7 +21658,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "Muscles between the metacarpal bones that abduct the fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1053,
@@ -20845,7 +21672,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "Muscles between the metacarpal bones that adduct the fingers.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "El Kasları"
         },
         {
             "id": 1054,
@@ -20858,7 +21686,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The fascial layer lining the axillary fossa.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1055,
@@ -20871,7 +21700,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The fascial layer enveloping the muscles of the arm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1056,
@@ -20884,7 +21714,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A fascial partition on the medial aspect of the arm extending from the fascia to the bone.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1057,
@@ -20897,7 +21728,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A fascial partition on the lateral aspect of the arm extending from the fascia to the bone.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1058,
@@ -20910,7 +21742,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "The fascial layer enveloping the muscles of the forearm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1059,
@@ -20923,7 +21756,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A ligament holding the extensor tendons in place over the wrist.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1060,
@@ -20936,7 +21770,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A ligament forming the roof of the carpal tunnel, holding the flexor tendons in place.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 1061,
@@ -20949,7 +21784,8 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A strong, triangular fascial layer beneath the skin of the palm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         },
         {
             "id": 931,
@@ -20962,7 +21798,436 @@ export const medicalTermsData = {
             "system": "movement",
             "subcategory": "upper_extremity_muscles",
             "englishDefinition": "A muscle in the deep posterior compartment of the forearm, pierced by the deep branch of the radial nerve, that supinates the forearm.",
-            "createdAt": {}
+            "createdAt": {},
+            "group": "Önkol Arka Grup Kasları"
+        }
+    ,
+        {
+            "id": 1784,
+            "term": "Musculi Membri Superioris",
+            "english": "Muscles of Upper Limb",
+            "turkishDefinition": "Üst ekstremite kasları; omuz, kol, önkol ve eldeki kasların ortak adı.",
+            "turkishShort": "Üst ekstremite kasları",
+            "roots": "musculus (kas) + membrum (uzuv) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The collective name for the muscles of the shoulder, arm, forearm and hand.",
+            "group": "Omuz Kuşağı Kasları"
+        },
+        {
+            "id": 1785,
+            "term": "Pars Clavicularis (Musculus Deltoideus)",
+            "english": "Clavicular Part of Deltoid",
+            "turkishDefinition": "Deltoid kasının köprücük parçası; clavicula'nın dış üçte birinden başlayan ön lifler; kolu öne kaldırmaya ve içe döndürmeye yardım eder.",
+            "turkishShort": "Deltoid kasının köprücük parçası",
+            "roots": "pars (parça) + clavicularis (köprücük kemiğine ait) + deltoideus (delta harfi şeklinde, üçgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The anterior fibres arising from the lateral third of the clavicle; they assist flexion and medial rotation of the arm.",
+            "group": "Omuz Kasları",
+            "ta2Term": "Pars Clavicularis Musculi Deltoidei"
+        },
+        {
+            "id": 1786,
+            "term": "Pars Acromialis (Musculus Deltoideus)",
+            "english": "Acromial Part of Deltoid",
+            "turkishDefinition": "Deltoid kasının akromiyon parçası; acromion'dan başlayan orta lifler; kolu yana kaldırır.",
+            "turkishShort": "Deltoid kasının akromiyon parçası",
+            "roots": "pars (parça) + acromialis (akromiyona ait) + deltoideus (delta harfi şeklinde, üçgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The middle fibres arising from the acromion; they abduct the arm.",
+            "group": "Omuz Kasları",
+            "ta2Term": "Pars Acromialis Musculi Deltoidei"
+        },
+        {
+            "id": 1787,
+            "term": "Pars Spinalis (Musculus Deltoideus)",
+            "english": "Scapular Spinal Part of Deltoid",
+            "turkishDefinition": "Deltoid kasının skapula dikeni parçası; spina scapulae'den başlayan arka lifler; kolu geriye götürmeye ve dışa döndürmeye yardım eder.",
+            "turkishShort": "Deltoid kasının skapula dikeni parçası",
+            "roots": "pars (parça) + spina (diken) + deltoideus (delta harfi şeklinde, üçgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The posterior fibres arising from the spine of the scapula; they assist extension and lateral rotation of the arm.",
+            "group": "Omuz Kasları",
+            "ta2Term": "Pars Spinalis Scapularis Musculi Deltoidei"
+        },
+        {
+            "id": 1788,
+            "term": "Caput Longum (Musculus Triceps Brachii)",
+            "english": "Long Head of Triceps Brachii",
+            "turkishDefinition": "Triceps kasının uzun başı; tuberculum infraglenoidale'den başlayan baş; triceps brachii'nin omuz eklemini de geçen tek başıdır.",
+            "turkishShort": "Triceps kasının uzun başı",
+            "roots": "caput (baş) + longus (uzun) + tri- (üç) + brachium (kol)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the infraglenoid tubercle; the only head of triceps brachii that also crosses the shoulder joint.",
+            "group": "Kol Kasları",
+            "ta2Term": "Caput Longum Musculi Tricipitis Brachii"
+        },
+        {
+            "id": 1789,
+            "term": "Musculus Articularis Cubiti",
+            "english": "Articularis Cubiti Muscle",
+            "turkishDefinition": "Dirsek eklemi kası; musculus triceps brachii'nin derin yüzünden ayrılıp dirsek eklemi kapsülünün arkasına tutunan küçük lif demeti; dirsek açılırken kapsülü gerer.",
+            "turkishShort": "Dirsek eklemi kası",
+            "roots": "musculus (kas) + articularis (ekleme ait) + cubitus (dirsek)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "A small bundle of fibres from the deep surface of triceps brachii inserting into the posterior capsule of the elbow, which it tenses during extension.",
+            "group": "Kol Kasları"
+        },
+        {
+            "id": 1790,
+            "term": "Caput Humerale (Musculus Pronator Teres)",
+            "english": "Humeral Head of Pronator Teres",
+            "turkishDefinition": "Pronator teres'in humerus başı; epicondylus medialis bölgesinden başlayan daha büyük ve yüzeyel baş.",
+            "turkishShort": "Pronator teres'in humerus başı",
+            "roots": "caput (baş) + humerus (kol kemiği) + pronator (içe döndürücü) + teres (yuvarlak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The larger, more superficial head arising from the region of the medial epicondyle of the humerus.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Superficiale Pronatoris Teretis"
+        },
+        {
+            "id": 1791,
+            "term": "Caput Ulnare (Musculus Pronator Teres)",
+            "english": "Ulnar Head of Pronator Teres",
+            "turkishDefinition": "Pronator teres'in ulna başı; processus coronoideus'tan başlayan küçük ve derin baş; nervus medianus çoğunlukla iki baş arasından geçer.",
+            "turkishShort": "Pronator teres'in ulna başı",
+            "roots": "caput (baş) + ulna (dirsek kemiği) + pronator (içe döndürücü) + teres (yuvarlak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The small, deep head arising from the coronoid process of the ulna; the median nerve usually passes between the two heads.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Profundum Pronatoris Teretis"
+        },
+        {
+            "id": 1792,
+            "term": "Caput Humerale (Musculus Flexor Carpi Ulnaris)",
+            "english": "Humeral Head of Flexor Carpi Ulnaris",
+            "turkishDefinition": "Flexor carpi ulnaris'in humerus başı; epicondylus medialis'ten ortak bükücü kirişle başlayan baş.",
+            "turkishShort": "Flexor carpi ulnaris'in humerus başı",
+            "roots": "caput (baş) + humerus (kol kemiği) + flexor (bükücü) + carpus (el bileği) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the medial epicondyle by the common flexor tendon.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Humerale Flexoris Ulnaris Carpi"
+        },
+        {
+            "id": 1793,
+            "term": "Caput Ulnare (Musculus Flexor Carpi Ulnaris)",
+            "english": "Ulnar Head of Flexor Carpi Ulnaris",
+            "turkishDefinition": "Flexor carpi ulnaris'in ulna başı; olecranon'dan ve ulnanın arka kenarından başlayan baş; nervus ulnaris iki baş arasından önkola geçer.",
+            "turkishShort": "Flexor carpi ulnaris'in ulna başı",
+            "roots": "caput (baş) + ulna (dirsek kemiği) + flexor (bükücü) + carpus (el bileği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the olecranon and the posterior border of the ulna; the ulnar nerve enters the forearm between the two heads.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Ulnare Flexoris Ulnaris Carpi"
+        },
+        {
+            "id": 1794,
+            "term": "Caput Humeroulnare (Musculus Flexor Digitorum Superficialis)",
+            "english": "Humeroulnar Head of Flexor Digitorum Superficialis",
+            "turkishDefinition": "Yüzeyel parmak bükücünün humeroulnar başı; epicondylus medialis ve processus coronoideus'tan başlayan baş.",
+            "turkishShort": "Yüzeyel parmak bükücünün humeroulnar başı",
+            "roots": "caput (baş) + humerus (kol kemiği) + ulna (dirsek kemiği) + flexor (bükücü) + digitus (parmak) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the medial epicondyle of the humerus and the coronoid process of the ulna.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Humeroulnare Flexoris Superficialis Digitorum"
+        },
+        {
+            "id": 1795,
+            "term": "Caput Radiale (Musculus Flexor Digitorum Superficialis)",
+            "english": "Radial Head of Flexor Digitorum Superficialis",
+            "turkishDefinition": "Yüzeyel parmak bükücünün radius başı; radiusun ön kenarının üst bölümünden başlayan ince baş; nervus medianus iki başı birleştiren kirişsi kemerin altından geçer.",
+            "turkishShort": "Yüzeyel parmak bükücünün radius başı",
+            "roots": "caput (baş) + radius (döner kemik) + flexor (bükücü) + digitus (parmak) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The thin head arising from the upper part of the anterior border of the radius; the median nerve passes deep to the tendinous arch joining the two heads.",
+            "group": "Önkol Ön Grup Kasları",
+            "ta2Term": "Caput Radiale Flexoris Superficialis Digitorum"
+        },
+        {
+            "id": 1796,
+            "term": "Caput Humerale (Musculus Extensor Carpi Ulnaris)",
+            "english": "Humeral Head of Extensor Carpi Ulnaris",
+            "turkishDefinition": "Extensor carpi ulnaris'in humerus başı; epicondylus lateralis'ten ortak gerici kirişle başlayan baş.",
+            "turkishShort": "Extensor carpi ulnaris'in humerus başı",
+            "roots": "caput (baş) + humerus (kol kemiği) + extensor (gerici) + carpus (el bileği) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the lateral epicondyle by the common extensor tendon.",
+            "group": "Önkol Arka Grup Kasları",
+            "ta2Term": "Caput Humerale Extensoris Ulnaris Carpi"
+        },
+        {
+            "id": 1797,
+            "term": "Caput Ulnare (Musculus Extensor Carpi Ulnaris)",
+            "english": "Ulnar Head of Extensor Carpi Ulnaris",
+            "turkishDefinition": "Extensor carpi ulnaris'in ulna başı; ulnanın arka kenarından başlayan baş.",
+            "turkishShort": "Extensor carpi ulnaris'in ulna başı",
+            "roots": "caput (baş) + ulna (dirsek kemiği) + extensor (gerici) + carpus (el bileği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the posterior border of the ulna.",
+            "group": "Önkol Arka Grup Kasları",
+            "ta2Term": "Caput Ulnare Extensoris Ulnaris Carpi"
+        },
+        {
+            "id": 1798,
+            "term": "Connexus Intertendinei",
+            "english": "Intertendinous Connections",
+            "turkishDefinition": "Kirişler arası bağlantılar; el sırtında musculus extensor digitorum'un kirişlerini birbirine bağlayan bantlar; parmakların birbirinden bağımsız açılmasını sınırlar.",
+            "turkishShort": "Kirişler arası bağlantılar",
+            "roots": "connexus (bağlantı) + inter- (arasında) + tendo (kiriş)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The bands joining the tendons of extensor digitorum on the back of the hand, limiting independent extension of the fingers.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Conexus Intertendinei"
+        },
+        {
+            "id": 1799,
+            "term": "Caput Superficiale (Musculus Flexor Pollicis Brevis)",
+            "english": "Superficial Head of Flexor Pollicis Brevis",
+            "turkishDefinition": "Başparmağın kısa bükücüsünün yüzeyel başı; retinaculum musculorum flexorum ve os trapezium'dan başlayan baş.",
+            "turkishShort": "Başparmağın kısa bükücüsünün yüzeyel başı",
+            "roots": "caput (baş) + superficialis (yüzeysel) + flexor (bükücü) + pollex (başparmak) + brevis (kısa)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the flexor retinaculum and the trapezium.",
+            "group": "El Kasları",
+            "ta2Term": "Caput Superficiale Flexoris Brevis Pollicis"
+        },
+        {
+            "id": 1800,
+            "term": "Caput Profundum (Musculus Flexor Pollicis Brevis)",
+            "english": "Deep Head of Flexor Pollicis Brevis",
+            "turkishDefinition": "Başparmağın kısa bükücüsünün derin başı; os trapezoideum ve os capitatum'dan başlayan baş.",
+            "turkishShort": "Başparmağın kısa bükücüsünün derin başı",
+            "roots": "caput (baş) + profundus (derin) + flexor (bükücü) + pollex (başparmak) + brevis (kısa)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the trapezoid and capitate.",
+            "group": "El Kasları",
+            "ta2Term": "Caput Profundum Flexoris Brevis Pollicis"
+        },
+        {
+            "id": 1801,
+            "term": "Caput Obliquum (Musculus Adductor Pollicis)",
+            "english": "Oblique Head of Adductor Pollicis",
+            "turkishDefinition": "Adductor pollicis'in eğik başı; os capitatum ile ikinci ve üçüncü metakarpların tabanlarından başlayan baş.",
+            "turkishShort": "Adductor pollicis'in eğik başı",
+            "roots": "caput (baş) + obliquus (eğik) + adductor (yaklaştırıcı) + pollex (başparmak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the capitate and the bases of the second and third metacarpals.",
+            "group": "El Kasları",
+            "ta2Term": "Caput Obliquum Adductoris Pollicis"
+        },
+        {
+            "id": 1802,
+            "term": "Caput Transversum (Musculus Adductor Pollicis)",
+            "english": "Transverse Head of Adductor Pollicis",
+            "turkishDefinition": "Adductor pollicis'in enine başı; üçüncü metakarp gövdesinin avuç içi yüzünden başlayan baş.",
+            "turkishShort": "Adductor pollicis'in enine başı",
+            "roots": "caput (baş) + transversus (enine) + adductor (yaklaştırıcı) + pollex (başparmak)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The head arising from the palmar surface of the shaft of the third metacarpal.",
+            "group": "El Kasları",
+            "ta2Term": "Caput Transversum Adductoris Pollicis"
+        },
+        {
+            "id": 1803,
+            "term": "Compartimentum Brachii Anterius",
+            "english": "Anterior Compartment of Arm",
+            "turkishDefinition": "Kolun ön kompartımanı; biceps brachii, brachialis ve coracobrachialis'i içeren, başlıca nervus musculocutaneus ile uyarılan bölme.",
+            "turkishShort": "Kolun ön kompartımanı",
+            "roots": "compartimentum (bölme) + brachium (kol) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The compartment containing biceps brachii, brachialis and coracobrachialis, supplied mainly by the musculocutaneous nerve.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Compartimentum Anterius Brachii"
+        },
+        {
+            "id": 1804,
+            "term": "Compartimentum Brachii Posterius",
+            "english": "Posterior Compartment of Arm",
+            "turkishDefinition": "Kolun arka kompartımanı; triceps brachii'yi içeren, nervus radialis ile uyarılan bölme.",
+            "turkishShort": "Kolun arka kompartımanı",
+            "roots": "compartimentum (bölme) + brachium (kol) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The compartment containing triceps brachii, supplied by the radial nerve.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Compartimentum Posterius Brachii"
+        },
+        {
+            "id": 1805,
+            "term": "Compartimentum Antebrachii Anterius",
+            "english": "Anterior Compartment of Forearm",
+            "turkishDefinition": "Önkolun ön kompartımanı; el bileği ve parmak bükücüleri ile önkolu içe döndüren kasları içeren, başlıca nervus medianus, kısmen nervus ulnaris ile uyarılan bölme.",
+            "turkishShort": "Önkolun ön kompartımanı",
+            "roots": "compartimentum (bölme) + antebrachium (önkol) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The compartment containing the flexors of the wrist and fingers and the pronators, supplied mainly by the median and partly by the ulnar nerve.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Compartimentum Anterius Antebrachii"
+        },
+        {
+            "id": 1806,
+            "term": "Pars Superficialis (Compartimentum Antebrachii Anterius)",
+            "english": "Superficial Part of Anterior Compartment of Forearm",
+            "turkishDefinition": "Önkol ön kompartımanının yüzeyel parçası; pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris ve flexor digitorum superficialis'i içeren bölüm.",
+            "turkishShort": "Önkol ön kompartımanının yüzeyel parçası",
+            "roots": "pars (parça) + superficialis (yüzeysel) + compartimentum (bölme) + antebrachium (önkol) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The part containing pronator teres, flexor carpi radialis, palmaris longus, flexor carpi ulnaris and flexor digitorum superficialis.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Pars Superficialis Compartimenti Anterioris Antebrachii"
+        },
+        {
+            "id": 1807,
+            "term": "Pars Profunda (Compartimentum Antebrachii Anterius)",
+            "english": "Deep Part of Anterior Compartment of Forearm",
+            "turkishDefinition": "Önkol ön kompartımanının derin parçası; flexor digitorum profundus, flexor pollicis longus ve pronator quadratus'u içeren bölüm.",
+            "turkishShort": "Önkol ön kompartımanının derin parçası",
+            "roots": "pars (parça) + profundus (derin) + compartimentum (bölme) + antebrachium (önkol) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The part containing flexor digitorum profundus, flexor pollicis longus and pronator quadratus.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Pars Profunda Compartimenti Anterioris Antebrachii"
+        },
+        {
+            "id": 1808,
+            "term": "Compartimentum Antebrachii Posterius",
+            "english": "Posterior Compartment of Forearm",
+            "turkishDefinition": "Önkolun arka kompartımanı; el bileğini ve parmakları açan kaslar ile musculus supinator'u içeren, nervus radialis ve dallarıyla uyarılan bölme.",
+            "turkishShort": "Önkolun arka kompartımanı",
+            "roots": "compartimentum (bölme) + antebrachium (önkol) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The compartment containing the extensors of the wrist and fingers and supinator, supplied by the radial nerve and its branches.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Compartimentum Posterius Antebrachii"
+        },
+        {
+            "id": 1809,
+            "term": "Fascia Supraspinata",
+            "english": "Supraspinatus Fascia",
+            "turkishDefinition": "Supraspinatus fasyası; fossa supraspinata'da musculus supraspinatus'u örten fasya tabakası.",
+            "turkishShort": "Supraspinatus fasyası",
+            "roots": "fascia (bant/kılıf) + supra- (üstünde) + spina (diken)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The fascial layer covering supraspinatus in the supraspinous fossa.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
+        },
+        {
+            "id": 1810,
+            "term": "Fascia Infraspinata",
+            "english": "Infraspinatus Fascia",
+            "turkishDefinition": "Infraspinatus fasyası; fossa infraspinata'da musculus infraspinatus'u örten güçlü fasya tabakası.",
+            "turkishShort": "Infraspinatus fasyası",
+            "roots": "fascia (bant/kılıf) + infra- (altında) + spina (diken)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The strong fascial layer covering infraspinatus in the infraspinous fossa.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
+        },
+        {
+            "id": 1811,
+            "term": "Fascia Deltoidea",
+            "english": "Deltoid Fascia",
+            "turkishDefinition": "Deltoid fasyası; musculus deltoideus'u saran fasya tabakası; altta fascia brachii ile devam eder.",
+            "turkishShort": "Deltoid fasyası",
+            "roots": "fascia (bant/kılıf) + deltoideus (delta harfi şeklinde, üçgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The fascial layer enveloping deltoid, continuous below with the brachial fascia.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
+        },
+        {
+            "id": 1812,
+            "term": "Fascia Dorsalis Manus",
+            "english": "Dorsal Fascia of Hand",
+            "turkishDefinition": "El sırtı fasyası; el sırtında gerici kirişleri örten, el bileğinde retinaculum musculorum extensorum ile devam eden fasya tabakası.",
+            "turkishShort": "El sırtı fasyası",
+            "roots": "fascia (bant/kılıf) + dorsum (sırt) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The fascial layer covering the extensor tendons on the back of the hand, continuous at the wrist with the extensor retinaculum.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
+        },
+        {
+            "id": 1813,
+            "term": "Ligamentum Metacarpale Transversum Superficiale",
+            "english": "Superficial Transverse Metacarpal Ligament",
+            "turkishDefinition": "Yüzeyel enine metakarpal bağ; avuç içinde, parmak köklerine yakın derinin altında enine uzanan yüzeyel lif bandı.",
+            "turkishShort": "Yüzeyel enine metakarpal bağ",
+            "roots": "ligamentum (bağ) + metacarpus (el tarağı) + transversus (enine) + superficialis (yüzeysel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The superficial band of transverse fibres beneath the skin of the palm near the roots of the fingers.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları",
+            "ta2Term": "Ligamentum Metacarpeum Transversum Superficiale"
+        },
+        {
+            "id": 1814,
+            "term": "Chiasma Tendinum",
+            "english": "Tendinous Chiasm",
+            "turkishDefinition": "Kiriş çaprazı; musculus flexor digitorum superficialis kirişinin ikiye ayrılan liflerinin, derin bükücü kirişin arkasında çaprazlaştığı yer.",
+            "turkishShort": "Kiriş çaprazı",
+            "roots": "chiasma (çapraz) + tendo (kiriş)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_muscles",
+            "englishDefinition": "The crossing of the split fibres of the flexor digitorum superficialis tendon behind the deep flexor tendon.",
+            "group": "Kompartıman, Fasya ve Kiriş Yapıları"
         }
     ],
     "lower_extremity_muscles": [
