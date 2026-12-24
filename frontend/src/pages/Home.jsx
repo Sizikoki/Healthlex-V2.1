@@ -7,6 +7,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { IS_PAYMENT_ACTIVE } from '@/services/paddle';
 import { useLanguage } from '@/context/LanguageContext';
 import { HOME_CONTENT } from '@/data/homeContent';
+import { CATEGORY_COUNT } from '@/data/categories';
 import { LiveMorphemeSplitDemo } from '@/components/LiveMorphemeSplitDemo';
 import { TermsMarquee } from '@/components/TermsMarquee';
 import { MorphemeOfTheDay } from '@/components/MorphemeOfTheDay';
@@ -208,7 +209,7 @@ export const Home = () => {
                 <div className="l">{content.features.morphemes}</div>
               </div>
               <div className="stat">
-                <div className="n">16</div>
+                <div className="n">{CATEGORY_COUNT}</div>
                 <div className="l">{content.features.categories}</div>
               </div>
               <div className="stat">

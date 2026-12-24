@@ -1,12 +1,31 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { CATEGORY_COUNT } from '../src/data/categoryList.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
+const publicIndexHtmlPath = path.join(projectRoot, 'public', 'index.html');
 const buildDir = path.join(projectRoot, 'build');
 const indexHtmlPath = path.join(buildDir, 'index.html');
+
+// public/index.html içindeki "<sayı> kategori" değerini CATEGORY_COUNT ile doğrula
+if (!fs.existsSync(publicIndexHtmlPath)) {
+  console.error(`❌ Hata: ${publicIndexHtmlPath} bulunamadı.`);
+  process.exit(1);
+}
+const publicIndexHtml = fs.readFileSync(publicIndexHtmlPath, 'utf8');
+const publicCatMatch = publicIndexHtml.match(/(\d+)\s+kategori\b/i);
+if (!publicCatMatch) {
+  console.error(`❌ Hata: public/index.html içinde "<sayı> kategori" ifadesi bulunamadı. Beklenen değer: ${CATEGORY_COUNT} kategori (categoryList.js).`);
+  process.exit(1);
+}
+const publicCatCount = Number(publicCatMatch[1]);
+if (publicCatCount !== CATEGORY_COUNT) {
+  console.error(`❌ Hata: public/index.html içindeki kategori sayısı (${publicCatCount} kategori) categoryList.js CATEGORY_COUNT (${CATEGORY_COUNT}) ile uyuşmuyor! Lütfen frontend/public/index.html dosyasını güncelleyin.`);
+  process.exit(1);
+}
 
 if (!fs.existsSync(indexHtmlPath)) {
   console.log('Build index.html not found, skipping prerender-faq.');
@@ -39,7 +58,7 @@ const faqSchemaJson = {
       "name": "Hangi içerikler ücretsiz, hangileri Pro plana dahil?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sözlükteki tüm terimler ve 16 kategori, kayıt olmasan da herkese açık. Misafir olarak ilk 24 morfeme, günde 5 tur Flashcard çalışmasına ve Eşleştirme, Quiz ile Morfem Yapıcı oyunlarının her birinde toplam 2 deneme hakkına erişebilirsin. Ücretsiz kayıtlı hesap: ilk 50 morfem, sınırsız Flashcard ve diğer 3 oyunun her birinde haftada 5 hak (Pazartesi yenilenir) sunar. Pro plan ve Ömür Boyu: 540+ morfemin tamamını, 4 oyun modunun hepsini sınırsız olarak ve detaylı ilerleme takibini açar. 3 günlük ücretsiz deneme boyunca Pro planın tüm özellikleri açıktır."
+        "text": `Sözlükteki tüm terimler ve ${CATEGORY_COUNT} kategori, kayıt olmasan da herkese açık. Misafir olarak ilk 24 morfeme, günde 5 tur Flashcard çalışmasına ve Eşleştirme, Quiz ile Morfem Yapıcı oyunlarının her birinde toplam 2 deneme hakkına erişebilirsin. Ücretsiz kayıtlı hesap: ilk 50 morfem, sınırsız Flashcard ve diğer 3 oyunun her birinde haftada 5 hak (Pazartesi yenilenir) sunar. Pro plan ve Ömür Boyu: 540+ morfemin tamamını, 4 oyun modunun hepsini sınırsız olarak ve detaylı ilerleme takibini açar. 3 günlük ücretsiz deneme boyunca Pro planın tüm özellikleri açıktır.`
       }
     },
     {

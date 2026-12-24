@@ -11,7 +11,7 @@ import { toast } from 'sonner';
 import { auth, db } from '@/firebase/config';
 import { collection, getDocs, query, where, doc, onSnapshot } from 'firebase/firestore';
 import { getAllTerms } from '@/data/medicalTerms';
-import { CATEGORIES } from '@/data/categories';
+import { CATEGORIES, REAL_CATEGORIES } from '@/data/categories';
 import { buildTermGroups } from '@/data/groupOrder';
 import { formatMedicalTerm } from '@/utils/format';
 import { useLanguage } from '@/context/LanguageContext';
@@ -547,7 +547,7 @@ export const Study = () => {
             </h2>
           </div>
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border/50">
-            {CATEGORIES.length}
+            {REAL_CATEGORIES.length}
           </span>
         </div>
 

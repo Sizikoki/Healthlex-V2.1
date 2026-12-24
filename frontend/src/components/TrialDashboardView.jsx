@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { getUser, getStats, getStreak, getUserTrialState, formatTurkishName } from '@/utils/storage';
 import { getAllTerms } from '@/data/medicalTerms';
 import { getInitialTermCount } from '@/services/termCountService';
+import { CATEGORY_COUNT } from '@/data/categories';
 
 const TRANSLATIONS = {
   tr: {
@@ -54,7 +55,7 @@ const TRANSLATIONS = {
     proBadge: 'PRO',
     proLockActivity: 'Haftalık ve aylık aktivite grafiği Pro plan ve üzeri planlarda açılır.',
     proLockBadges: 'Rozetler ve sonraki hedefler Pro plan ve üzeri planlarda açılır.',
-    proLockCategories: '16 kategoride ilerleme takibi Pro plan ve üzeri planlarda açılır.',
+    proLockCategories: `${CATEGORY_COUNT} kategoride ilerleme takibi Pro plan ve üzeri planlarda açılır.`,
     proLockGames: '4 oyun modunun tüm istatistikleri Pro ve üzeri planlarda açılır.',
     proLockWeak: 'İlerleme takibi: kategori yüzdeleri, rozetler ve tüm oyun geçmişi Pro plan ve üzeri planlarda açılır.',
     proLockHistory: 'Çalışma geçmişi Pro plan ve üzeri planlarda açılır.',
@@ -113,7 +114,7 @@ const TRANSLATIONS = {
     proBadge: 'PRO',
     proLockActivity: 'Weekly & monthly activity charts unlock with Pro plan and above.',
     proLockBadges: 'Badges and upcoming milestones unlock with Pro plan and above.',
-    proLockCategories: 'Progress tracking across 16 categories unlocks with Pro plan and above.',
+    proLockCategories: `Progress tracking across ${CATEGORY_COUNT} categories unlocks with Pro plan and above.`,
     proLockGames: 'All 4 game mode statistics unlock with Pro and above.',
     proLockWeak: 'Progress tracking: category percentages, badges, and full game history unlock with Pro plan and above.',
     proLockHistory: 'Study history unlocks with Pro plan and above.',

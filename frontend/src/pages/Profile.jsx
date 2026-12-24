@@ -9,6 +9,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { checkIsPro, getPreviewRole, isLegacyBasic } from '@/utils/planAccess';
 import { generateProgressPdf } from '@/utils/generateProgressPdf';
 import { getAllTerms } from '@/data/medicalTerms';
+import { CATEGORY_COUNT } from '@/data/categories';
 
 export const Profile = () => {
   const navigate = useNavigate();
@@ -598,8 +599,8 @@ export const Profile = () => {
                           : 'Unlimited lifetime access to all medical terminology morphemes, game modes, and all future updates.')
                       : isTrialActive
                       ? (isTr
-                          ? '3 günlük ücretsiz deneme sürecindesin. 16 kategorinin tamamı, 540+ morfem ve 4 oyun moduna sınırsız erişebilirsin.'
-                          : 'You are on a 3-day free trial. Full access to all 16 categories, 540+ morphemes, and 4 game modes.')
+                          ? `3 günlük ücretsiz deneme sürecindesin. ${CATEGORY_COUNT} kategorinin tamamı, 540+ morfem ve 4 oyun moduna sınırsız erişebilirsin.`
+                          : `You are on a 3-day free trial. Full access to all ${CATEGORY_COUNT} categories, 540+ morphemes, and 4 game modes.`)
                       : isProPlan
                       ? (isTr
                           ? 'Tüm tıbbi terminoloji morfemlerine, oyun modlarına ve detaylı analizlere sınırsız erişim.'
@@ -799,8 +800,8 @@ export const Profile = () => {
                   </div>
                   <div className="setting-sub text-[0.8rem] text-[var(--muted)] mt-0.5 max-w-[420px]">
                     {isTr 
-                      ? '16 kategori, öğrenilen terimler, rozetler ve çalışma istatistiklerini içeren resmi PDF raporu.' 
-                      : 'Official PDF report containing 16 categories, learned terms, badges, and study stats.'}
+                      ? `${CATEGORY_COUNT} kategori, öğrenilen terimler, rozetler ve çalışma istatistiklerini içeren resmi PDF raporu.` 
+                      : `Official PDF report containing ${CATEGORY_COUNT} categories, learned terms, badges, and study stats.`}
                   </div>
                   <button
                     type="button"

@@ -23,18 +23,10 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 
 ### 2. Yeni Kategori Açıldığında
 - [ ] **Bölüm 3 (Kategori Sayısı)** ve **Bölüm 7 (Kategori Erişim Vaatleri)** tablolarını açın.
-- [ ] `frontend/src/data/medicalTerms.js` dosyasında yeni alt kategori anahtarını (`medicalTermsData`) ekleyin (eski taslak `mainCategories`, `bodySystems`, `categories`, `subcategoriesBySystem` kaldırılmıştır).
+- [ ] **Kısa kural:** Yeni kategori = `categoryList.js` + `translations.js` (TR/EN) + `index.html`. Terimler yükleme betiği ve `syncTermBundle.js` ile gelir.
 - [ ] Oyunlarda kategori kısıtı yoktur (12e); erişim yalnızca oyun seviyesinde kontrol edilir (`isGameUnlocked`).
-- [ ] Kategori listesi tek kaynak: `frontend/src/data/categories.js` (`CATEGORIES` / `REAL_CATEGORIES`). Yeni kategori yalnız buraya + `translations.js`'e (TR/EN key) eklenir.
-- [ ] Sabit "16 kategori" metinlerini yeni kategori sayısına göre güncelleyin:
-  - `frontend/public/index.html` (`meta description`)
-  - `frontend/src/components/TopInfoBar.jsx` (`16 KATEGORİ`, `16 CATEGORIES`)
-  - `frontend/src/pages/Home.jsx` (`<div className="n">16</div>`)
-  - `frontend/src/components/HomePricingSection.jsx` & `frontend/src/pages/Pricing.jsx`
-  - `frontend/src/pages/FAQ.jsx` & `frontend/scripts/prerender-faq.mjs`
-  - `frontend/src/pages/Profile.jsx`
-  - `frontend/src/components/TrialDashboardView.jsx`
-  - `frontend/src/pages/MorphemeDetail.jsx`
+- [ ] Kategori listesi ve sayısı tek kaynak: `frontend/src/data/categoryList.js` (`CATEGORIES` / `REAL_CATEGORIES` / `CATEGORY_COUNT`; `categories.js` bunları yeniden dışa aktarır). Tüm uygulama bileşenleri ve `prerender-faq.mjs` sayıyı `CATEGORY_COUNT` üzerinden dinamik okur.
+- [ ] Elle güncellenen tek yer: `frontend/public/index.html` (`meta description` içindeki `"<sayı> kategori"`). Güncellenmezse `prerender-faq.mjs` build'i durdurur.
 
 ### 3. Yeni Morfem Eklendiğinde (`morphemesData.js`)
 - [ ] **Bölüm 2 (Morfem Sayısı)** tablosunu açın.
@@ -204,7 +196,8 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
     14. `bone_structures` (Kemik / İskelet Yapıları)
     15. `movement_terms` (Hareket Terimleri)
     16. `anatomic_direction` (Anatomik Yön Terimleri)
-  - `frontend/src/data/categories.js` içindeki `REAL_CATEGORIES` dizisi (tek kaynak; `generateProgressPdf.js` dahil tüm sayfalar buradan okur)
+  - `frontend/src/data/categoryList.js` içindeki `REAL_CATEGORIES` ve `CATEGORY_COUNT` (tek kaynak; `categories.js` bunları re-export eder, tüm sayfalar ve `prerender-faq.mjs` buradan okur)
+- **Not:** Yeni kategori = `categoryList.js` + `translations.js` (TR/EN) + `index.html`. Terimler yükleme betiği ve `syncTermBundle.js` ile gelir.
 
 ### b) Pazarlama Yazım Kuralı
 - **Kural:** Tam sayı: **"16 kategori"** / İngilizce: **"16 categories"**
@@ -213,30 +206,22 @@ Yeni bir veri yüklendiğinde veya parametre değiştiğinde aşağıdaki bölü
 
 | Dosya | Aranacak Metin | Tür | Not |
 | :--- | :--- | :--- | :--- |
-| `frontend/src/data/medicalTerms.js` | `export const medicalTermsData = {` | dinamik | 16 alt kategori array'ini barındıran veri kökü |
-| `frontend/src/data/categories.js` | `export const REAL_CATEGORIES = ...` | dinamik | Tüm uygulama ve `generateProgressPdf.js` için tek kategori kaynağı |
-| `frontend/src/utils/generateProgressPdf.js` | `${isTr ? `${categoryStats.length} ANATOMİK KATEGORİDE İLERLEME DAĞILIMI` : `Progress Across ${categoryStats.length} Anatomical Categories`}` | dinamik | PDF raporu tablo başlığı (`REAL_CATEGORIES` üzerinden hesaplanan `categoryStats.length`) |
-| `frontend/public/index.html` | `<meta name="description" content="Tıp ve sağlık öğrencileri için interaktif tıbbi terminoloji ve anatomi platformu. 940+ terim, 540+ morfem, 16 kategori ve 4 oyun moduyla Latince tıp terimlerini kök mantığıyla kalıcı öğrenin." />` | betik/meta | HTML meta description etiketi |
-| `frontend/src/components/TopInfoBar.jsx` | `'16 KATEGORİ',` | sabit metin | Kayan üst duyuru bandı (TR) |
-| `frontend/src/components/TopInfoBar.jsx` | `'16 CATEGORIES',` | sabit metin | Kayan üst duyuru bandı (EN) |
-| `frontend/src/pages/Home.jsx` | `<div className="n">16</div>` | sabit metin | Ana sayfa istatistik sayacı kutusu |
-| `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 kategori · 540+ morfem'],` | sabit metin | Pro ve Ömür Boyu plan kartı özellikleri (TR) |
-| `frontend/src/components/HomePricingSection.jsx` | `['✓', '16 categories · 540+ morphemes'],` | sabit metin | Pro ve Ömür Boyu plan kartı özellikleri (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['✓', '16 kategori · 540+ morfem'],` | sabit metin | Pro ve Ömür Boyu plan kartı maddesi (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['Çalışma / Sözlük terimleri', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)', '16 Kategori (Tümü açık)'],` | sabit metin | Plan karşılaştırma tablosu satırı (TR) |
-| `frontend/src/pages/Pricing.jsx` | `['✓', '16 categories · 540+ morphemes'],` | sabit metin | Pro ve Ömür Boyu plan kartı maddesi (EN) |
-| `frontend/src/pages/Pricing.jsx` | `['Study / Glossary terms', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked', 'All 16 Categories Unlocked'],` | sabit metin | Plan karşılaştırma tablosu satırı (EN) |
-| `frontend/src/pages/FAQ.jsx` | `Sözlükteki tüm terimler ve 16 kategori, kayıt olmasan da herkese açık.` | sabit metin | SSS cevabı 2 (TR) |
-| `frontend/src/pages/FAQ.jsx` | `All glossary terms and 16 categories are open to everyone, even without an account.` | sabit metin | SSS cevabı 2 (EN) |
-| `frontend/scripts/prerender-faq.mjs` | `"text": "Sözlükteki tüm terimler ve 16 kategori, kayıt olmasan da herkese açık.` | betik/meta | Prerender FAQ statik HTML metni (TR) |
-| `frontend/src/pages/Profile.jsx` | `16 kategorinin tamamı, 540+ morfem ve 4 oyun moduna sınırsız erişebilirsin.` | sabit metin | Profil deneme durumu bildirim metni (TR) |
-| `frontend/src/pages/Profile.jsx` | `Full access to all 16 categories, 540+ morphemes, and 4 game modes.` | sabit metin | Profil deneme durumu bildirim metni (EN) |
-| `frontend/src/pages/Profile.jsx` | `? '16 kategori, öğrenilen terimler, rozetler ve çalışma istatistiklerini içeren resmi PDF raporu.'` | sabit metin | Profil PDF indirme kartı açıklaması (TR) |
-| `frontend/src/pages/Profile.jsx` | `: 'Official PDF report containing 16 categories, learned terms, badges, and study stats.'}` | sabit metin | Profil PDF indirme kartı açıklaması (EN) |
-| `frontend/src/components/TrialDashboardView.jsx` | `proLockCategories: '16 kategoride ilerleme takibi Pro plan ve üzeri planlarda açılır.',` | sabit metin | Ücretsiz ilerleme panosu kilitli kategori bildirimi (TR) |
-| `frontend/src/components/TrialDashboardView.jsx` | `proLockCategories: 'Progress tracking across 16 categories unlocks with Pro plan and above.',` | sabit metin | Ücretsiz ilerleme panosu kilitli kategori bildirimi (EN) |
-| `frontend/src/pages/MorphemeDetail.jsx` | `? '540+ morfem ve 16 kategori ile anatomiyi 4 interaktif oyun modunda test et. Flashcard, Eşleştirme, Quiz ve Morfem Çözümleme ile bilgini kalıcı hale getir.'` | sabit metin | Morfem detay alt açıklama (TR) |
-| `frontend/src/pages/MorphemeDetail.jsx` | `: 'Master Latin medical terminology through 540+ morphemes, 16 categories and 4 game modes. Flashcards, Matching, Quiz, and Morpheme Breakdown.'}` | sabit metin | Morfem detay alt açıklama (EN) |
+| `frontend/src/data/medicalTerms.js` | `export const medicalTermsData = {` | dinamik | 16 alt kategori array'ini barındıran veri kökü (`syncTermBundle.js` ile güncellenir) |
+| `frontend/src/data/categoryList.js` | `export const CATEGORY_COUNT = REAL_CATEGORIES.length;` | dinamik (CATEGORY_COUNT) | Tüm uygulama ve `prerender-faq.mjs` için bağımlılıksız tek kategori ve sayı kaynağı |
+| `frontend/src/data/categories.js` | `export { CATEGORIES, REAL_CATEGORIES, CATEGORY_COUNT };` | dinamik (CATEGORY_COUNT) | `categoryList.js` yeniden dışa aktarımı + `getCategoryLabel` |
+| `frontend/public/index.html` | `<meta name="description" content="... 16 kategori ve 4 oyun moduyla ..." />` | **elle güncellenen tek yer** (betik/meta) | HTML meta description etiketi (`prerender-faq.mjs` tarafından `CATEGORY_COUNT` ile doğrulanır, uyuşmazsa build durur) |
+| `frontend/src/pages/Study.jsx` | `{REAL_CATEGORIES.length}` | dinamik (CATEGORY_COUNT) | Sol kategori kenar çubuğu sayaç rozeti (`all` hariç) |
+| `frontend/src/utils/generateProgressPdf.js` | `${isTr ? `${categoryStats.length} ANATOMİK KATEGORİDE İLERLEME DAĞILIMI` : `Progress Across ${categoryStats.length} Anatomical Categories`}` | dinamik (CATEGORY_COUNT) | PDF raporu tablo başlığı (`REAL_CATEGORIES` üzerinden hesaplanan `categoryStats.length`) |
+| `frontend/src/components/TopInfoBar.jsx` | `` `${CATEGORY_COUNT} KATEGORİ` `` / `` `${CATEGORY_COUNT} CATEGORIES` `` | dinamik (CATEGORY_COUNT) | Kayan üst duyuru bandı (TR/EN) |
+| `frontend/src/pages/Home.jsx` | `<div className="n">{CATEGORY_COUNT}</div>` | dinamik (CATEGORY_COUNT) | Ana sayfa istatistik sayacı kutusu |
+| `frontend/src/components/HomePricingSection.jsx` | `` ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`] `` / `` `${CATEGORY_COUNT} categories · 540+ morphemes` `` | dinamik (CATEGORY_COUNT) | Pro ve Ömür Boyu plan kartı özellikleri (TR/EN) |
+| `frontend/src/pages/Pricing.jsx` | `` ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`] ``, `` `${CATEGORY_COUNT} Kategori (Tümü açık)` ``, `` `${CATEGORY_COUNT} Categories (all open)` ``, `` `All ${CATEGORY_COUNT} Categories Unlocked` `` | dinamik (CATEGORY_COUNT) | Pro ve Ömür Boyu plan kartı maddeleri ve karşılaştırma tablosu (TR/EN) |
+| `frontend/src/pages/FAQ.jsx` | `` `Sözlükteki tüm terimler ve ${CATEGORY_COUNT} kategori, ...` `` / `` `All glossary terms and ${CATEGORY_COUNT} categories ...` `` | dinamik (CATEGORY_COUNT) | SSS cevabı 2 (TR/EN) |
+| `frontend/scripts/prerender-faq.mjs` | `` `"text": \`Sözlükteki tüm terimler ve ${CATEGORY_COUNT} kategori, ...` `` | dinamik (CATEGORY_COUNT) | Prerender FAQ statik HTML metni (TR) + `public/index.html` sayı doğrulayıcısı |
+| `frontend/src/pages/Profile.jsx` | `` `${CATEGORY_COUNT} kategorinin tamamı, ...` ``, `` `${CATEGORY_COUNT} kategori, öğrenilen terimler, ...` `` (TR/EN) | dinamik (CATEGORY_COUNT) | Profil deneme durumu bildirimi ve PDF indirme kartı açıklaması (TR/EN) |
+| `frontend/src/components/TrialDashboardView.jsx` | `` `${CATEGORY_COUNT} kategoride ilerleme takibi ...` `` / `` `Progress tracking across ${CATEGORY_COUNT} categories ...` `` | dinamik (CATEGORY_COUNT) | Ücretsiz ilerleme panosu kilitli kategori bildirimi (TR/EN) |
+| `frontend/src/pages/Dashboard.jsx` | `` `... ${CATEGORY_COUNT} kategorideki ilerlemeni takip edebilirsin.` `` / `` `Track your progress across ${CATEGORY_COUNT} categories ...` `` | dinamik (CATEGORY_COUNT) | Panel ilerleme takibi kartı açıklaması (TR/EN) + kategori listesi sayaçları (`REAL_CATEGORIES.length`) |
+| `frontend/src/pages/MorphemeDetail.jsx` | `` `540+ morfem ve ${CATEGORY_COUNT} kategori ile ...` `` / `` `... ${CATEGORY_COUNT} categories and 4 game modes.` `` | dinamik (CATEGORY_COUNT) | Morfem detay alt açıklama (TR/EN) |
 
 ### d) Kategori Sayısı Senkronizasyon Notu
 - Kategori sayısı (`16`) mevcut veritabanı yapısıyla tutarlıdır.

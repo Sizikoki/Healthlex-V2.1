@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/termCountService';
+import { CATEGORY_COUNT } from '@/data/categories';
 
 export const TopInfoBar = ({ variant = 'primary' }) => {
   const { currentLanguage } = useLanguage();
@@ -22,7 +23,7 @@ export const TopInfoBar = ({ variant = 'primary' }) => {
   const items = isTr ? [
     '540+ MORFEM',
     `${roundDownToTen(count)}+ TERİM`,
-    '16 KATEGORİ',
+    `${CATEGORY_COUNT} KATEGORİ`,
     '4 OYUN MODU',
     'TR ⇄ EN',
     'LANSMAN FİYATLARI GEÇERLİ',
@@ -31,7 +32,7 @@ export const TopInfoBar = ({ variant = 'primary' }) => {
   ] : [
     '540+ MORPHEMES',
     `${roundDownToTen(count)}+ TERMS`,
-    '16 CATEGORIES',
+    `${CATEGORY_COUNT} CATEGORIES`,
     '4 GAME MODES',
     'TR ⇄ EN',
     'LAUNCH PRICES AVAILABLE',

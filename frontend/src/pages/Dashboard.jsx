@@ -26,7 +26,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { useLanguage } from '@/context/LanguageContext';
 import { getTermCount, getInitialTermCount, roundDownToTen } from '@/services/termCountService';
 import { getTermsByCategory } from '@/data/medicalTerms';
-import { REAL_CATEGORIES, getCategoryLabel } from '@/data/categories';
+import { REAL_CATEGORIES, CATEGORY_COUNT, getCategoryLabel } from '@/data/categories';
 import { TOTAL_MORPHEMES, PREFIXES, ROOTS, SUFFIXES } from '@/data/morphemesData';
 import { PanelAnaKart } from '@/components/PanelAnaKart';
 
@@ -938,8 +938,8 @@ const ProUserDashboard = ({
               </span>
               <span className="font-normal text-[13px] leading-[1.5] text-[#6b7a90] dark:text-muted-foreground">
                 {isTr
-                  ? 'Flashcard, Eşleştirme, Quiz ve Morfem Yapıcı oturumların ile 16 kategorideki ilerlemeni takip edebilirsin.'
-                  : 'Track your progress across 16 categories along with your Flashcards, Matching, Quiz, and Morpheme Builder sessions.'}
+                  ? `Flashcard, Eşleştirme, Quiz ve Morfem Yapıcı oturumların ile ${CATEGORY_COUNT} kategorideki ilerlemeni takip edebilirsin.`
+                  : `Track your progress across ${CATEGORY_COUNT} categories along with your Flashcards, Matching, Quiz, and Morpheme Builder sessions.`}
               </span>
             </div>
             <Link

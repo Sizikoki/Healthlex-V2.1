@@ -6,6 +6,7 @@ import { auth } from '@/firebase/config';
 import { getUser } from '@/utils/storage';
 import { toast } from 'sonner';
 import { ArrowRight } from 'lucide-react';
+import { CATEGORY_COUNT } from '@/data/categories';
 
 const PRICING_CONTENT = {
   tr: {
@@ -33,7 +34,7 @@ const PRICING_CONTENT = {
         cta: '3 Gün Ücretsiz Dene',
         isPro: true,
         feats: [
-          ['✓', '16 kategori · 540+ morfem'],
+          ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
           ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
@@ -52,7 +53,7 @@ const PRICING_CONTENT = {
         isPro: false,
         isLife: true,
         feats: [
-          ['✓', '16 kategori · 540+ morfem'],
+          ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`],
           ['✓', '4 oyun modu'],
           ['✓', 'İlerleme ve günlük seri takibi'],
           ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
@@ -87,7 +88,7 @@ const PRICING_CONTENT = {
         cta: 'Start 3-Day Free Trial',
         isPro: true,
         feats: [
-          ['✓', '16 categories · 540+ morphemes'],
+          ['✓', `${CATEGORY_COUNT} categories · 540+ morphemes`],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
           ['✓', 'Favorites + spaced repetition on every term'],
@@ -106,7 +107,7 @@ const PRICING_CONTENT = {
         isPro: false,
         isLife: true,
         feats: [
-          ['✓', '16 categories · 540+ morphemes'],
+          ['✓', `${CATEGORY_COUNT} categories · 540+ morphemes`],
           ['✓', '4 game modes'],
           ['✓', 'Progress and daily streak tracking'],
           ['✓', 'Favorites + spaced repetition on every term'],
