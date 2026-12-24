@@ -8707,6 +8707,8 @@ export const medicalTermsData = {
         }
     ],
     "upper_extremity_joints": [
+        
+    
         {
             "id": 92,
             "category": "anatomy",
@@ -8721,7 +8723,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz"
         },
         {
             "id": 99,
@@ -8737,7 +8740,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz"
         },
         {
             "id": 100,
@@ -8753,7 +8757,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı"
         },
         {
             "id": 101,
@@ -8769,7 +8774,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz Kuşağı"
         },
         {
             "id": 102,
@@ -8785,7 +8791,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Dirsek"
         },
         {
             "id": 103,
@@ -8801,7 +8808,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Dirsek"
         },
         {
             "id": 104,
@@ -8817,7 +8825,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Dirsek"
         },
         {
             "id": 105,
@@ -8833,7 +8842,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Dirsek"
         },
         {
             "id": 106,
@@ -8849,7 +8859,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Önkol"
         },
         {
             "id": 107,
@@ -8865,7 +8876,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El Bileği"
         },
         {
             "id": 108,
@@ -8881,7 +8893,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El Bileği"
         },
         {
             "id": 109,
@@ -8897,7 +8910,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El"
         },
         {
             "id": 110,
@@ -8913,7 +8927,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El"
         },
         {
             "id": 111,
@@ -8929,7 +8944,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El"
         },
         {
             "id": 112,
@@ -8945,7 +8961,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "El"
         },
         {
             "id": 114,
@@ -8961,7 +8978,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Omuz"
         },
         {
             "id": 115,
@@ -8977,7 +8995,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Genel Eklem Yapıları"
         },
         {
             "id": 116,
@@ -8993,7 +9012,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Genel Eklem Yapıları"
         },
         {
             "id": 117,
@@ -9009,7 +9029,8 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Genel Eklem Yapıları"
         },
         {
             "id": 118,
@@ -9025,7 +9046,837 @@ export const medicalTermsData = {
             "updatedAt": {
                 "_seconds": 1789114584,
                 "_nanoseconds": 451000000
-            }
+            },
+            "group": "Genel Eklem Yapıları"
+        },
+        {
+            "id": 1494,
+            "term": "Juncturae Membri Superioris",
+            "english": "Joints of Upper Limb",
+            "turkishDefinition": "Üst ekstremite eklemleri; omuz kuşağının ve serbest üst ekstremitenin bütün eklemlerinin ortak adı.",
+            "turkishShort": "Üst ekstremite eklemleri",
+            "roots": "junctura (eklem) + membrum (uzuv) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The collective name for all joints of the pectoral girdle and the free upper limb."
+        },
+        {
+            "id": 1495,
+            "term": "Juncturae Cinguli Pectoralis",
+            "english": "Joints of Pectoral Girdle",
+            "turkishDefinition": "Omuz kuşağı eklemleri; clavicula, scapula ve sternum arasındaki bütün eklem ve bağ bağlantılarının ortak adı.",
+            "turkishShort": "Omuz kuşağı eklemleri",
+            "roots": "junctura (eklem) + cingulum (kuşak) + pectus (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The collective name for all joints and ligamentous connections of the clavicle, scapula and sternum."
+        },
+        {
+            "id": 1496,
+            "term": "Syndesmoses Cinguli Pectoralis",
+            "english": "Syndesmoses of Pectoral Girdle",
+            "turkishDefinition": "Omuz kuşağı sindesmozları; omuz kuşağındaki bağ yapısında bağlantıların ortak adı; ligamentum coracoacromiale ve scapula'nın enine bağları bu gruptadır.",
+            "turkishShort": "Omuz kuşağı sindesmozları",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + cingulum (kuşak) + pectus (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The fibrous joints of the pectoral girdle, including the coraco-acromial and transverse scapular ligaments.",
+            "ta2Term": "Juncturae Fibrosae Cinguli Pectoralis"
+        },
+        {
+            "id": 1497,
+            "term": "Ligamentum Coracoacromiale",
+            "english": "Coraco-acromial Ligament",
+            "turkishDefinition": "Korakoakromiyal bağ; processus coracoideus ile acromion arasında uzanan bağ; humerus başının üzerinde koruyucu bir kemer oluşturur.",
+            "turkishShort": "Korakoakromiyal bağ",
+            "roots": "ligamentum (bağ) + coracoideus (karga gagası şeklinde) + acromion (akromion)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament between the coracoid process and the acromion that forms a protective arch above the humeral head."
+        },
+        {
+            "id": 1498,
+            "term": "Ligamentum Transversum Scapulae Superius",
+            "english": "Superior Transverse Scapular Ligament",
+            "turkishDefinition": "Skapulanın üst enine bağı; incisura scapulae'yi köprü gibi kapatan bağ; nervus suprascapularis genellikle bağın altından, arteria suprascapularis üstünden geçer.",
+            "turkishShort": "Skapulanın üst enine bağı",
+            "roots": "ligamentum (bağ) + transversus (enine) + scapula (kürek kemiği) + superior (üst)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament bridging the suprascapular notch; the suprascapular nerve usually passes below it and the suprascapular artery above it.",
+            "ta2Term": "Ligamentum Transversum Superius Scapulae"
+        },
+        {
+            "id": 1499,
+            "term": "Ligamentum Transversum Scapulae Inferius",
+            "english": "Inferior Transverse Scapular Ligament",
+            "turkishDefinition": "Skapulanın alt enine bağı; spina scapulae'nin dış kenarından cavitas glenoidalis'in arka kenarına uzanan, herkeste bulunmayan bağ.",
+            "turkishShort": "Skapulanın alt enine bağı",
+            "roots": "ligamentum (bağ) + transversus (enine) + scapula (kürek kemiği) + inferior (alt)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "An inconstant ligament from the lateral border of the scapular spine to the posterior margin of the glenoid cavity.",
+            "ta2Term": "Ligamentum Transversum Inferius Scapulae"
+        },
+        {
+            "id": 1500,
+            "term": "Articulationes Cinguli Pectoralis",
+            "english": "Synovial Joints of Pectoral Girdle",
+            "turkishDefinition": "Omuz kuşağının sinovyal eklemleri; articulatio acromioclavicularis ve articulatio sternoclavicularis'in ortak adı.",
+            "turkishShort": "Omuz kuşağının sinovyal eklemleri",
+            "roots": "articulatio (eklem) + cingulum (kuşak) + pectus (göğüs)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The collective name for the acromioclavicular and sternoclavicular joints."
+        },
+        {
+            "id": 1501,
+            "term": "Ligamentum Acromioclaviculare",
+            "english": "Acromioclavicular Ligament",
+            "turkishDefinition": "Akromiyoklaviküler bağ; acromion ile clavicula'nın dış ucunu bağlayan, eklem kapsülünü üstten güçlendiren bağ.",
+            "turkishShort": "Akromiyoklaviküler bağ",
+            "roots": "ligamentum (bağ) + acromion (akromion) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament joining the acromion to the lateral end of the clavicle and strengthening the joint capsule above."
+        },
+        {
+            "id": 1502,
+            "term": "Ligamentum Coracoclaviculare",
+            "english": "Coracoclavicular Ligament",
+            "turkishDefinition": "Korakoklaviküler bağ; processus coracoideus'u clavicula'ya bağlayan güçlü bağ; ligamentum trapezoideum ve ligamentum conoideum'dan oluşur.",
+            "turkishShort": "Korakoklaviküler bağ",
+            "roots": "ligamentum (bağ) + coracoideus (karga gagası şeklinde) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A strong ligament joining the coracoid process to the clavicle, made up of the trapezoid and conoid ligaments."
+        },
+        {
+            "id": 1503,
+            "term": "Ligamentum Trapezoideum",
+            "english": "Trapezoid Ligament",
+            "turkishDefinition": "Trapezoid bağ; korakoklaviküler bağın dış bölümü; processus coracoideus'tan clavicula'daki linea trapezoidea'ya uzanır.",
+            "turkishShort": "Trapezoid bağ",
+            "roots": "ligamentum (bağ) + trapezoidea (yamuk şeklinde)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The lateral part of the coracoclavicular ligament, from the coracoid process to the trapezoid line of the clavicle."
+        },
+        {
+            "id": 1504,
+            "term": "Ligamentum Conoideum",
+            "english": "Conoid Ligament",
+            "turkishDefinition": "Konoid bağ; korakoklaviküler bağın iç bölümü; processus coracoideus'tan clavicula'daki tuberculum conoideum'a uzanır.",
+            "turkishShort": "Konoid bağ",
+            "roots": "ligamentum (bağ) + conoideum (koni şeklinde)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The medial part of the coracoclavicular ligament, from the coracoid process to the conoid tubercle of the clavicle."
+        },
+        {
+            "id": 1505,
+            "term": "Ligamentum Sternoclaviculare Anterius",
+            "english": "Anterior Sternoclavicular Ligament",
+            "turkishDefinition": "Ön sternoklaviküler bağ; clavicula'nın iç ucunu manubrium sterni'ye önden bağlayan bağ.",
+            "turkishShort": "Ön sternoklaviküler bağ",
+            "roots": "ligamentum (bağ) + sternum (göğüs kemiği) + clavicula (köprücük kemiği) + anterior (ön)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament joining the medial end of the clavicle to the manubrium in front."
+        },
+        {
+            "id": 1506,
+            "term": "Ligamentum Sternoclaviculare Posterius",
+            "english": "Posterior Sternoclavicular Ligament",
+            "turkishDefinition": "Arka sternoklaviküler bağ; clavicula'nın iç ucunu manubrium sterni'ye arkadan bağlayan bağ.",
+            "turkishShort": "Arka sternoklaviküler bağ",
+            "roots": "ligamentum (bağ) + sternum (göğüs kemiği) + clavicula (köprücük kemiği) + posterior (arka)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament joining the medial end of the clavicle to the manubrium behind."
+        },
+        {
+            "id": 1507,
+            "term": "Ligamentum Costoclaviculare",
+            "english": "Costoclavicular Ligament",
+            "turkishDefinition": "Kostoklaviküler bağ; birinci kaburga ve kıkırdağından clavicula'nın iç ucunun alt yüzüne uzanan bağ; clavicula'nın yukarı kalkmasını sınırlar.",
+            "turkishShort": "Kostoklaviküler bağ",
+            "roots": "ligamentum (bağ) + costa (kaburga) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament from the first rib and its cartilage to the undersurface of the medial clavicle that limits elevation of the clavicle."
+        },
+        {
+            "id": 1508,
+            "term": "Ligamentum Interclaviculare",
+            "english": "Interclavicular Ligament",
+            "turkishDefinition": "Köprücük kemikleri arası bağ; iki clavicula'nın iç uçlarını incisura jugularis'in üzerinden birbirine bağlayan bağ.",
+            "turkishShort": "Köprücük kemikleri arası bağ",
+            "roots": "ligamentum (bağ) + inter- (arasında) + clavicula (köprücük kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A ligament connecting the medial ends of the two clavicles across the jugular notch."
+        },
+        {
+            "id": 1509,
+            "term": "Juncturae Membri Superioris Liberi",
+            "english": "Joints of Free Upper Limb",
+            "turkishDefinition": "Serbest üst ekstremite eklemleri; omuzdan el parmaklarına kadar bütün eklemlerin ortak adı; sinovyal eklemlerin yanında radius ile ulna arasındaki sindesmozu da kapsar.",
+            "turkishShort": "Serbest üst ekstremite eklemleri",
+            "roots": "junctura (eklem) + membrum (uzuv) + superior (üst) + liber (serbest)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz",
+            "englishDefinition": "The collective name for all joints from the shoulder to the fingers, including the radio-ulnar syndesmosis.",
+            "ta2Term": "Juncturae Partis Liberae Membri Superioris"
+        },
+        {
+            "id": 1510,
+            "term": "Articulationes Membri Superioris Liberi",
+            "english": "Synovial Joints of Free Upper Limb",
+            "turkishDefinition": "Serbest üst ekstremitenin sinovyal eklemleri; omuz ekleminden el parmaklarına kadar uzanan sinovyal eklemlerin ortak adı.",
+            "turkishShort": "Serbest üst ekstremitenin sinovyal eklemleri",
+            "roots": "articulatio (eklem) + membrum (uzuv) + superior (üst) + liber (serbest)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz",
+            "englishDefinition": "The synovial joints of the upper limb from the shoulder joint to the fingers.",
+            "ta2Term": "Articulationes Partis Liberae Membri Superioris"
+        },
+        {
+            "id": 1511,
+            "term": "Ligamenta Glenohumeralia",
+            "english": "Glenohumeral Ligaments",
+            "turkishDefinition": "Glenohumeral bağlar; omuz eklemi kapsülünü önden güçlendiren üst, orta ve alt demetler; cavitas glenoidalis kenarından humerus'a uzanır.",
+            "turkishShort": "Glenohumeral bağlar",
+            "roots": "ligamentum (bağ) + glenoidale (glenoide ait) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz",
+            "englishDefinition": "The superior, middle and inferior bands that reinforce the front of the shoulder capsule, from the glenoid margin to the humerus."
+        },
+        {
+            "id": 1512,
+            "term": "Ligamentum Coracohumerale",
+            "english": "Coracohumeral Ligament",
+            "turkishDefinition": "Korakohumeral bağ; processus coracoideus'un tabanından humerus'un tuberculum majus ve minus'una uzanan, omuz kapsülünü üstten güçlendiren bağ.",
+            "turkishShort": "Korakohumeral bağ",
+            "roots": "ligamentum (bağ) + coracoideus (karga gagası şeklinde) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz",
+            "englishDefinition": "A ligament from the base of the coracoid process to the greater and lesser tubercles that strengthens the shoulder capsule above."
+        },
+        {
+            "id": 1513,
+            "term": "Ligamentum Transversum Humeri",
+            "english": "Transverse Humeral Ligament",
+            "turkishDefinition": "Humerusun enine bağı; tuberculum majus ile tuberculum minus arasında uzanan bağ; altındaki oluktan biceps brachii'nin uzun başının kirişi geçer.",
+            "turkishShort": "Humerusun enine bağı",
+            "roots": "ligamentum (bağ) + transversus (enine) + humerus (kol kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz",
+            "englishDefinition": "A ligament between the greater and lesser tubercles, bridging the groove that holds the tendon of the long head of biceps brachii."
+        },
+        {
+            "id": 1514,
+            "term": "Ligamentum Collaterale Ulnare",
+            "english": "Ulnar Collateral Ligament of Elbow",
+            "turkishDefinition": "Dirseğin ulnar yan bağı; humerus'un iç epikondilinden ulna'nın processus coronoideus ve olecranon'una uzanan bağ; dirseği valgus zorlanmasına karşı korur.",
+            "turkishShort": "Dirseğin ulnar yan bağı",
+            "roots": "ligamentum (bağ) + collateralis (yan) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Dirsek",
+            "englishDefinition": "A ligament from the medial epicondyle of the humerus to the coronoid process and olecranon of the ulna that resists valgus stress.",
+            "ta2Term": "Ligamentum Collaterale Ulnare Cubiti"
+        },
+        {
+            "id": 1515,
+            "term": "Ligamentum Collaterale Radiale",
+            "english": "Radial Collateral Ligament of Elbow",
+            "turkishDefinition": "Dirseğin radyal yan bağı; humerus'un dış epikondilinden ligamentum anulare radii'ye uzanan bağ; dirseği varus zorlanmasına karşı korur.",
+            "turkishShort": "Dirseğin radyal yan bağı",
+            "roots": "ligamentum (bağ) + collateralis (yan) + radius (döner kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Dirsek",
+            "englishDefinition": "A ligament from the lateral epicondyle of the humerus to the anular ligament of the radius that resists varus stress.",
+            "ta2Term": "Ligamentum Collaterale Radiale Cubiti"
+        },
+        {
+            "id": 1516,
+            "term": "Ligamentum Anulare Radii",
+            "english": "Anular Ligament of Radius",
+            "turkishDefinition": "Radiusun halka bağı; radius başını halka gibi saran ve iki ucu ulna'daki incisura radialis'in kenarlarına tutunan bağ; radius'un pronasyon ve supinasyonda dönmesine izin verir.",
+            "turkishShort": "Radiusun halka bağı",
+            "roots": "ligamentum (bağ) + anularis (halka biçimli) + radius (döner kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Dirsek",
+            "englishDefinition": "A ligament encircling the head of the radius and attached to the margins of the radial notch of the ulna, allowing the radius to rotate in pronation and supination."
+        },
+        {
+            "id": 1517,
+            "term": "Ligamentum Quadratum",
+            "english": "Quadrate Ligament",
+            "turkishDefinition": "Dörtgen bağ; ulna'daki incisura radialis'in alt kenarından radius boynuna uzanan bağ.",
+            "turkishShort": "Dörtgen bağ",
+            "roots": "ligamentum (bağ) + quadratus (dörtgen)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Dirsek",
+            "englishDefinition": "A ligament from the lower border of the radial notch of the ulna to the neck of the radius."
+        },
+        {
+            "id": 1518,
+            "term": "Recessus Sacciformis (Articulatio Cubiti)",
+            "english": "Sacciform Recess of Elbow Joint",
+            "turkishDefinition": "Dirsek ekleminin kese biçimli girintisi; dirsek eklemi sinovyal zarının, ligamentum anulare radii'nin altında radius boynu çevresinde yaptığı kese.",
+            "turkishShort": "Dirsek ekleminin kese biçimli girintisi",
+            "roots": "recessus (girinti) + saccus (kese)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Dirsek",
+            "englishDefinition": "A pouch of the elbow synovial membrane around the neck of the radius below the anular ligament.",
+            "ta2Term": "Recessus Sacciformis Articulationis Cubiti"
+        },
+        {
+            "id": 1519,
+            "term": "Syndesmosis Radioulnaris",
+            "english": "Radio-ulnar Syndesmosis",
+            "turkishDefinition": "Radioulnar sindesmoz; radius ile ulna gövdelerinin membrana interossea antebrachii ve chorda obliqua aracılığıyla kurduğu fibröz bağlantı.",
+            "turkishShort": "Radioulnar sindesmoz",
+            "roots": "syn- (birlikte) + desm (bağ) + -osis (durum) + radius (döner kemik) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Önkol",
+            "englishDefinition": "The fibrous connection of the shafts of the radius and ulna through the interosseous membrane and oblique cord.",
+            "ta2Term": "Syndesmoses Radioulnares"
+        },
+        {
+            "id": 1520,
+            "term": "Membrana Interossea Antebrachii",
+            "english": "Interosseous Membrane of Forearm",
+            "turkishDefinition": "Önkolun kemikler arası zarı; radius ile ulna gövdeleri arasında uzanan fibröz zar; iki kemiği bir arada tutar ve derin önkol kaslarına tutunma yeri sağlar.",
+            "turkishShort": "Önkolun kemikler arası zarı",
+            "roots": "membrana (zar) + interosseus (kemikler arası) + ante- (ön) + brachium (kol)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Önkol",
+            "englishDefinition": "A fibrous membrane between the shafts of the radius and ulna that holds them together and gives attachment to deep forearm muscles."
+        },
+        {
+            "id": 1521,
+            "term": "Chorda Obliqua",
+            "english": "Oblique Cord",
+            "turkishDefinition": "Eğik kiriş; tuberositas ulnae'den radius'taki tuberositas radii'nin hemen altına uzanan ince fibröz bant.",
+            "turkishShort": "Eğik kiriş",
+            "roots": "chorda (tel, ip) + obliquus (eğik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Önkol",
+            "englishDefinition": "A thin fibrous band from the ulnar tuberosity to the radius just below the radial tuberosity."
+        },
+        {
+            "id": 1522,
+            "term": "Recessus Sacciformis (Articulatio Radioulnaris Distalis)",
+            "english": "Sacciform Recess of Distal Radio-ulnar Joint",
+            "turkishDefinition": "Distal radioulnar eklemin kese biçimli girintisi; distal radioulnar eklem sinovyal zarının radius ile ulna arasında yukarı doğru yaptığı kese.",
+            "turkishShort": "Distal radioulnar eklemin kese biçimli girintisi",
+            "roots": "recessus (girinti) + saccus (kese)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Önkol",
+            "englishDefinition": "An upward pouch of the synovial membrane of the distal radio-ulnar joint between the radius and ulna.",
+            "ta2Term": "Recessus Sacciformis Articulationis Radioulnaris Distalis"
+        },
+        {
+            "id": 1523,
+            "term": "Articulationes Manus",
+            "english": "Joints of Hand",
+            "turkishDefinition": "El eklemleri; el bileği ve el kemikleri arasındaki eklemlerin ortak adı.",
+            "turkishShort": "El eklemleri",
+            "roots": "articulatio (eklem) + manus (el)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "The collective name for the joints of the wrist and hand."
+        },
+        {
+            "id": 1524,
+            "term": "Ligamentum Radiocarpale Dorsale",
+            "english": "Dorsal Radiocarpal Ligament",
+            "turkishDefinition": "Sırt radyokarpal bağı; radius'un alt ucunun sırt yüzünden, başta os triquetrum olmak üzere proksimal karpal kemiklere uzanan bağ; el bileğinin aşırı fleksiyonunu sınırlar.",
+            "turkishShort": "Sırt radyokarpal bağı",
+            "roots": "ligamentum (bağ) + radius (döner kemik) + carpus (el bileği) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the dorsal distal radius to the proximal carpal bones, mainly the triquetrum, that limits wrist flexion.",
+            "ta2Term": "Ligamentum Radiocarpeum Dorsale"
+        },
+        {
+            "id": 1525,
+            "term": "Ligamentum Radiocarpale Palmare",
+            "english": "Palmar Radiocarpal Ligament",
+            "turkishDefinition": "Avuç içi radyokarpal bağı; radius'un alt ucunun avuç içi yüzünden karpal kemiklere uzanan bağ; el bileğinin aşırı ekstansiyonunu sınırlar.",
+            "turkishShort": "Avuç içi radyokarpal bağı",
+            "roots": "ligamentum (bağ) + radius (döner kemik) + carpus (el bileği) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the palmar distal radius to the carpal bones that limits wrist extension.",
+            "ta2Term": "Ligamentum Radiocarpeum Palmare"
+        },
+        {
+            "id": 1526,
+            "term": "Ligamentum Ulnocarpale Dorsale",
+            "english": "Dorsal Ulnocarpal Ligament",
+            "turkishDefinition": "Sırt ulnokarpal bağı; ulna'nın alt ucu tarafından karpal kemiklere el sırtı yönünde uzanan bağ.",
+            "turkishShort": "Sırt ulnokarpal bağı",
+            "roots": "ligamentum (bağ) + ulna (dirsek kemiği) + carpus (el bileği) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the distal ulnar side to the carpal bones on the dorsal aspect of the wrist.",
+            "ta2Term": "Ligamentum Ulnocarpeum Dorsale"
+        },
+        {
+            "id": 1527,
+            "term": "Ligamentum Ulnocarpale Palmare",
+            "english": "Palmar Ulnocarpal Ligament",
+            "turkishDefinition": "Avuç içi ulnokarpal bağı; ulna'nın alt ucu tarafından, başta os lunatum ve os triquetrum olmak üzere karpal kemiklere avuç içi yönünde uzanan bağ.",
+            "turkishShort": "Avuç içi ulnokarpal bağı",
+            "roots": "ligamentum (bağ) + ulna (dirsek kemiği) + carpus (el bileği) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the distal ulnar side to the carpal bones, mainly the lunate and triquetrum, on the palmar aspect of the wrist.",
+            "ta2Term": "Ligamentum Ulnocarpeum Palmare"
+        },
+        {
+            "id": 1528,
+            "term": "Ligamentum Collaterale Carpi Ulnare",
+            "english": "Ulnar Collateral Ligament of Wrist Joint",
+            "turkishDefinition": "El bileğinin ulnar yan bağı; processus styloideus ulnae'den os triquetrum ve os pisiforme'ye uzanan bağ.",
+            "turkishShort": "El bileğinin ulnar yan bağı",
+            "roots": "ligamentum (bağ) + collateralis (yan) + carpus (el bileği) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the ulnar styloid process to the triquetrum and pisiform.",
+            "ta2Term": "Ligamentum Collaterale Ulnare Carpi"
+        },
+        {
+            "id": 1529,
+            "term": "Ligamentum Collaterale Carpi Radiale",
+            "english": "Radial Collateral Ligament of Wrist Joint",
+            "turkishDefinition": "El bileğinin radyal yan bağı; processus styloideus radii'den os scaphoideum'a uzanan bağ.",
+            "turkishShort": "El bileğinin radyal yan bağı",
+            "roots": "ligamentum (bağ) + collateralis (yan) + carpus (el bileği) + radius (döner kemik)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the radial styloid process to the scaphoid.",
+            "ta2Term": "Ligamentum Collaterale Radiale Carpi"
+        },
+        {
+            "id": 1530,
+            "term": "Articulationes Carpi",
+            "english": "Intercarpal Joints",
+            "turkishDefinition": "Karpal kemikler arası eklemler; el bileği kemiklerinin (ossa carpi) kendi aralarındaki eklemlerin ortak adı.",
+            "turkishShort": "Karpal kemikler arası eklemler",
+            "roots": "articulatio (eklem) + carpus (el bileği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "The collective name for the joints between the carpal bones.",
+            "ta2Term": "Articulationes Intercarpeae"
+        },
+        {
+            "id": 1531,
+            "term": "Ligamentum Carpi Radiatum",
+            "english": "Radiate Carpal Ligament",
+            "turkishDefinition": "Işınsal karpal bağ; avuç içi yüzünde os capitatum'dan çevre karpal kemiklere ışın gibi yayılan bağ.",
+            "turkishShort": "Işınsal karpal bağ",
+            "roots": "ligamentum (bağ) + carpus (el bileği) + radiatus (ışınsal)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament radiating from the capitate to the surrounding carpal bones on the palmar side.",
+            "ta2Term": "Ligamentum Radiatum Carpi"
+        },
+        {
+            "id": 1532,
+            "term": "Ligamenta Intercarpalia Dorsalia",
+            "english": "Dorsal Intercarpal Ligaments",
+            "turkishDefinition": "Sırt interkarpal bağları; karpal kemikleri el sırtı tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Sırt interkarpal bağları",
+            "roots": "ligamentum (bağ) + inter- (arasında) + carpus (el bileği) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "Ligaments joining the carpal bones on the dorsal side.",
+            "ta2Term": "Ligamenta Intercarpea Dorsalia"
+        },
+        {
+            "id": 1533,
+            "term": "Ligamenta Intercarpalia Palmaria",
+            "english": "Palmar Intercarpal Ligaments",
+            "turkishDefinition": "Avuç içi interkarpal bağları; karpal kemikleri avuç içi tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Avuç içi interkarpal bağları",
+            "roots": "ligamentum (bağ) + inter- (arasında) + carpus (el bileği) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "Ligaments joining the carpal bones on the palmar side.",
+            "ta2Term": "Ligamenta Intercarpea Palmaria"
+        },
+        {
+            "id": 1534,
+            "term": "Ligamenta Intercarpalia Interossea",
+            "english": "Interosseous Intercarpal Ligaments",
+            "turkishDefinition": "Kemikler arası interkarpal bağlar; komşu karpal kemiklerin karşılıklı yüzleri arasında uzanan bağlar.",
+            "turkishShort": "Kemikler arası interkarpal bağlar",
+            "roots": "ligamentum (bağ) + inter- (arasında) + carpus (el bileği) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "Ligaments between the facing surfaces of adjacent carpal bones.",
+            "ta2Term": "Ligamenta Intercarpea Interossea"
+        },
+        {
+            "id": 1535,
+            "term": "Articulatio Ossis Pisiformis",
+            "english": "Pisiform Joint",
+            "turkishDefinition": "Pisiform eklem; os pisiforme ile os triquetrum arasındaki eklem.",
+            "turkishShort": "Pisiform eklem",
+            "roots": "articulatio (eklem) + os (kemik) + pisum (bezelye) + forma (biçim)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "The joint between the pisiform and the triquetrum."
+        },
+        {
+            "id": 1536,
+            "term": "Ligamentum Pisohamatum",
+            "english": "Pisohamate Ligament",
+            "turkishDefinition": "Pisohamat bağ; os pisiforme'den os hamatum'un çengeline (hamulus ossis hamati) uzanan bağ.",
+            "turkishShort": "Pisohamat bağ",
+            "roots": "ligamentum (bağ) + pisum (bezelye) + hamus (çengel)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the pisiform to the hook of the hamate."
+        },
+        {
+            "id": 1537,
+            "term": "Ligamentum Pisometacarpale",
+            "english": "Pisometacarpal Ligament",
+            "turkishDefinition": "Pisometakarpal bağ; os pisiforme'den beşinci metakarp kemiğinin tabanına uzanan bağ.",
+            "turkishShort": "Pisometakarpal bağ",
+            "roots": "ligamentum (bağ) + pisum (bezelye) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A ligament from the pisiform to the base of the fifth metacarpal bone.",
+            "ta2Term": "Ligamentum Pisometacarpeum"
+        },
+        {
+            "id": 1538,
+            "term": "Canalis Carpi",
+            "english": "Carpal Tunnel",
+            "turkishDefinition": "Karpal tünel; karpal kemiklerin oluğu ile retinaculum musculorum flexorum arasındaki geçit; nervus medianus ve parmak bükücü kasların kirişleri buradan geçer.",
+            "turkishShort": "Karpal tünel",
+            "roots": "canalis (kanal) + carpus (el bileği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "The passage between the carpal groove and the flexor retinaculum; it contains the median nerve and the digital flexor tendons."
+        },
+        {
+            "id": 1539,
+            "term": "Canalis Ulnaris",
+            "english": "Ulnar Canal",
+            "turkishDefinition": "Ulnar kanal; el bileğinin ulnar tarafında, os pisiforme'nin dış yanında bulunan geçit (Guyon kanalı); nervus ulnaris ve arteria ulnaris buradan ele girer.",
+            "turkishShort": "Ulnar kanal",
+            "roots": "canalis (kanal) + ulna (dirsek kemiği)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El Bileği",
+            "englishDefinition": "A passage on the ulnar side of the wrist, lateral to the pisiform (Guyon canal), through which the ulnar nerve and artery enter the hand."
+        },
+        {
+            "id": 1540,
+            "term": "Ligamenta Carpometacarpalia Dorsalia",
+            "english": "Dorsal Carpometacarpal Ligaments",
+            "turkishDefinition": "Sırt karpometakarpal bağları; distal karpal kemikleri metakarp tabanlarına el sırtı tarafında bağlayan bağlar.",
+            "turkishShort": "Sırt karpometakarpal bağları",
+            "roots": "ligamentum (bağ) + carpus (el bileği) + metacarpus (el tarağı) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments joining the distal carpal bones to the metacarpal bases on the dorsal side.",
+            "ta2Term": "Ligamenta Carpometacarpea Dorsalia"
+        },
+        {
+            "id": 1541,
+            "term": "Ligamenta Carpometacarpalia Palmaria",
+            "english": "Palmar Carpometacarpal Ligaments",
+            "turkishDefinition": "Avuç içi karpometakarpal bağları; distal karpal kemikleri metakarp tabanlarına avuç içi tarafında bağlayan bağlar.",
+            "turkishShort": "Avuç içi karpometakarpal bağları",
+            "roots": "ligamentum (bağ) + carpus (el bileği) + metacarpus (el tarağı) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments joining the distal carpal bones to the metacarpal bases on the palmar side.",
+            "ta2Term": "Ligamenta Carpometacarpea Palmaria"
+        },
+        {
+            "id": 1542,
+            "term": "Articulationes Intermetacarpales",
+            "english": "Intermetacarpal Joints",
+            "turkishDefinition": "Metakarplar arası eklemler; 2-5. metakarp kemiklerinin komşu tabanları arasındaki eklemler.",
+            "turkishShort": "Metakarplar arası eklemler",
+            "roots": "articulatio (eklem) + inter- (arasında) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "The joints between the adjacent bases of the second to fifth metacarpal bones.",
+            "ta2Term": "Articulationes Intermetacarpeae"
+        },
+        {
+            "id": 1543,
+            "term": "Ligamenta Metacarpalia Dorsalia",
+            "english": "Dorsal Metacarpal Ligaments",
+            "turkishDefinition": "Sırt metakarpal bağları; metakarp tabanlarını el sırtı tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Sırt metakarpal bağları",
+            "roots": "ligamentum (bağ) + metacarpus (el tarağı) + dorsalis (sırta ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments joining the metacarpal bases on the dorsal side.",
+            "ta2Term": "Ligamenta Metacarpea Dorsalia"
+        },
+        {
+            "id": 1544,
+            "term": "Ligamenta Metacarpalia Palmaria",
+            "english": "Palmar Metacarpal Ligaments",
+            "turkishDefinition": "Avuç içi metakarpal bağları; metakarp tabanlarını avuç içi tarafında birbirine bağlayan bağlar.",
+            "turkishShort": "Avuç içi metakarpal bağları",
+            "roots": "ligamentum (bağ) + metacarpus (el tarağı) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments joining the metacarpal bases on the palmar side.",
+            "ta2Term": "Ligamenta Metacarpea Palmaria"
+        },
+        {
+            "id": 1545,
+            "term": "Ligamenta Metacarpalia Interossea",
+            "english": "Interosseous Metacarpal Ligaments",
+            "turkishDefinition": "Kemikler arası metakarpal bağlar; metakarp tabanlarının karşılıklı yüzleri arasında uzanan bağlar.",
+            "turkishShort": "Kemikler arası metakarpal bağlar",
+            "roots": "ligamentum (bağ) + metacarpus (el tarağı) + interosseus (kemikler arası)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments between the facing surfaces of the metacarpal bases.",
+            "ta2Term": "Ligamenta Metacarpea Interossea"
+        },
+        {
+            "id": 1546,
+            "term": "Spatia Interossea Metacarpi",
+            "english": "Interosseous Metacarpal Spaces",
+            "turkishDefinition": "Metakarplar arası boşluklar; komşu metakarp kemiklerinin gövdeleri arasındaki dört aralık; musculi interossei burada yer alır.",
+            "turkishShort": "Metakarplar arası boşluklar",
+            "roots": "spatium (aralık, boşluk) + interosseus (kemikler arası) + metacarpus (el tarağı)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "The four spaces between the shafts of adjacent metacarpal bones, occupied by the interosseous muscles."
+        },
+        {
+            "id": 1547,
+            "term": "Ligamenta Collateralia (Articulationes Metacarpophalangeales)",
+            "english": "Collateral Ligaments of Metacarpophalangeal Joints",
+            "turkishDefinition": "Metakarpofalangeal eklemlerin yan bağları; metakarp başlarını proksimal falanksların tabanlarına iki yandan bağlayan güçlü bağlar.",
+            "turkishShort": "Metakarpofalangeal eklemlerin yan bağları",
+            "roots": "ligamentum (bağ) + collateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Strong ligaments on both sides of each metacarpophalangeal joint, from the metacarpal head to the base of the proximal phalanx.",
+            "ta2Term": "Ligamenta Metacarpophalangea Collateralia"
+        },
+        {
+            "id": 1548,
+            "term": "Ligamenta Palmaria (Articulationes Metacarpophalangeales)",
+            "english": "Palmar Ligaments of Metacarpophalangeal Joints",
+            "turkishDefinition": "Metakarpofalangeal eklemlerin avuç içi bağları; bu eklemleri avuç içi tarafında destekleyen kalın, fibrokartilaj yapılı bağlar (volar plak).",
+            "turkishShort": "Metakarpofalangeal eklemlerin avuç içi bağları",
+            "roots": "ligamentum (bağ) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Thick fibrocartilaginous ligaments supporting the palmar side of the metacarpophalangeal joints (volar plates).",
+            "ta2Term": "Ligamenta Metacarpophalangea Palmaria"
+        },
+        {
+            "id": 1549,
+            "term": "Ligamentum Metacarpale Transversum Profundum",
+            "english": "Deep Transverse Metacarpal Ligament",
+            "turkishDefinition": "Derin enine metakarpal bağ; 2-5. metakarp başlarını, avuç içi bağları aracılığıyla birbirine bağlayan enine bağ.",
+            "turkishShort": "Derin enine metakarpal bağ",
+            "roots": "ligamentum (bağ) + metacarpus (el tarağı) + transversus (enine) + profundus (derin)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "A transverse ligament connecting the heads of the second to fifth metacarpals through the palmar ligaments.",
+            "ta2Term": "Ligamentum Metacarpeum Transversum Profundum"
+        },
+        {
+            "id": 1550,
+            "term": "Ligamenta Collateralia (Articulationes Interphalangeales Manus)",
+            "english": "Collateral Ligaments of Interphalangeal Joints of Hand",
+            "turkishDefinition": "El interfalangeal eklemlerinin yan bağları; el parmaklarında komşu falanksları iki yandan bağlayan bağlar.",
+            "turkishShort": "El interfalangeal eklemlerinin yan bağları",
+            "roots": "ligamentum (bağ) + collateralis (yan)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Ligaments joining adjacent phalanges of the fingers on both sides.",
+            "ta2Term": "Ligamenta Interphalangea Collateralia Manus"
+        },
+        {
+            "id": 1551,
+            "term": "Ligamenta Palmaria (Articulationes Interphalangeales Manus)",
+            "english": "Palmar Ligaments of Interphalangeal Joints of Hand",
+            "turkishDefinition": "El interfalangeal eklemlerinin avuç içi bağları; el parmaklarında falankslar arası eklemleri avuç içi tarafında destekleyen kalın bağlar.",
+            "turkishShort": "El interfalangeal eklemlerinin avuç içi bağları",
+            "roots": "ligamentum (bağ) + palmaris (avuç içine ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "El",
+            "englishDefinition": "Thick ligaments supporting the palmar side of the interphalangeal joints of the fingers.",
+            "ta2Term": "Ligamenta Interphalangea Palmaria"
+        },
+        {
+            "id": 1552,
+            "term": "Discus Articularis (Articulatio Acromioclavicularis)",
+            "english": "Articular Disc of Acromioclavicular Joint",
+            "turkishDefinition": "Akromiyoklaviküler eklem diski; acromion ile clavicula'nın eklem yüzeyleri arasında bulunabilen, çoğunlukla tam olmayan fibrokartilaj disk.",
+            "turkishShort": "Akromiyoklaviküler eklem diski",
+            "roots": "discus (disk) + articularis (ekleme ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "A fibrocartilaginous disc, usually incomplete and sometimes absent, between the articular surfaces of the acromion and clavicle.",
+            "ta2Term": "Discus Articulationis Acromioclavicularis"
+        },
+        {
+            "id": 1553,
+            "term": "Discus Articularis (Articulatio Sternoclavicularis)",
+            "english": "Articular Disc of Sternoclavicular Joint",
+            "turkishDefinition": "Sternoklaviküler eklem diski; sternoklaviküler eklem boşluğunu ikiye ayıran fibrokartilaj disk.",
+            "turkishShort": "Sternoklaviküler eklem diski",
+            "roots": "discus (disk) + articularis (ekleme ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Omuz Kuşağı",
+            "englishDefinition": "The fibrocartilaginous disc dividing the sternoclavicular joint into two cavities.",
+            "ta2Term": "Discus Articulationis Sternoclavicularis"
+        },
+        {
+            "id": 1554,
+            "term": "Discus Articularis (Articulatio Radioulnaris Distalis)",
+            "english": "Articular Disc of Distal Radio-ulnar Joint",
+            "turkishDefinition": "Distal radioulnar eklem diski; radius'un alt ucu ile processus styloideus ulnae'nin tabanı arasında uzanan üçgen biçimli fibrokartilaj disk; triangüler fibrokartilaj kompleksin (TFCC) merkezidir.",
+            "turkishShort": "Distal radioulnar eklem diski",
+            "roots": "discus (disk) + articularis (ekleme ait)",
+            "category": "anatomy",
+            "system": "movement",
+            "subcategory": "upper_extremity_joints",
+            "group": "Önkol",
+            "englishDefinition": "A triangular fibrocartilaginous disc from the distal radius to the base of the ulnar styloid process; the central part of the triangular fibrocartilage complex (TFCC).",
+            "ta2Term": "Discus Articulationis Radioulnaris Distalis"
         }
     ],
     "lower_extremity_bones": [

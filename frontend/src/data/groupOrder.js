@@ -48,12 +48,14 @@ export const CATEGORY_GROUP_ORDER = {
     'Ayak Kasları',
     'Fasya, Geçit ve Kiriş Yapıları'
   ],
-  lower_extremity_joints: ['Pelvis', 'Kalça', 'Diz', 'Tibia ve Fibula', 'Ayak Bileği', 'Ayak']
+  lower_extremity_joints: ['Pelvis', 'Kalça', 'Diz', 'Tibia ve Fibula', 'Ayak Bileği', 'Ayak'],
+  upper_extremity_joints: ['Omuz Kuşağı', 'Omuz', 'Dirsek', 'Önkol', 'El Bileği', 'El', 'Genel Eklem Yapıları']
 };
 
 /** Genel başlık terimleri: listede ve kendi gruplarında ID sırasından bağımsız olarak en üstte gösterilir. */
 export const CATEGORY_LEAD_IDS = {
   lower_extremity_joints: [1490, 1491, 1492, 1415, 1447],
+  upper_extremity_joints: [1494, 1495, 1509, 1510, 1523],
   spine_joints: [1493]
 };
 

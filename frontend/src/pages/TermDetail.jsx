@@ -495,8 +495,8 @@ export const TermDetail = () => {
           </h3>
           <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
             {isTr
-              ? 'HealthLexMed ile 1350+ terimi ve 540+ morfemi 4 interaktif oyun modunda pekiştir. Bilgi Kartları, Eşleştirme, Quiz ve Morfem Çözümleme ile bilgini kalıcı hale getir.'
-              : 'Study 1350+ terms and 540+ morphemes through Flashcards, Matching, Quiz, and Morpheme Breakdown.'}
+              ? 'HealthLexMed ile 1410+ terimi ve 540+ morfemi 4 interaktif oyun modunda pekiştir. Bilgi Kartları, Eşleştirme, Quiz ve Morfem Çözümleme ile bilgini kalıcı hale getir.'
+              : 'Study 1410+ terms and 540+ morphemes through Flashcards, Matching, Quiz, and Morpheme Breakdown.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Button
