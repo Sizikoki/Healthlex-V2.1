@@ -16,6 +16,14 @@ export const CATEGORY_GROUP_ORDER = {
     'Vomer',
     'Concha Nasalis Inferior',
     'Os Hyoideum'
+  ],
+  lower_extremity_bones: [
+    'Os Coxae',
+    'Femur',
+    'Patella',
+    'Tibia',
+    'Fibula',
+    'Ossa Pedis'
   ]
 };
 
