@@ -12,7 +12,9 @@ import { updateCanonicalUrl } from '@/utils/seo';
 import { toast } from 'sonner';
 import { saveReturnTo, clearReturnTo } from '@/utils/returnTo';
 import { CATEGORY_COUNT } from '@/data/categories';
+import { getInitialTermCount, roundDownToTen } from '@/services/termCountService';
 
+const TERM_COUNT = `${roundDownToTen(getInitialTermCount())}+`;
 
 const TRANSLATIONS = {
   tr: {
@@ -25,12 +27,12 @@ const TRANSLATIONS = {
     trialUpper: '3 GÜNLÜK DENEME',
     daysLeft: 'gün kaldı',
     currentPlan: 'MEVCUT PLAN',
-    title: 'Sana uygun tarifeyi seç',
-    sub: 'Abonelik planlarında 3 gün ₺0 deneme süresi. Dilediğin an tek tıkla iptal et.',
-    titleVisitor: 'Terimleri parçala, anla, birleştir.',
-    subVisitor: 'Abonelik planlarında 3 gün ₺0 deneme. Dilediğin an tek tıkla iptal et, 3 gün sonra yıllık faturalandırılır.',
-    noCardNote: 'Bugün ₺0 çekilir · Dilediğin an iptal et.',
-    startTrial: '3 gün ücretsiz dene',
+    title: "Yanlış yaptığın terim, öğrenene kadar önüne gelsin.",
+    sub: "Pro'da oyunlar sınırsız, hata defteri açık, tüm terimler aralıklı tekrarda. 3 gün ücretsiz dene.",
+    titleVisitor: "Yanlış yaptığın terim, öğrenene kadar önüne gelsin.",
+    subVisitor: "Pro'da oyunlar sınırsız, hata defteri açık, tüm terimler aralıklı tekrarda. 3 gün ücretsiz dene.",
+    trialNote: "Deneme için kart bilgisi gerekir. Bugün ₺0 çekilir. 3 gün içinde iptal edersen ücret alınmaz, etmezsen yıllık ücret çekilir.",
+    lifeNote: "Deneme yok. Bugün tek seferlik ₺5.990 çekilir, yenileme ücreti yoktur.",
     tabNames: ['Pro', 'Ömür Boyu'],
     monthly: 'Aylık',
     yearly: 'Yıllık',
@@ -38,7 +40,7 @@ const TRANSLATIONS = {
     pFree: 'ÜCRETSİZ',
     pPro: 'PRO',
     pLife: 'ÖMÜR BOYU',
-    cancel: 'Tek tıkla iptal, soru sorulmaz',
+    cancel: "İstediğin an iptal",
     vat: 'Fiyatlara KDV dahil',
     secure: '256-bit güvenli ödeme',
     perMo: '/ ay',
@@ -48,7 +50,7 @@ const TRANSLATIONS = {
     plans: [
       {
         name: 'Pro',
-        tag: 'Tam öğrenme deneyimi; 4 mod, seri, tekrar.',
+        tag: "Sınırsız oyun, hata defteri, tüm terimlerde tekrar.",
         badge: 'Lansman fiyatı',
         mo: null,
         yrp: '₺2.000',
@@ -56,12 +58,12 @@ const TRANSLATIONS = {
         noteMo: 'Sadece yıllık · ₺167/ay',
         cta: '3 Gün Ücretsiz Dene',
         feats: [
-          ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`],
-          ['✓', '4 oyun modu'],
-          ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
-          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
-          ['✓', 'Gelecek modüller dahil']
+          ['✓', "Sınırsız Eşleştirme, Quiz ve Morfem Yapıcı (ücretsizde haftada 5'er)"],
+          ['✓', "Hata defteri: oyunda yanlış yaptığın terimler otomatik tekrara girer"],
+          ['✓', "Tüm terimlerde favori + aralıklı tekrar (ücretsizde 20 terim)"],
+          ['✓', "540+ morfemin tamamı (ücretsizde 50)"],
+          ['✓', `${TERM_COUNT} terim, ${CATEGORY_COUNT} kategori ve vize testleri (ücretsizde de açık)`],
+          ['✓', "Gelecek modüller dahil"]
         ]
       },
       {
@@ -72,20 +74,18 @@ const TRANSLATIONS = {
         note: 'Tek ödeme · Deneme süresi yoktur (Doğrudan satın alma)',
         cta: 'Ömür Boyu Satın Al',
         feats: [
-          ['✓', `${CATEGORY_COUNT} kategori · 540+ morfem`],
-          ['✓', '4 oyun modu'],
-          ['✓', 'İlerleme ve günlük seri takibi'],
-          ['✓', 'Tüm terimlerde favori + aralıklı tekrar'],
-          ['✓', 'Hata defteri: oyunda yanlışların otomatik tekrara girer'],
-          ['✓', 'Gelecek modüller dahil']
+          ['✓', "Pro'daki her şey"],
+          ['✓', "Yıllık yenileme yok, tek ödeme"],
+          ['✓', "Gelecek modüller dahil"]
         ]
       }
     ],
     rows: [
-      ['Çalışma / Sözlük terimleri', `${CATEGORY_COUNT} Kategori (Tümü açık)`, `${CATEGORY_COUNT} Kategori (Tümü açık)`, `${CATEGORY_COUNT} Kategori (Tümü açık)`],
+      ["Terimler", `${TERM_COUNT} · ${CATEGORY_COUNT} kategori`, `${TERM_COUNT} · ${CATEGORY_COUNT} kategori`, `${TERM_COUNT} · ${CATEGORY_COUNT} kategori`],
+      ["Vize testleri", "Açık", "Açık", "Açık"],
       ['Morfem kütüphanesi', '50', '540+ (Tümü)', '540+ (Tümü)'],
       ['Flashcard · Eşleştirme', 'Flashcard sınırsız · Eşleştirme haftada 5', 'Sınırsız', 'Sınırsız'],
-      ['Quiz · Morfem Yapıcı', "Haftada 5'er hak", '✓', '✓'],
+      ['Quiz · Morfem Yapıcı', "Haftada 5'er hak", "Sınırsız", "Sınırsız"],
       ['İlerleme takibi', 'Açık', 'Açık', 'Açık'],
       ['Favoriler + aralıklı tekrar', '20 terim', 'Tüm terimler', 'Tüm terimler'],
       ['Hata defteri (oyun yanlışları)', '–', '✓', '✓'],
@@ -104,12 +104,12 @@ const TRANSLATIONS = {
     trialUpper: '3-DAY TRIAL',
     daysLeft: 'days left',
     currentPlan: 'CURRENT PLAN',
-    title: 'Pick the plan that fits',
-    sub: '3-day ₺0 trial on subscription plans. Cancel anytime in one click.',
-    titleVisitor: 'Split, understand, rebuild terms.',
-    subVisitor: '3 days ₺0 trial on subscription plans. Cancel anytime in 1 click, billed annually after 3 days.',
-    noCardNote: '₺0 billed today · Cancel anytime in one click.',
-    startTrial: 'Try 3 days free',
+    title: "Terms you miss keep coming back until you learn them.",
+    sub: "Pro gives you unlimited games, the mistake notebook and spaced repetition on every term. Try it free for 3 days.",
+    titleVisitor: "Terms you miss keep coming back until you learn them.",
+    subVisitor: "Pro gives you unlimited games, the mistake notebook and spaced repetition on every term. Try it free for 3 days.",
+    trialNote: "A card is required for the trial. ₺0 today. Cancel within 3 days and you pay nothing; otherwise the yearly fee is charged.",
+    lifeNote: "No trial. A one-time ₺5,990 is charged today, with no renewal fee.",
     tabNames: ['Pro', 'Lifetime'],
     monthly: 'Monthly',
     yearly: 'Yearly',
@@ -117,7 +117,7 @@ const TRANSLATIONS = {
     pFree: 'FREE',
     pPro: 'PRO',
     pLife: 'LIFETIME',
-    cancel: 'Cancel in one click, no questions',
+    cancel: "Cancel anytime",
     vat: 'VAT included',
     secure: '256-bit secure payment',
     perMo: '/ mo',
@@ -127,7 +127,7 @@ const TRANSLATIONS = {
     plans: [
       {
         name: 'Pro',
-        tag: 'The full experience; 4 modes, streaks, review.',
+        tag: "Unlimited games, mistake notebook, review on every term.",
         badge: 'Launch price',
         mo: null,
         yrp: '₺2,000',
@@ -135,12 +135,12 @@ const TRANSLATIONS = {
         noteMo: 'Yearly only · ₺167/mo',
         cta: 'Start 3-Day Free Trial',
         feats: [
-          ['✓', `${CATEGORY_COUNT} categories · 540+ morphemes`],
-          ['✓', '4 game modes'],
-          ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Favorites + spaced repetition on every term'],
-          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
-          ['✓', 'Future modules included']
+          ['✓', "Unlimited Matching, Quiz and Morpheme Builder (5 per week each on Free)"],
+          ['✓', "Mistake notebook: terms you miss in games enter review automatically"],
+          ['✓', "Favorites + spaced repetition on every term (20 terms on Free)"],
+          ['✓', "All 540+ morphemes (50 on Free)"],
+          ['✓', `${TERM_COUNT} terms, ${CATEGORY_COUNT} categories and exam tests (also on Free)`],
+          ['✓', "Future modules included"]
         ]
       },
       {
@@ -151,20 +151,18 @@ const TRANSLATIONS = {
         note: 'One payment · No trial period (Direct purchase)',
         cta: 'Buy Lifetime Plan',
         feats: [
-          ['✓', `${CATEGORY_COUNT} categories · 540+ morphemes`],
-          ['✓', '4 game modes'],
-          ['✓', 'Progress and daily streak tracking'],
-          ['✓', 'Favorites + spaced repetition on every term'],
-          ['✓', 'Mistake notebook: terms you miss in games enter review automatically'],
-          ['✓', 'Future modules included']
+          ['✓', "Everything in Pro"],
+          ['✓', "No yearly renewal, one payment"],
+          ['✓', "Future modules included"]
         ]
       }
     ],
     rows: [
-      ['Study / Glossary terms', `${CATEGORY_COUNT} Categories (all open)`, `All ${CATEGORY_COUNT} Categories Unlocked`, `All ${CATEGORY_COUNT} Categories Unlocked`],
+      ["Terms", `${TERM_COUNT} · ${CATEGORY_COUNT} categories`, `${TERM_COUNT} · ${CATEGORY_COUNT} categories`, `${TERM_COUNT} · ${CATEGORY_COUNT} categories`],
+      ["Exam tests", "Open", "Open", "Open"],
       ['Morpheme library', '50', '540+ (All)', '540+ (All)'],
       ['Flashcard · Matching', 'Unlimited Flashcards · Match 5/week', 'Unlimited', 'Unlimited'],
-      ['Quiz · Morpheme Builder', '5 plays/week each', '✓', '✓'],
+      ['Quiz · Morpheme Builder', '5 plays/week each', "Unlimited", "Unlimited"],
       ['Progress tracking', 'On', 'Unlocked', 'Unlocked'],
       ['Favorites + spaced repetition', '20 terms', 'All terms', 'All terms'],
       ['Mistake notebook (game mistakes)', '–', '✓', '✓'],
@@ -177,7 +175,7 @@ const TRANSLATIONS = {
 
 export const PricingView = () => {
   const navigate = useNavigate();
-  const { currentLanguage, setLanguage } = useLanguage();
+  const { currentLanguage } = useLanguage();
   const [mobileTab, setMobileTab] = useState(0); // 0: Pro, 1: Ömür Boyu
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const previewRole = getPreviewRole();
@@ -454,47 +452,25 @@ export const PricingView = () => {
       {/* ==================================================================== */}
       {/* 1) MOBİL GÖRÜNÜM (lg:hidden): 2 SEÇENEK TABLI & TEK KART TASARIMI */}
       {/* ==================================================================== */}
-      <div className="w-full flex lg:hidden flex-col gap-4 max-w-md mx-auto px-4 py-6 pb-28">
+      <div className="w-full flex lg:hidden flex-col gap-4 max-w-md mx-auto px-4 py-6 pb-44">
         {/* Mobil Üst Başlık Kartı (Dark Banner) */}
         <div className="bg-[#0f1b33] dark:bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <div
-              onClick={() => navigate('/')}
-              className="font-extrabold text-base tracking-tight font-sans cursor-pointer"
-            >
-              Health<span className="font-serif italic font-bold text-[#8fb3ff]">Lex</span>Med
-            </div>
-            <div className="flex items-center gap-2">
-              {/* TR / EN Dil Seçici */}
-              <div
-                onClick={() => setLanguage(isTr ? 'en' : 'tr')}
-                className="flex bg-white/10 rounded-lg p-0.5 text-[11px] font-extrabold cursor-pointer select-none"
-                role="button"
-                tabIndex={0}
+          <div className="flex items-center justify-end">
+            {currentUser ? (
+              <button
+                onClick={() => navigate('/dashboard')}
+                className="text-xs font-bold text-white/90 hover:text-white underline cursor-pointer"
               >
-                <span className={`px-2 py-1 rounded-md transition-all ${isTr ? 'bg-primary text-white' : 'text-slate-300'}`}>
-                  TR
-                </span>
-                <span className={`px-2 py-1 rounded-md transition-all ${!isTr ? 'bg-primary text-white' : 'text-slate-300'}`}>
-                  EN
-                </span>
-              </div>
-              {currentUser ? (
-                <button
-                  onClick={() => navigate('/dashboard')}
-                  className="text-xs font-bold text-white/90 hover:text-white underline cursor-pointer"
-                >
-                  {isTr ? 'Panelim' : 'Dashboard'}
-                </button>
-              ) : (
-                <button
-                  onClick={() => navigate('/login')}
-                  className="text-xs font-bold text-white/90 hover:text-white underline cursor-pointer"
-                >
-                  {isTr ? 'Giriş yap' : 'Log in'}
-                </button>
-              )}
-            </div>
+                {isTr ? 'Panelim' : 'Dashboard'}
+              </button>
+            ) : (
+              <button
+                onClick={() => navigate('/login')}
+                className="text-xs font-bold text-white/90 hover:text-white underline cursor-pointer"
+              >
+                {isTr ? 'Giriş yap' : 'Log in'}
+              </button>
+            )}
           </div>
 
           <div>
@@ -568,15 +544,6 @@ export const PricingView = () => {
             <span className="text-xs text-muted-foreground">{mobNote}</span>
           </div>
 
-          {/* Sadece Yıllık Seçeneği (Pro için) */}
-          {isMobPro && (
-            <div className="flex bg-muted/60 border border-border rounded-xl p-1 font-bold text-xs select-none">
-              <span className="flex-1 py-2 text-center rounded-lg bg-card text-foreground shadow-xs flex items-center justify-center gap-1.5 font-bold">
-                {t.yearly}
-              </span>
-            </div>
-          )}
-
           {/* Özellik Listesi */}
           <div className="flex flex-col gap-2.5 border-t border-border/80 pt-4">
             {selPlan.feats.map((f, fIdx) => {
@@ -626,6 +593,19 @@ export const PricingView = () => {
           </div>
         </div>
 
+        {/* Hazırlayan & İletişim Kutusu */}
+        <div className="w-full bg-card border border-border rounded-xl px-4 py-3 text-xs text-muted-foreground leading-relaxed text-center">
+          {isTr
+            ? "HealthLexMed'i fizyoterapist Sıddık Çiçek hazırlıyor. Ödeme ya da üyelikle ilgili sorun için: "
+            : "HealthLexMed is built by physiotherapist Sıddık Çiçek. Questions about payment or membership: "}
+          <a
+            href="mailto:help@healthlexmed.com"
+            className="text-primary font-medium hover:underline break-all"
+          >
+            help@healthlexmed.com
+          </a>
+        </div>
+
         {/* Güven Rozeti */}
         <div className="text-center font-semibold text-xs text-muted-foreground py-1">
           ✓ {t.cancel} · ✓ {t.vat} · 🔒 {t.secure}
@@ -635,38 +615,37 @@ export const PricingView = () => {
         <div className="fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-md border-t border-border p-3 sm:p-4 shadow-lg lg:hidden flex flex-col gap-2">
           {(() => {
             const isMobLifetimeLocked = userCurrentPlan === 'lifetime' && mobileTab === 0;
+            const showMobNote = !isCurrentMobilePlan && !isMobLifetimeLocked;
 
             return (
-              <button
-                onClick={() => handlePlanClick(mobileTab)}
-                disabled={checkoutLoading || isCurrentMobilePlan || isMobLifetimeLocked}
-                className={`w-full text-center font-bold text-sm sm:text-base py-3 px-4 rounded-xl transition-all shadow-sm ${
-                  isCurrentMobilePlan
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 cursor-not-allowed opacity-90'
+              <>
+                <button
+                  onClick={() => handlePlanClick(mobileTab)}
+                  disabled={checkoutLoading || isCurrentMobilePlan || isMobLifetimeLocked}
+                  className={`w-full text-center font-bold text-sm sm:text-base py-3 px-4 rounded-xl transition-all shadow-sm ${
+                    isCurrentMobilePlan
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 cursor-not-allowed opacity-90'
+                      : isMobLifetimeLocked
+                      ? 'bg-muted text-muted-foreground border border-border cursor-not-allowed opacity-75'
+                      : isMobPro
+                      ? 'bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:from-[#2563eb] hover:to-[#3b82f6] text-white shadow-md cursor-pointer'
+                      : 'bg-primary text-primary-foreground cursor-pointer'
+                  }`}
+                >
+                  {isCurrentMobilePlan
+                    ? (isTr ? 'Mevcut Planın' : 'Current Plan')
                     : isMobLifetimeLocked
-                    ? 'bg-muted text-muted-foreground border border-border cursor-not-allowed opacity-75'
-                    : isMobPro
-                    ? 'bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:from-[#2563eb] hover:to-[#3b82f6] text-white shadow-md cursor-pointer'
-                    : 'bg-primary text-primary-foreground cursor-pointer'
-                }`}
-              >
-                {isCurrentMobilePlan
-                  ? (isTr ? 'Mevcut Planın' : 'Current Plan')
-                  : isMobLifetimeLocked
-                  ? (isTr ? 'Zaten Ömür Boyu Erişimin Var' : 'Already Have Lifetime Access')
-                  : `${selPlan.cta} →`}
-              </button>
+                    ? (isTr ? 'Zaten Ömür Boyu Erişimin Var' : 'Already Have Lifetime Access')
+                    : `${selPlan.cta} →`}
+                </button>
+                {showMobNote && (
+                  <p className="m-0 text-xs text-muted-foreground text-center leading-snug">
+                    {isMobPro ? t.trialNote : t.lifeNote}
+                  </p>
+                )}
+              </>
             );
           })()}
-          <div className="text-xs text-muted-foreground text-center">
-            {t.noCardNote}{' '}
-            <button
-              onClick={() => handlePlanClick(0)}
-              className="font-bold text-primary hover:underline cursor-pointer"
-            >
-              {t.startTrial}
-            </button>
-          </div>
         </div>
       </div>
 
@@ -675,7 +654,7 @@ export const PricingView = () => {
       {/* ==================================================================== */}
       <div className="hidden lg:flex w-full max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-col gap-12 items-center flex-1">
         
-        {/* Başlık ve Aylık / Yıllık Seçici */}
+        {/* Başlık */}
         <div className="text-center flex flex-col gap-3.5 items-center max-w-4xl w-full">
           <h1 className="m-0 font-serif font-semibold text-3xl sm:text-4xl lg:text-[44px] leading-tight text-foreground">
             {t.title}
@@ -683,13 +662,6 @@ export const PricingView = () => {
           <p className="m-0 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-3xl">
             {t.sub}
           </p>
-
-          {/* Sadece Yıllık Seçeneği Rozeti */}
-          <div className="inline-flex bg-card border border-border rounded-xl p-1.5 font-extrabold text-sm shadow-xs select-none mt-3">
-            <span className="py-2 px-5 rounded-lg bg-primary text-primary-foreground shadow-xs font-bold flex items-center gap-2">
-              {t.yearly}
-            </span>
-          </div>
         </div>
 
         {/* 2 Plan Kartı */}
@@ -761,25 +733,32 @@ export const PricingView = () => {
                 </div>
 
                 {/* Buton */}
-                <button
-                  onClick={() => handlePlanClick(idx)}
-                  disabled={checkoutLoading || isCardCurrentPlan || isCardLifetimeLocked}
-                  className={`w-full text-center font-bold text-[14px] xl:text-[15px] py-3.5 px-4 rounded-xl transition-all shadow-xs ${
-                    isCardCurrentPlan
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 cursor-not-allowed opacity-90'
-                    : isCardLifetimeLocked
-                      ? 'bg-muted text-muted-foreground border border-border cursor-not-allowed opacity-75'
-                      : isPro
-                      ? 'bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:from-[#2563eb] hover:to-[#3b82f6] text-white shadow-md hover:shadow-lg cursor-pointer'
-                      : 'bg-primary text-primary-foreground hover:opacity-90 cursor-pointer'
-                  }`}
-                >
-                  {isCardCurrentPlan
-                    ? (isTr ? 'Mevcut Planın' : 'Current Plan')
-                    : isCardLifetimeLocked
-                    ? (isTr ? 'Zaten Ömür Boyu Erişimin Var' : 'Already Have Lifetime Access')
-                    : p.cta}
-                </button>
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={() => handlePlanClick(idx)}
+                    disabled={checkoutLoading || isCardCurrentPlan || isCardLifetimeLocked}
+                    className={`w-full text-center font-bold text-[14px] xl:text-[15px] py-3.5 px-4 rounded-xl transition-all shadow-xs ${
+                      isCardCurrentPlan
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 cursor-not-allowed opacity-90'
+                      : isCardLifetimeLocked
+                        ? 'bg-muted text-muted-foreground border border-border cursor-not-allowed opacity-75'
+                        : isPro
+                        ? 'bg-gradient-to-r from-[#2b7fff] to-[#5aa9ff] hover:from-[#2563eb] hover:to-[#3b82f6] text-white shadow-md hover:shadow-lg cursor-pointer'
+                        : 'bg-primary text-primary-foreground hover:opacity-90 cursor-pointer'
+                    }`}
+                  >
+                    {isCardCurrentPlan
+                      ? (isTr ? 'Mevcut Planın' : 'Current Plan')
+                      : isCardLifetimeLocked
+                      ? (isTr ? 'Zaten Ömür Boyu Erişimin Var' : 'Already Have Lifetime Access')
+                      : p.cta}
+                  </button>
+                  {!isCardCurrentPlan && !isCardLifetimeLocked && (
+                    <p className="m-0 text-xs text-muted-foreground leading-relaxed text-center">
+                      {isPro ? t.trialNote : t.lifeNote}
+                    </p>
+                  )}
+                </div>
 
                 {/* Özellik Maddeleri */}
                 <div className="flex flex-col gap-3 border-t border-border/80 pt-5 mt-auto">
@@ -831,6 +810,19 @@ export const PricingView = () => {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Hazırlayan & İletişim Kutusu */}
+        <div className="w-full max-w-4xl bg-card border border-border rounded-xl px-5 py-3.5 text-sm text-muted-foreground leading-relaxed text-center">
+          {isTr
+            ? "HealthLexMed'i fizyoterapist Sıddık Çiçek hazırlıyor. Ödeme ya da üyelikle ilgili sorun için: "
+            : "HealthLexMed is built by physiotherapist Sıddık Çiçek. Questions about payment or membership: "}
+          <a
+            href="mailto:help@healthlexmed.com"
+            className="text-primary font-medium hover:underline"
+          >
+            help@healthlexmed.com
+          </a>
         </div>
 
         {/* Güven Rozetleri */}
